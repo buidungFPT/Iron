@@ -1,0 +1,196 @@
+{
+  "source": "/home/hiepcao/IronDawn/MODEL 3D/Extracted/wr-scorpion/source/[WR] Scorpion.fbx",
+  "output": "/home/hiepcao/IronDawn/MODEL 3D/Extracted/wr-scorpion/converted/scorpion_walking.fbx",
+  "parts": [
+    {
+      "part": "Scorpion",
+      "bone": "B",
+      "vertices": 246,
+      "pivot": [
+        4.76837158203125e-07,
+        0.16018769145011902,
+        7.276439189910889
+      ]
+    },
+    {
+      "part": "scorpion.ability.door",
+      "bone": "scorpion_ability_door",
+      "vertices": 62,
+      "pivot": [
+        1.231829401149298e-06,
+        -0.11604861170053482,
+        12.477489471435547
+      ]
+    },
+    {
+      "part": "scorpion.ability.left part",
+      "bone": "scorpion_ability_left_part",
+      "vertices": 136,
+      "pivot": [
+        2.7867069244384766,
+        0.044588424265384674,
+        9.169174194335938
+      ]
+    },
+    {
+      "part": "scorpion.ability.lower tail door",
+      "bone": "scorpion_ability_lower_tail_door",
+      "vertices": 33,
+      "pivot": [
+        -1.7881393432617188e-07,
+        2.0826704502105713,
+        15.266345977783203
+      ]
+    },
+    {
+      "part": "scorpion.ability.right part",
+      "bone": "scorpion_ability_right_part",
+      "vertices": 179,
+      "pivot": [
+        -2.78670072555542,
+        0.044588424265384674,
+        9.169175148010254
+      ]
+    },
+    {
+      "part": "scorpion.ability.upper tail door",
+      "bone": "scorpion_ability_upper_tail_door",
+      "vertices": 133,
+      "pivot": [
+        -1.7881393432617188e-07,
+        2.0826704502105713,
+        15.266345977783203
+      ]
+    },
+    {
+      "part": "scorpion.left foot",
+      "bone": "L4-L",
+      "vertices": 170,
+      "pivot": [
+        2.8419885635375977,
+        0.41898947954177856,
+        0.5776822566986084
+      ]
+    },
+    {
+      "part": "scorpion.left lower leg",
+      "bone": "L3-L",
+      "vertices": 406,
+      "pivot": [
+        2.833505153656006,
+        1.5094633102416992,
+        4.174070358276367
+      ]
+    },
+    {
+      "part": "scorpion.left thigh",
+      "bone": "L1-L",
+      "vertices": 557,
+      "pivot": [
+        1.6317216157913208,
+        0.16018739342689514,
+        7.276439189910889
+      ]
+    },
+    {
+      "part": "scorpion.left upper leg",
+      "bone": "L2-L",
+      "vertices": 172,
+      "pivot": [
+        2.8524465560913086,
+        -1.8426185846328735,
+        4.7298078536987305
+      ]
+    },
+    {
+      "part": "scorpion.right foot",
+      "bone": "L4-R",
+      "vertices": 170,
+      "pivot": [
+        -2.8419902324676514,
+        0.41898924112319946,
+        0.5776815414428711
+      ]
+    },
+    {
+      "part": "scorpion.right lower leg",
+      "bone": "L3-R",
+      "vertices": 454,
+      "pivot": [
+        -2.8335063457489014,
+        1.5094634294509888,
+        4.174071311950684
+      ]
+    },
+    {
+      "part": "scorpion.right thigh",
+      "bone": "L1-R",
+      "vertices": 557,
+      "pivot": [
+        -1.6317206621170044,
+        0.1601880043745041,
+        7.276439189910889
+      ]
+    },
+    {
+      "part": "scorpion.right upper leg",
+      "bone": "L2-R",
+      "vertices": 124,
+      "pivot": [
+        -2.852447032928467,
+        -1.8426177501678467,
+        4.7298078536987305
+      ]
+    },
+    {
+      "part": "scorpion.tail1",
+      "bone": "scorpion_tail1",
+      "vertices": 257,
+      "pivot": [
+        -1.1920928955078125e-07,
+        4.110302448272705,
+        14.71280288696289
+      ]
+    },
+    {
+      "part": "scorpion.tail2",
+      "bone": "scorpion_tail2",
+      "vertices": 221,
+      "pivot": [
+        -1.1920928955078125e-07,
+        4.905711650848389,
+        13.00979232788086
+      ]
+    },
+    {
+      "part": "scorpion.tail3",
+      "bone": "scorpion_tail3",
+      "vertices": 221,
+      "pivot": [
+        -2.384185791015625e-07,
+        4.434937953948975,
+        11.33241081237793
+      ]
+    },
+    {
+      "part": "scorpion.tail4",
+      "bone": "scorpion_tail4",
+      "vertices": 188,
+      "pivot": [
+        -1.1920928955078125e-07,
+        3.200537919998169,
+        10.299161911010742
+      ]
+    },
+    {
+      "part": "scorpion.tower",
+      "bone": "Head",
+      "vertices": 1072,
+      "pivot": [
+        1.3969838619232178e-07,
+        -0.004167790059000254,
+        8.350646018981934
+      ]
+    }
+  ]
+}

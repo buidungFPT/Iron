@@ -1,0 +1,57 @@
+--- /tmp/irondawn-demo-before/IDWeaponProjectile.cpp
++++ Source/IronDawn/IDWeaponProjectile.cpp
+@@ -1,5 +1,6 @@
+ #include "IDWeaponProjectile.h"
+ #include "IDRobot.h"
++#include "IDCombatVisual.h"
+ #include "Components/StaticMeshComponent.h"
+ #include "Engine/World.h"
+ #include "Materials/MaterialInstanceDynamic.h"
+@@ -29,6 +30,8 @@
+ }
+ void AIDWeaponProjectile::OnRep_Appearance()
+ {
++    LastTrailPoint = GetActorLocation();
++    TrailElapsed = 0.f;
+     if (GetNetMode() == NM_DedicatedServer) return;
+     UMaterialInstanceDynamic* Paint = Visual->CreateAndSetMaterialInstanceDynamic(0);
+     if (Paint) Paint->SetVectorParameterValue(TEXT("BodyTint"), IDWeaponCatalog::Get(DefinitionId).Color);
+@@ -50,7 +53,7 @@
+ void AIDWeaponProjectile::Tick(float DeltaSeconds)
+ {
+     Super::Tick(DeltaSeconds);
+-    if (!HasAuthority()) return;
++    if (!HasAuthority()) { UpdateTrail(DeltaSeconds); return; }
+     if (!Shooter.IsValid()) { Destroy(); return; }
+     // Substeps keep the ballistic arc stable during slow server frames.
+     float Remaining = FMath::Min(DeltaSeconds, .5f);
+@@ -70,7 +73,7 @@
+         FCollisionQueryParams Query(SCENE_QUERY_STAT(ArsenalProjectile), false, this); Query.AddIgnoredActor(Shooter.Get());
+         if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Query))
+         {
+-            Shooter->ResolveWeaponImpact(Gun, Cast<AIDRobot>(Hit.GetActor()), Hit.ImpactPoint + Hit.ImpactNormal * .5f);
++            Shooter->ResolveWeaponImpact(Gun, Cast<AIDRobot>(Hit.GetActor()), Hit.ImpactPoint + Hit.ImpactNormal * .5f, Hit.ImpactNormal);
+             Destroy(); return;
+         }
+         SetActorLocation(End); SetActorRotation(Velocity.Rotation());
+@@ -78,6 +81,20 @@
+         // Ballistic path is longer than horizontal range.
+         if (Travelled > Gun.Range * (Gun.Delivery == EIDWeaponDelivery::Artillery ? 1.5f : 1.f)) { Destroy(); return; }
+     }
++    UpdateTrail(DeltaSeconds);
++}
++void AIDWeaponProjectile::UpdateTrail(float DeltaSeconds)
++{
++    if (GetNetMode() == NM_DedicatedServer) return;
++    TrailElapsed += DeltaSeconds;
++    if (TrailElapsed < .07f) return;
++    const FVector Current = GetActorLocation();
++    const float Distance = FVector::DistSquared(Current, LastTrailPoint);
++    // Replication initialization/teleports must never draw a trail across the map.
++    if (Distance > 1.f && Distance < FMath::Square(3000.f))
++        AIDCombatVisual::SpawnShot(GetWorld(), DefinitionId, LastTrailPoint, Current, true);
++    LastTrailPoint = Current;
++    TrailElapsed = 0.f;
+ }
+ void AIDWeaponProjectile::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+ {

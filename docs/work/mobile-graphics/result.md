@@ -1,0 +1,11 @@
+# Cải thiện đồ họa cho mobile
+
+Đã triển khai trong cảnh chiến đấu Arena: 7 bề mặt có texture màu, normal và AO/roughness/metallic gộp (21 texture 512px), vật liệu chiếu theo trục chính dùng đúng 3 node lấy mẫu texture. Làm mềm vệt bẩn bê tông, thêm gân mái kim loại, gợn cát và chi tiết đá. Normal làm lệch từ pháp tuyến hình học để giữ độ dốc mặt đá. Nguồn hình ảnh tự tạo, tái tạo bằng script.
+
+Mobile forward giữ nguyên; bật Mobile HDR và FXAA, tắt bloom, giảm bóng CSM từ 3 tầng/140m xuống 2 tầng/85m, cân lại ánh sáng mặt trời và ánh sáng bầu trời. Đá trang trí ngoài rìa chuyển thành các dải thấp, rộng; không thay đổi collision, điểm chiếm, gameplay, UI hoặc model robot.
+
+Xem bằng `/home/hiepcao/IronDawn/Scripts/preview_mobile.sh` hoặc Mobile Preview trong Unreal. Cần khởi động lại editor đang mở để nhận cấu hình HDR và module mới. Ảnh ES3.1 tại `/home/hiepcao/IronDawn/docs/work/mobile-graphics/mobile-preview.png`. Render bằng Vulkan ES3.1/lavapipe trên Xvfb riêng vì nhiều editor khác đang dùng GPU; không dừng các editor đó.
+
+Kiểm chứng: UBT compile IDArena.cpp và link module thành công, exit 0; Python compile và shell syntax đạt; commandlet mới nạp lại 21 texture, 9 vật liệu, 4 mesh, kiểm tra màu tuyến tính/kiểu nén normal và masks, kích thước 512px, đường nối normal/roughness và đúng 3 texture sample cho từng bề mặt, exit 0. Báo cáo `/home/hiepcao/IronDawn/docs/work/mobile-graphics/verification.json`. Suite hiện tại có 19 test trạng thái Success (15 không cảnh báo, 4 có cảnh báo), không thất bại; native match tests cũng chạy. Báo cáo Unreal ghi TEST COMPLETE EXIT CODE 0, nhưng shell ở lần chạy cuối trả 143 trong bước thoát; lần chạy trước hoàn tất shell exit 0. Import lưu asset và ghi success/0 errors trước khi shell trả 143; việc nạp lại mới xác nhận nội dung đã lưu. Log build/import/verify/tests dùng prefix `/tmp/irondawn-mobile-graphics-`.
+
+Giới hạn: đây là lượt cải thiện vật liệu/ánh sáng/bố cục nền trên các mesh hiện có, chưa thay toàn bộ kiến trúc bằng asset mỹ thuật chi tiết. Mobile HDR có chi phí render target và tonemapping; chưa build APK/IPA hoặc đo FPS/nhiệt/VRAM trên điện thoại thật. Ảnh ES3.1 và NullRHI không chứng minh hiệu năng thiết bị. Không bật Lumen, Nanite hoặc volumetric clouds.

@@ -1,0 +1,29 @@
+Bạn là phiên 7/11 (lane 7) trong đợt làm sảnh Hangar mobile của IronDawn, dự án /home/hiepcao/IronDawn (UE 5.4.4). 10 phiên Codex khác đang sửa cùng codebase song song.
+
+BẮT BUỘC đọc trước, theo thứ tự, rồi chỉ đọc thêm source trong phạm vi được giao (không quét cả repo):
+1. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/context.md  (ràng buộc, phân công file, khóa build, hợp đồng API)
+2. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lobby-inventory.md  (chỉ các mục: R5, C3, C4)
+3. api.md của lane bạn phụ thuộc (nếu có): lane-6/api.md, lane-5/api.md, lane-4/api.md
+
+Ranh giới cứng (chi tiết trong context.md):
+- Chỉ sửa/tạo: mới Source/IronDawn/IDShop*.h/.cpp, IDUIShop*.h/.cpp, IDShopTests.cpp. Cần đổi file lane khác → ghi yêu cầu vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-7/api.md, không tự sửa. Không hoàn tác thay đổi của phiên khác.
+- Không commit/push, không đọc secret, không tắt Unreal Editor của user.
+- Ghi sha256sum file có sẵn trước khi sửa vào lane-7/result.md.
+- Source luôn build được; build/test chỉ qua: flock /tmp/irondawn-lobby-parity.lock ...  (xem context.md).
+- Không sao chép nhận diện War Robots (tên tiền/robot/sự kiện, icon, art, âm thanh, màu). Dùng bảng màu và tên IronDawn trong context.md.
+- World bị pause ở sảnh: thứ gì chuyển động phải tick khi pause.
+- TDD: automation test trước (tên IronDawn.Shop.*), thấy fail rồi mới code.
+
+VIỆC CỦA BẠN
+- UIDShop (GameInstanceSubsystem, save slot riêng): danh mục local cấu hình trong code: robot (3 khung hiện có + chỗ cho model user tự thiết kế sau), súng (từ IDWeaponCatalog), gói component; giá bằng CR/Core; mua qua API ví lane 6; ưu đãi giảm giá có hạn (dùng lại cho lane 9 nếu thống nhất, ghi trong api.md).
+- Mua robot cho bay trống (C3/C4): API PurchaseRobot(Archetype, Bay) → GrantRobot + gán bay.
+- Màn SIDShopScreen: tab Robot / Vũ khí / Gói, thẻ sản phẩm, giá, badge %, xác nhận mua, thông báo thiếu tiền; nút đóng callback. Không thanh toán thật — ghi rõ "local".
+
+TIÊU CHÍ HOÀN THÀNH
+Test mua thành công/thiếu tiền/mua trùng/mua cho bay trống, lưu sau khởi động lại; widget dựng được trong test NullRHI; build + test pass.
+
+KẾT QUẢ (ghi file, không trả nội dung dài trong chat)
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-7/api.md — API UIDShop + IDMakeShopScreen(...) cho lane 11.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-7/result.md — thay đổi, danh sách file + sha256 trước khi sửa, lệnh test đã chạy + kết quả, vấn đề còn lại.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-7/questions.md — nếu bị chặn/cần quyết định (rồi báo user).
+- Xong: ghi DONE vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-7/READY. Trả user 3–5 dòng tóm tắt + đường dẫn tuyệt đối.

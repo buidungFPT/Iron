@@ -1,0 +1,122 @@
+{
+  "models": [
+    {
+      "mesh": "/Game/Models/forge_mecha/aether_02/Robot_aether_02.Robot_aether_02",
+      "skeleton": "/Game/Models/forge_mecha/aether_02/aether_02_Skeleton.aether_02_Skeleton",
+      "height_cm": 1400.5,
+      "slots": 5,
+      "clips": {
+        "Knockback": 2.1,
+        "Walk": 1.333,
+        "Sentinel": 6.0,
+        "Run": 0.933,
+        "PunchCombo": 3.9,
+        "Backflip": 3.6,
+        "HitHead": 1.567,
+        "HitChest": 1.467,
+        "DodgeRoll": 2.867,
+        "KneelFire": 8.0,
+        "Collapse": 3.0
+      }
+    },
+    {
+      "mesh": "/Game/Models/forge_mecha/atlas_09/Robot_atlas_09.Robot_atlas_09",
+      "skeleton": "/Game/Models/forge_mecha/atlas_09/atlas_09_Skeleton.atlas_09_Skeleton",
+      "height_cm": 1800.0,
+      "slots": 4,
+      "clips": {
+        "Collapse": 3.6,
+        "HitHead": 1.667,
+        "KneelFire": 8.0,
+        "Knockback": 2.4,
+        "Run": 1.133,
+        "Sentinel": 6.0,
+        "Walk": 1.6,
+        "PunchCombo": 4.7,
+        "HitChest": 1.533,
+        "Backflip": 3.6
+      }
+    },
+    {
+      "mesh": "/Game/Models/forge_mecha/ronin_04/Robot_ronin_04.Robot_ronin_04",
+      "skeleton": "/Game/Models/forge_mecha/ronin_04/ronin_04_Skeleton.ronin_04_Skeleton",
+      "height_cm": 1600.0,
+      "slots": 4,
+      "clips": {
+        "HitHead": 1.567,
+        "KneelFire": 8.0,
+        "Knockback": 2.133,
+        "PunchCombo": 12.0,
+        "Run": 1.067,
+        "SwordCombo": 4.6,
+        "SwordSlash": 2.333,
+        "Sentinel": 6.0,
+        "SwordBlock": 2.367,
+        "Backflip": 3.633,
+        "BladeSalute": 6.0,
+        "HitChest": 1.467
+      }
+    },
+    {
+      "mesh": "/Game/Models/forge_mecha/scorpio_05/Robot_scorpio_05.Robot_scorpio_05",
+      "skeleton": "/Game/Models/forge_mecha/scorpio_05/scorpio_05_Skeleton.scorpio_05_Skeleton",
+      "height_cm": 1700.0,
+      "slots": 4,
+      "clips": {
+        "ClawSlash": 4.0,
+        "Run": 1.067,
+        "Backflip": 3.6,
+        "StingerStrike": 6.0,
+        "Sentinel": 6.0,
+        "KneelFire": 8.0
+      }
+    },
+    {
+      "mesh": "/Game/Models/forge_mecha/seraph_03/Robot_seraph_03.Robot_seraph_03",
+      "skeleton": "/Game/Models/forge_mecha/seraph_03/seraph_03_Skeleton.seraph_03_Skeleton",
+      "height_cm": 2000.0,
+      "slots": 2,
+      "clips": {
+        "Sentinel": 6.0,
+        "Knockback": 2.1,
+        "Run": 1.133,
+        "Backflip": 3.6,
+        "KneelFire": 8.0,
+        "HitChest": 1.467,
+        "Flight": 8.0,
+        "WingDeploy": 6.0,
+        "HitHead": 1.567
+      }
+    },
+    {
+      "mesh": "/Game/Models/forge_mecha/titan_06/Robot_titan_06.Robot_titan_06",
+      "skeleton": "/Game/Models/forge_mecha/titan_06/titan_06_Skeleton.titan_06_Skeleton",
+      "height_cm": 1900.0,
+      "slots": 5,
+      "clips": {
+        "Backflip": 3.6,
+        "Sentinel": 6.0,
+        "Run": 1.167,
+        "RocketPunch": 3.5,
+        "ChestBeam": 4.0,
+        "KneelFire": 8.0
+      }
+    },
+    {
+      "mesh": "/Game/Models/forge_mecha/vanguard_07/Robot_vanguard_07.Robot_vanguard_07",
+      "skeleton": "/Game/Models/forge_mecha/vanguard_07/vanguard_07_Skeleton.vanguard_07_Skeleton",
+      "height_cm": 1800.0,
+      "slots": 5,
+      "clips": {
+        "Run": 1.067,
+        "ShieldGuard": 3.0,
+        "Sentinel": 6.0,
+        "RifleBurst": 3.2,
+        "KneelFire": 8.0,
+        "BoostJump": 3.6,
+        "Backflip": 3.6
+      }
+    }
+  ],
+  "errors": []
+}

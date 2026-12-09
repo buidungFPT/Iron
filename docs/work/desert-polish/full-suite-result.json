@@ -1,0 +1,95 @@
+{
+  "total": 16,
+  "failed": 2,
+  "tests": [
+    {
+      "name": "IronDawn.Movement.FenrirWalking",
+      "state": "Fail",
+      "errors": [
+        "Expected 'Real CharacterMovement advances robot' to be true.",
+        "Expected 'Walking updates after actual movement tick' to be true.",
+        "Expected 'Real component ticks produce footsteps' to be true."
+      ]
+    },
+    {
+      "name": "IronDawn.Targeting.SelectionLifecycle",
+      "state": "Fail",
+      "errors": [
+        "Expected 'Valid target persists when another becomes better centered' to be true.",
+        "Expected 'Cycle wraps without including invalid candidates' to be true.",
+        "Expected 'Removing cover permits reacquisition' to be true.",
+        "Expected 'Manual mode still allows explicit cycle' to be true."
+      ]
+    },
+    {
+      "name": "IronDawn.FrontEnd.Deployment",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Progression.Persistence",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Progression.Rules",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Arsenal.CatalogIntegrity",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Arsenal.Combat",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Arsenal.CompatibleCycles",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Combat.LoadoutRoles",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Combat.MagazineRules",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Combat.ShieldOverflow",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Demo.CombatPresentation",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.FrontEnd.Contract",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Integration.ImportedRobotAppearance",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Integration.ServerMatch",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Integration.TimedDesert",
+      "state": "Success",
+      "errors": []
+    }
+  ]
+}

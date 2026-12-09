@@ -1,0 +1,32 @@
+IronDawn - CC0 replacement SFX; NOT War Robots audio.
+
+Originals/: downloaded archives/audio plus captured source pages.
+Unreal_WAV/: all audio converted to PCM signed 16-bit, mono, 48 kHz.
+audio-index.json: original-to-WAV mapping, authors, source pages and checksums.
+download-manifest.json: original download URLs and checksums.
+verification.json: decoding/header checks and group counts.
+
+All source pages declare CC0-1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Commercial reuse and modification permitted under CC0. Preserve source records.
+
+Groups are preliminary choices based on asset names/descriptions, not listening approval.
+01_Gunfire: short bangs/shots; 03_Cannon: cannon recordings.
+02_Missile_Explosions: generic explosions/fireworks, not missile-specific recordings.
+04_Movement: one mech footstep plus engine/thruster candidates; no guaranteed seamless loops.
+05_Energy_Cannon: laser/energy substitutes for railgun; not exact electromagnetic weapon recordings.
+06_Mechanical: impacts, doors, ratchets/clanks. 07_Extras: shields/computer/slime sounds.
+
+Nine selected WAVs are now imported into /Game/Audio/CC0 and used by combat and movement audio.
+Reimport this subset with Scripts/Audio/import_cc0.py via Unreal PythonScript commandlet.
+The other downloaded WAVs remain source files; see docs/work/cc0-audio-integration/import-report.json.
+Use footstep animation notifies for stomps, weapon fire events for shots, hit events for explosions.
+Timing, attenuation, volume and loops require model/animation integration and listening.
+Original audio has not been upscaled in quality by conversion. Playback is integrated in IDCombatAudio and IDRobot.
+
+Sources:
+25-cc0-bang-firework-sfx: https://opengameart.org/content/25-cc0-bang-firework-sfx | rubberduck | CC0-1.0
+doomsday-laser-cannon-sound-effect: https://opengameart.org/content/doomsday-laser-cannon-sound-effect | TAD | CC0-1.0
+mech-stomp-step-sound: https://opengameart.org/content/mech-stomp-step-sound | hc; qubodup | CC0-1.0
+mechanical-explosion: https://opengameart.org/content/mechanical-explosion | Spring Spring | CC0-1.0
+mechanical-sounds: https://opengameart.org/content/mechanical-sounds | BMacZero | CC0-1.0
+sci-fi-sounds: https://opengameart.org/content/sci-fi-sounds | Kenney | CC0-1.0

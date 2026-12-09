@@ -1,0 +1,47 @@
+[
+  {
+    "asset": "/Game/Audio/CC0/S_Gunfire.S_Gunfire",
+    "source": "/home/hiepcao/IronDawn/Assets/Audio/CC0/Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__shot_03.wav",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "/Game/Audio/CC0/S_Cannon.S_Cannon",
+    "source": "/home/hiepcao/IronDawn/Assets/Audio/CC0/Unreal_WAV/03_Cannon/25_cc0_bang_firework_sfx__cannon_03.wav",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "/Game/Audio/CC0/S_Rocket.S_Rocket",
+    "source": "/home/hiepcao/IronDawn/Assets/Audio/CC0/Unreal_WAV/02_Missile_Explosions/25_cc0_bang_firework_sfx__fw_01.wav",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "/Game/Audio/CC0/S_Energy.S_Energy",
+    "source": "/home/hiepcao/IronDawn/Assets/Audio/CC0/Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserLarge_000.wav",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "/Game/Audio/CC0/S_Impact.S_Impact",
+    "source": "/home/hiepcao/IronDawn/Assets/Audio/CC0/Unreal_WAV/06_Mechanical/sci_fi_sounds__impactMetal_002.wav",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "/Game/Audio/CC0/S_Explosion.S_Explosion",
+    "source": "/home/hiepcao/IronDawn/Assets/Audio/CC0/Unreal_WAV/02_Missile_Explosions/mechanical_explosion__mechanical_explosion.wav",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "/Game/Audio/CC0/S_Death.S_Death",
+    "source": "/home/hiepcao/IronDawn/Assets/Audio/CC0/Unreal_WAV/02_Missile_Explosions/sci_fi_sounds__explosionCrunch_004.wav",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "/Game/Audio/CC0/S_Step.S_Step",
+    "source": "/home/hiepcao/IronDawn/Assets/Audio/CC0/Unreal_WAV/04_Movement/mech_stomp_step_sound__stomp.wav",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "/Game/Audio/CC0/S_Mechanical.S_Mechanical",
+    "source": "/home/hiepcao/IronDawn/Assets/Audio/CC0/Unreal_WAV/06_Mechanical/mechanical_sounds__mechanical2.wav",
+    "license": "CC0-1.0"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "purpose": "Template only; empty item list, not a complete WR catalogue",
+  "reference_as_of": "2026-12-07",
+  "required_per_entry": [
+    "internal_id",
+    "reference_name",
+    "category",
+    "source_url",
+    "source_version",
+    "platform",
+    "cohort",
+    "verification_level",
+    "tier",
+    "variant_of",
+    "compatible_slots",
+    "abilities",
+    "effects",
+    "level_profiles",
+    "upgrade_profile",
+    "asset_provenance",
+    "evidence_paths"
+  ],
+  "items": []
+}

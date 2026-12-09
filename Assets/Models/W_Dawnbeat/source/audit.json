@@ -1,0 +1,10 @@
+{
+  "missing_source_textures": [
+    "1e0761bc5a1f410a9f7895e91f6fcb24_R_gun_2_UVMap_metalness.jpeg",
+    "63d03ddd99fc43d195bcb3206bc0a30e_RGB_gun_2_UVMap_color.jpeg",
+    "c9e6476ac99344ed8e410fd6905992fd_RGB_gun_2_UVMap_emission.jpeg",
+    "f75266dd0b344160befa024f30081bf4_N_gun_2_UVMap_nmap.jpeg",
+    "fdb3a7ed58de4a1f9c73a1b55434083e_R_gun_2_UVMap_rough.jpeg"
+  ],
+  "source_material": "gun_2 (referenced by texture names; no materials array in glTF)"
+}

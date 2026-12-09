@@ -1,0 +1,2 @@
+# Handoff cuối
+Đã tích hợp sau ba READY/DONE, final-verification.log build/test exit0 19/19. API/result/coverage hoàn tất. Dedicated +2 clients kết nối smoke thật; network component warnings còn tồn tại. Render Xvfb crash Vulkan descriptor/pipeline, màn đen không chứng minh UI; mobile/listen/reconnect/latency chưa kiểm chứng. Xem result.md cho backlog và file sửa. Không còn tác vụ triển khai trong phạm vi phiên 4 đang chạy. Không commit/push. Nếu tiếp tục phải đọc result.md và source hiện tại, bảo vệ thay đổi các phiên khác; không ghi READY thay cho lane khác.

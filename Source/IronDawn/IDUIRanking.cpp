@@ -1,0 +1,12 @@
+#include "IDUIRanking.h"
+#include "IDRanking.h"
+#include "IDUIIcons.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/Layout/SScrollBox.h"
+#include "Widgets/Notifications/SProgressBar.h"
+#include "Widgets/Text/STextBlock.h"
+class SIDRankingScreen : public SCompoundWidget { public: SLATE_BEGIN_ARGS(SIDRankingScreen):_Ranking(nullptr),_Progress(nullptr){} SLATE_ARGUMENT(TWeakObjectPtr<UIDRanking>,Ranking) SLATE_ARGUMENT(TWeakObjectPtr<UIDProgression>,Progress) SLATE_END_ARGS()
+ void Construct(const FArguments&A){Ranking=A._Ranking; Progress=A._Progress; ChildSlot[SNew(SBorder).Padding(20).BorderBackgroundColor(FLinearColor(0.063f,0.094f,0.125f))[SNew(SVerticalBox)+SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(TEXT("XẾP HẠNG")))]+SVerticalBox::Slot().AutoHeight().Padding(0,14)[SNew(SHorizontalBox)+SHorizontalBox::Slot().AutoWidth()[SNew(SIDUIIcon).Kind(EIDUIIcon::Trophy).Color(FLinearColor(0.965f,0.722f,0.267f))]+SHorizontalBox::Slot().AutoWidth().Padding(12,0)[SNew(STextBlock).Text_Lambda([this](){return Ranking.IsValid()?FText::FromString(FString::Printf(TEXT("%s\n%d Huy hiệu"),*Ranking->GetRankName(),Ranking->GetTrophies())):FText::FromString(TEXT("Không thể tải xếp hạng."));})]]+SVerticalBox::Slot().AutoHeight().Padding(0,8)[SNew(SProgressBar).Percent_Lambda([this](){ if(!Ranking.IsValid()) return 0.f; const int32 T=Ranking->GetTrophies(); const int32 Base=T>=1000?1000:T>=500?500:T>=200?200:0; const int32 Next=T>=1000?1000:T>=500?1000:T>=200?500:200; return Next>Base?FMath::Clamp(float(T-Base)/float(Next-Base),0.f,1.f):1.f; })]+SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(FText::FromString(TEXT("Các mốc: Tân binh Sắt · 0 | Chiến binh Tia Sáng · 200 | Kỵ binh Quỹ đạo · 500 | Vệ binh Tinh Vân · 1000")))]+SVerticalBox::Slot().FillHeight(1)[SNew(SScrollBox)+SScrollBox::Slot()[SNew(STextBlock).Text_Lambda([this](){if(!Ranking.IsValid())return FText::GetEmpty(); FString Out=TEXT("CÁC BẬC HẠNG\n"); for(const auto& E:Ranking->GetLocalBoard()) Out+=FString::Printf(TEXT("%s  ·  %d\n"),*E.Name,E.Trophies); return FText::FromString(Out);})]]+SVerticalBox::Slot().AutoHeight().Padding(0,12)[SNew(STextBlock).Text(FText::FromString(TEXT("Xếp hạng cục bộ — chưa có bảng xếp hạng online")))]]];}
+ private:TWeakObjectPtr<UIDRanking> Ranking; TWeakObjectPtr<UIDProgression> Progress;};
+TSharedRef<SWidget> IDMakeRankingScreen(TWeakObjectPtr<UIDRanking> Ranking,TWeakObjectPtr<UIDProgression> Progress){return SNew(SIDRankingScreen).Ranking(Ranking).Progress(Progress);}

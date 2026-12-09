@@ -1,0 +1,7 @@
+# CC0 combat audio integration
+User authorizes integrating downloaded gunfire, mechanical movement, explosions and robot death audio. Use Assets/Audio/CC0 source files, not generated replacement SFX. No commit/push.
+Plan: import selected WAVs into /Game/Audio/CC0; replace procedural combat playback preserving multicast shot/impact/death hooks; add grounded movement cadence for all chassis; add cooking directory and tests. Keep spatial attenuation and bounded concurrency; dedicated servers skip audio.
+Relevant files: IDCombatAudio.cpp/.h, IDRobot.cpp/.h, Config/DefaultGame.ini, Scripts/Audio, new IDCombatAudioTests.cpp. Original snapshots: /tmp/irondawn-cc0-before.
+Verify: asset import report, build, combat audio tests then Scripts/test.sh. NullRHI checks cannot establish listening quality.
+
+Completed: nine imported SoundWave assets; recorded playback replaces procedural combat sounds; grounded movement cadence; packaging and source usage documentation updated. Build exit 0. Full Scripts/test.sh exit 0, 81/81 tests successful (includes asset format/duration, all 300 weapon mappings, moving/stationary/airborne/dead cadence). Pre-import regression failed as expected for absent assets. Diff reviewed against snapshots; no changes outside audio integration. No listening/real-device verification. Logs: /tmp/irondawn-cc0-import.log, /tmp/irondawn-cc0-build.log, /tmp/irondawn-cc0-tests.log.

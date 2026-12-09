@@ -1,0 +1,7 @@
+{
+  "donor_triangles_before_decimate": 35514,
+  "donor_triangles_after_decimate": 1599,
+  "assembly_triangles_before_decimate": 54588,
+  "assembly_triangles_after_decimate": 19000,
+  "blender": "4.5.15 LTS"
+}

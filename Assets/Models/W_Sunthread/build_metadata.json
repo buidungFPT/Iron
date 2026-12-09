@@ -1,0 +1,13 @@
+{
+  "source_faces": {
+    "Rear": 98,
+    "Mid": 2990,
+    "Front": 3660
+  },
+  "orm_channel_max_error": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "blender": "4.5.15 LTS"
+}

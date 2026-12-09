@@ -1,0 +1,1 @@
+These are before-image to final shared-workspace diffs, not exclusive root authorship. Concurrent combat/UI changes are included in Robot/FrontEnd/HUD files. Before-images captured only scoped files; new root files are listed in result.md. No Git diff available. Do not revert whole files from these snapshots.

@@ -1,0 +1,489 @@
+--- /home/hiepcao/IronDawn/docs/work/wr-four-sessions-20261207/lane-3/before/IDBotController.h
++++ /home/hiepcao/IronDawn/Source/IronDawn/IDBotController.h
+@@ -6,5 +6,12 @@
+ class IRONDAWN_API AIDBotController : public AAIController {
+  GENERATED_BODY()
+ public:
+- AIDBotController(){ bWantsPlayerState=true; }
++ AIDBotController(){ bWantsPlayerState=true; PrimaryActorTick.bCanEverTick=true; }
++ virtual void Tick(float DeltaSeconds) override;
++private:
++ float DecisionRemaining=0.f;
++ float StuckSeconds=0.f;
++ FVector LastPosition=FVector::ZeroVector;
++ FVector EscapeDirection=FVector::ZeroVector;
++ FVector MoveDirection=FVector::ZeroVector;
+ };
+--- /home/hiepcao/IronDawn/docs/work/wr-four-sessions-20261207/lane-3/before/IDGameMode.cpp
++++ /home/hiepcao/IronDawn/Source/IronDawn/IDGameMode.cpp
+@@ -11,7 +11,7 @@
+ #include "GameFramework/PlayerStart.h"
+ AIDGameMode::AIDGameMode(){ DefaultPawnClass=AIDRobot::StaticClass(); PlayerControllerClass=AIDController::StaticClass(); PlayerStateClass=AIDPlayerState::StaticClass(); GameStateClass=AIDGameState::StaticClass(); HUDClass=AIDHUD::StaticClass(); }
+ FVector AIDGameMode::BeaconLocation(int32 Index){ static const FVector Points[]={FVector(-2300,-1800,80),FVector(-2300,1800,80),FVector(0,0,80),FVector(2300,-1800,80),FVector(2300,1800,80)}; return Points[FMath::Clamp(Index,0,4)]; }
+-void AIDGameMode::BeginPlay(){ Super::BeginPlay(); FTimerHandle H; GetWorldTimerManager().SetTimer(H,this,&AIDGameMode::FillBots,1.f,false); GetWorldTimerManager().SetTimer(RoundTimer,this,&AIDGameMode::RoundTick,1.f,true); }
++void AIDGameMode::BeginPlay(){ Super::BeginPlay(); if(AIDGameState* GS=GetGameState<AIDGameState>()) GS->MatchId=FGuid::NewGuid(); FTimerHandle H; GetWorldTimerManager().SetTimer(H,this,&AIDGameMode::FillBots,1.f,false); GetWorldTimerManager().SetTimer(RoundTimer,this,&AIDGameMode::RoundTick,1.f,true); }
+ void AIDGameMode::PreLogin(const FString& Options,const FString& Address,const FUniqueNetIdRepl& UniqueId,FString& ErrorMessage){
+  Super::PreLogin(Options,Address,UniqueId,ErrorMessage);
+  int32 Humans=0; for(TActorIterator<APlayerController> I(GetWorld());I;++I) ++Humans;
+@@ -20,7 +20,11 @@
+ void AIDGameMode::PostLogin(APlayerController* NewPlayer){
+  int32 Humans[2]={0,0};
+  for(TActorIterator<APlayerController> I(GetWorld());I;++I) if(*I!=NewPlayer) if(AIDPlayerState* PS=I->GetPlayerState<AIDPlayerState>()) ++Humans[FMath::Clamp(PS->TeamId,0,1)];
+- const int32 Team=Humans[0]<=Humans[1]?0:1;
++ int32 Team=Humans[0]<=Humans[1]?0:1;
++ if(AIDPlayerState* PS=NewPlayer->GetPlayerState<AIDPlayerState>()) if(PS->GetUniqueId().IsValid()){
++  const FString Key=PS->GetUniqueId().GetUniqueNetId()->ToString();
++  if(const FDisconnectedRoster* R=Disconnected.Find(Key)){ PS->Roster=R->Slots; PS->TitanCharge=R->Charge; PS->bTitanDeployed=R->TitanUsed; Team=R->Team; PS->Kills=R->Kills; PS->Deaths=R->Deaths; PS->MatchScore=R->Score; PS->DeployReadyTime=R->ReadyTime; Disconnected.Remove(Key); }
++ }
+  if(AIDPlayerState* PS=NewPlayer->GetPlayerState<AIDPlayerState>()) PS->TeamId=Team;
+  // Replace a bot from the joining player's team, including bots awaiting respawn.
+  for(TActorIterator<AIDBotController> I(GetWorld());I;++I) if(AIDPlayerState* PS=I->GetPlayerState<AIDPlayerState>()) if(PS->TeamId==Team){ if(APawn* Pawn=I->GetPawn()) Pawn->Destroy(); I->Destroy(); break; }
+@@ -28,20 +32,60 @@
+  FTimerHandle H; GetWorldTimerManager().SetTimer(H,this,&AIDGameMode::FillBots,.1f,false);
+ }
+ void AIDGameMode::Logout(AController* Exiting){
++ if(Exiting){
++  if(AIDPlayerState* PS=Exiting->GetPlayerState<AIDPlayerState>()) if(PS->GetUniqueId().IsValid()){
++   FDisconnectedRoster R; R.Slots=PS->Roster; R.Charge=PS->TitanCharge; R.TitanUsed=PS->bTitanDeployed; R.Team=PS->TeamId; R.Kills=PS->Kills; R.Deaths=PS->Deaths; R.Score=PS->MatchScore; R.ReadyTime=FMath::Max(PS->DeployReadyTime,GetWorld()->GetTimeSeconds()+5.f); Disconnected.Add(PS->GetUniqueId().GetUniqueNetId()->ToString(),R);
++  }
++  if(APawn* Pawn=Exiting->GetPawn()){ Exiting->UnPossess(); Pawn->Destroy(); }
++ }
+  Super::Logout(Exiting);
+  FTimerHandle H; GetWorldTimerManager().SetTimer(H,this,&AIDGameMode::FillBots,.2f,false);
+ }
+-void AIDGameMode::RestartPlayer(AController* Controller){
+- AIDGameState* GS=GetGameState<AIDGameState>(); if(!Controller || (GS && GS->bMatchEnded)) return;
+- AIDPlayerState* PS=Controller->GetPlayerState<AIDPlayerState>(); const int32 Team=PS?PS->TeamId:0;
+- FActorSpawnParameters P; P.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+- const FVector Pos(Team==0?-4200.f:4200.f,FMath::FRandRange(-2200.f,2200.f),200);
+- AIDRobot* Robot=GetWorld()->SpawnActor<AIDRobot>(AIDRobot::StaticClass(),Pos,FRotator(0,Team==0?0:180,0),P);
+- if(!Robot) return; Robot->TeamId=Team; Controller->Possess(Robot);
+- if(AIDController* PC=Cast<AIDController>(Controller)) Robot->ConfigureLoadout(PC->SelectedArchetype);
+- else { Robot->ConfigureLoadout(FMath::RandRange(0,2)); Robot->SetBot(true); }
++void AIDGameMode::EnsureRoster(AController* C){
++ AIDPlayerState* PS=C?C->GetPlayerState<AIDPlayerState>():nullptr;
++ if(!PS || !PS->Roster.IsEmpty()) return;
++ for(int32 I=0;I<6;++I){ FIDMatchRosterSlot S; S.SlotId=I; S.InstanceId=FGuid::NewGuid(); S.Chassis=I==5?3:I%3;
++ if(I==0) if(AIDController* PC=Cast<AIDController>(C)) S.Chassis=FMath::Clamp(PC->SelectedArchetype,0,2);
++ PS->Roster.Add(S); }
++}
++bool AIDGameMode::RegisterRoster(AController* C,const TArray<FIDMatchRosterSlot>& Slots){
++ if(!HasAuthority() || !C || C->GetPawn() || Slots.Num()<1 || Slots.Num()>6) return false;
++ AIDPlayerState* PS=C->GetPlayerState<AIDPlayerState>(); if(!PS) return false;
++ for(const auto& S:PS->Roster) if(S.bSpent) return false;
++ TSet<int32> Ids; TSet<FGuid> Instances; int32 Robots=0;
++ for(const auto& S:Slots){ if(S.SlotId<0 || S.SlotId>5 || !S.InstanceId.IsValid() || S.bSpent || Ids.Contains(S.SlotId) || Instances.Contains(S.InstanceId) || (S.SlotId==5?S.Chassis!=3:(S.Chassis<0 || S.Chassis>2))) return false;
++ Ids.Add(S.SlotId); Instances.Add(S.InstanceId); Robots+=S.SlotId!=5; }
++ if(Robots<1 || Robots>5) return false;
++ PS->Roster=Slots; return true;
++}
++bool AIDGameMode::RequestDeployment(AController* C,int32 SlotId,int32 BeaconIndex){
++ AIDGameState* GS=GetGameState<AIDGameState>(); AIDPlayerState* PS=C?C->GetPlayerState<AIDPlayerState>():nullptr;
++ if(!HasAuthority() || !GS || !PS || C->GetWorld()!=GetWorld() || GetWorld()->GetTimeSeconds()<PS->DeployReadyTime) return false;
++ FIDMatchRosterSlot* Slot=PS->Roster.FindByPredicate([SlotId](const FIDMatchRosterSlot& S){return S.SlotId==SlotId;});
++ if(!Slot || !IDMatchRules::CanDeploy(SlotId,Slot->bSpent,C->GetPawn()!=nullptr,GS->bMatchEnded,PS->TitanCharge,PS->bTitanDeployed)) return false;
++ if(PS->TeamId<0 || PS->TeamId>1 || BeaconIndex < -1 || BeaconIndex>=5) return false;
++ if(BeaconIndex>=0 && !IDMatchRules::BeaconSpawnAllowed(GS->Mode==EIDMatchMode::BeaconRush,PS->TeamId,GS->BeaconOwners[BeaconIndex],GS->BeaconContested[BeaconIndex])) return false;
++ FVector Pos=BeaconIndex<0?FVector(PS->TeamId==0?-4200.f:4200.f,FMath::FRandRange(-2200.f,2200.f),200):BeaconLocation(BeaconIndex)+FVector(0,0,160);
++ FActorSpawnParameters P; P.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButDontSpawnIfColliding;
++ AIDRobot* Robot=GetWorld()->SpawnActor<AIDRobot>(AIDRobot::StaticClass(),Pos,FRotator(0,PS->TeamId==0?0:180,0),P);
++ if(!Robot && BeaconIndex<0) for(int32 Attempt=0;Attempt<8 && !Robot;++Attempt){
++  Pos.Y=FMath::FRandRange(-2200.f,2200.f);
++  Robot=GetWorld()->SpawnActor<AIDRobot>(AIDRobot::StaticClass(),Pos,FRotator(0,PS->TeamId==0?0:180,0),P);
++ }
++ if(!Robot) return false;
++ Robot->TeamId=PS->TeamId;
++ if(SlotId==5){ if(!Robot->InitializeTitan()){ Robot->Destroy(); return false; } }else Robot->ConfigureLoadout(Slot->Chassis);
++ C->Possess(Robot);
++ Slot->bSpent=true; if(SlotId==5){ PS->bTitanDeployed=true; PS->TitanCharge=0.f; }
++ bRoundStarted=true;
++ return true;
++}
++void AIDGameMode::RestartPlayer(AController* C){
++ if(!C) return; EnsureRoster(C);
++ if(AIDPlayerState* PS=C->GetPlayerState<AIDPlayerState>()) for(const auto& S:PS->Roster) if(!S.bSpent && RequestDeployment(C,S.SlotId)) return;
+ }
+ void AIDGameMode::FillBots(){
++ for(TActorIterator<AIDBotController> I(GetWorld());I;++I) if(!I->GetPawn()) RestartPlayer(*I);
+  int32 Counts[2]={0,0}; int32 Total=0;
+  for(TActorIterator<AController> I(GetWorld());I;++I) if(AIDPlayerState* PS=I->GetPlayerState<AIDPlayerState>()){ ++Counts[FMath::Clamp(PS->TeamId,0,1)]; ++Total; }
+  while(Total<12){ const int32 Team=Counts[0]<=Counts[1]?0:1; AAIController* Bot=GetWorld()->SpawnActor<AIDBotController>(); if(!Bot) break;
+@@ -52,16 +96,20 @@
+ void AIDGameMode::HandleRobotDestroyed(AIDRobot* Victim,AController* Killer){
+  AIDGameState* GS=GetGameState<AIDGameState>(); if(!Victim || !GS || GS->bMatchEnded) return;
+  AController* Dead=Victim->GetController(); if(!Dead) return;
+- if(AIDPlayerState* PS=Dead->GetPlayerState<AIDPlayerState>()) ++PS->Deaths;
+- if(Killer && Killer!=Dead) if(AIDPlayerState* PS=Killer->GetPlayerState<AIDPlayerState>()){ ++PS->Kills; PS->MatchScore+=100; }
++ if(AIDPlayerState* PS=Dead->GetPlayerState<AIDPlayerState>()){ ++PS->Deaths; PS->DeployReadyTime=GetWorld()->GetTimeSeconds()+5.f; }
++ if(AIDPlayerState* V=Dead->GetPlayerState<AIDPlayerState>()){
++  // TDM awards the opposing team even for suicide/replacement; callback is idempotent after UnPossess.
++  if(GS->Mode==EIDMatchMode::TeamDeathmatch){ if(V->TeamId==0) ++GS->RedKills; else ++GS->BlueKills; }
++  if(Killer && Killer!=Dead) if(AIDPlayerState* PS=Killer->GetPlayerState<AIDPlayerState>()) if(PS->TeamId!=V->TeamId){ ++PS->Kills; PS->MatchScore+=100; PS->TitanCharge=FMath::Min(100.f,PS->TitanCharge+15.f); }
++ }
+  Dead->UnPossess(); Victim->SetLifeSpan(4.f);
+- TWeakObjectPtr<AController> Weak(Dead); FTimerHandle H;
+- GetWorldTimerManager().SetTimer(H,FTimerDelegate::CreateWeakLambda(this,[this,Weak](){ if(Weak.IsValid()) RestartPlayer(Weak.Get()); }),5.f,false);
++ TWeakObjectPtr<AController> Weak(Dead); const FGuid RoundId=GS->MatchId; FTimerHandle H;
++ GetWorldTimerManager().SetTimer(H,FTimerDelegate::CreateWeakLambda(this,[this,Weak,RoundId](){ if(GetGameState<AIDGameState>()->MatchId!=RoundId) return; if(Weak.IsValid()){ if(AIDPlayerState* PS=Weak->GetPlayerState<AIDPlayerState>()) PS->DeployReadyTime=GetWorld()->GetTimeSeconds(); RestartPlayer(Weak.Get()); } }),5.f,false);
+ }
+ void AIDGameMode::RoundTick(){
+  AIDGameState* GS=GetGameState<AIDGameState>(); if(!GS || GS->bMatchEnded) return;
+  const int32 SecondsBeforeTick=GS->RemainingSeconds;
+- for(int32 B=0;B<5;++B){ int32 Present[2]={0,0};
++ if(GS->Mode!=EIDMatchMode::TeamDeathmatch) for(int32 B=0;B<5;++B){ int32 Present[2]={0,0};
+  for(TActorIterator<AIDRobot> I(GetWorld());I;++I) if(I->IsAlive() && FVector::DistSquared2D(I->GetActorLocation(),BeaconLocation(B))<FMath::Square(650.f)) ++Present[FMath::Clamp(I->TeamId,0,1)];
+  GS->BeaconContested[B]=Present[0]>0 && Present[1]>0;
+  const auto Captured=IDMatchRules::Capture(GS->BeaconProgress[B],GS->BeaconOwners[B],Present[0],Present[1],.2f);
+@@ -69,8 +117,47 @@
+  }
+  int32 Blue=0,Red=0;
+  for(int32 B=0;B<5;++B) if(IDMatchRules::BeaconScores(GS->BeaconOwners[B],GS->BeaconContested[B])){ Blue+=GS->BeaconOwners[B]==0; Red+=GS->BeaconOwners[B]==1; }
++ if(GS->Mode==EIDMatchMode::TimedHold){
+  GS->BlueHoldSeconds=IDMatchRules::HeldScore(GS->BlueHoldSeconds,Blue,SecondsBeforeTick);
+  GS->RedHoldSeconds=IDMatchRules::HeldScore(GS->RedHoldSeconds,Red,SecondsBeforeTick);
++ }else if(GS->Mode==EIDMatchMode::Domination || GS->Mode==EIDMatchMode::BeaconRush){
++  // IronDawn prototype tuning: owned beacons drain 2 tickets/s, including contested owned beacons.
++  int32 Owned[2]={0,0}; for(int32 Owner:GS->BeaconOwners) if(Owner>=0 && Owner<=1) ++Owned[Owner];
++  GS->BlueTickets=IDMatchRules::DrainTickets(GS->BlueTickets,Owned[1]); GS->RedTickets=IDMatchRules::DrainTickets(GS->RedTickets,Owned[0]);
++ }
++ for(TActorIterator<AController> I(GetWorld());I;++I) if(I->GetPawn()) if(AIDPlayerState* PS=I->GetPlayerState<AIDPlayerState>()) if(!PS->bTitanDeployed) PS->TitanCharge=FMath::Min(100.f,PS->TitanCharge+1.f);
+  GS->RemainingSeconds=FMath::Max(0,SecondsBeforeTick-1);
+- if(GS->RemainingSeconds==0){ GS->bMatchEnded=true; GS->WinningTeam=IDMatchRules::Winner(GS->BlueHoldSeconds,GS->RedHoldSeconds); }
++ const bool TDM=GS->Mode==EIDMatchMode::TeamDeathmatch;
++ const int32 Winner=IDMatchRules::Resolve(static_cast<IDMatchRules::Mode>(GS->Mode),GS->RemainingSeconds,TDM?GS->BlueKills:GS->BlueHoldSeconds,TDM?GS->RedKills:GS->RedHoldSeconds,GS->BlueTickets,GS->RedTickets,!bRoundStarted || TeamAvailable(0),!bRoundStarted || TeamAvailable(1));
++ if(Winner!=-2) FinishRound(Winner);
+ }
++
++bool AIDGameMode::TeamAvailable(int32 Team) const {
++ for(TActorIterator<AController> I(GetWorld());I;++I) if(AIDPlayerState* PS=I->GetPlayerState<AIDPlayerState>()) if(PS->TeamId==Team){
++  if(const AIDRobot* R=Cast<AIDRobot>(I->GetPawn())) if(R->IsAlive()) return true;
++  for(const auto& S:PS->Roster) if(!S.bSpent && (S.SlotId!=5 || PS->TitanCharge>=100.f)) return true;
++ }
++ return false;
++}
++void AIDGameMode::FinishRound(int32 Winner){
++ AIDGameState* GS=GetGameState<AIDGameState>(); if(!GS || GS->bMatchEnded) return;
++ GS->WinningTeam=Winner; GS->bMatchEnded=true; if(!GS->bCustomMatch) ++GS->ResultSerial; GS->ForceNetUpdate();
++}
++bool AIDGameMode::ConfigureMatch(EIDMatchMode Mode,bool bCustom,int32 Duration){
++ if(!HasAuthority() || bRoundStarted || static_cast<uint8>(Mode)>3 || Duration<1 || Duration>3600) return false;
++ AIDGameState* GS=GetGameState<AIDGameState>(); if(!GS) return false;
++ GS->Mode=Mode; GS->bCustomMatch=bCustom; RoundDuration=Duration; GS->RemainingSeconds=Duration; return true;
++}
++void AIDGameMode::ResetRound(){
++ if(!HasAuthority()) return; AIDGameState* GS=GetGameState<AIDGameState>(); if(!GS) return;
++ Disconnected.Empty(); bRoundStarted=false;
++ FTimerHandle Refill; GetWorldTimerManager().SetTimer(Refill,this,&AIDGameMode::FillBots,.1f,false);
++ GS->MatchId=FGuid::NewGuid(); GS->ResultSerial=0; GS->bMatchEnded=false; GS->WinningTeam=-1; GS->RemainingSeconds=RoundDuration;
++ GS->BlueHoldSeconds=GS->RedHoldSeconds=GS->BlueKills=GS->RedKills=0; GS->BlueTickets=GS->RedTickets=1000;
++ GS->BeaconOwners.Init(-1,5); GS->BeaconProgress.Init(0.f,5); GS->BeaconContested.Init(false,5);
++ for(TActorIterator<AController> I(GetWorld());I;++I) if(AIDPlayerState* PS=I->GetPlayerState<AIDPlayerState>()){
++  if(APawn* P=I->GetPawn()){ I->UnPossess(); P->Destroy(); }
++  for(auto& Slot:PS->Roster) Slot.bSpent=false;
++  PS->TitanCharge=0.f; PS->bTitanDeployed=false; PS->DeployReadyTime=0.f; PS->Kills=PS->Deaths=PS->MatchScore=0;
++ }
++}
+--- /home/hiepcao/IronDawn/docs/work/wr-four-sessions-20261207/lane-3/before/IDGameMode.h
++++ /home/hiepcao/IronDawn/Source/IronDawn/IDGameMode.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ #include "CoreMinimal.h"
+ #include "GameFramework/GameModeBase.h"
++#include "IDGameState.h"
+ #include "IDGameMode.generated.h"
+ class AIDRobot;
+ UCLASS()
+@@ -14,9 +15,26 @@
+  virtual void PreLogin(const FString& Options,const FString& Address,const FUniqueNetIdRepl& UniqueId,FString& ErrorMessage) override;
+  virtual void RestartPlayer(AController* NewPlayer) override;
+  void HandleRobotDestroyed(AIDRobot* Victim,AController* Killer);
++ bool RequestDeployment(AController* Controller,int32 SlotId,int32 BeaconIndex=-1);
++ bool RegisterRoster(AController* Controller,const TArray<FIDMatchRosterSlot>& Slots);
++ bool ConfigureMatch(EIDMatchMode Mode,bool bCustom=false,int32 Duration=600);
++ void ResetRound();
+  static FVector BeaconLocation(int32 Index);
+ private:
++ struct FDisconnectedRoster {
++  TArray<FIDMatchRosterSlot> Slots;
++  float Charge=0.f;
++  bool TitanUsed=false;
++  int32 Team=0, Kills=0, Deaths=0, Score=0;
++  float ReadyTime=0.f;
++ };
++ TMap<FString,FDisconnectedRoster> Disconnected;
++ int32 RoundDuration=600;
++ bool bRoundStarted=false;
+  FTimerHandle RoundTimer;
++ void EnsureRoster(AController* Controller);
++ void FinishRound(int32 Winner);
++ bool TeamAvailable(int32 Team) const;
+  void RoundTick();
+  void CreateArena();
+  void FillBots();
+--- /home/hiepcao/IronDawn/docs/work/wr-four-sessions-20261207/lane-3/before/IDGameState.cpp
++++ /home/hiepcao/IronDawn/Source/IronDawn/IDGameState.cpp
+@@ -1,8 +1,8 @@
+ #include "IDGameState.h"
+ #include "Net/UnrealNetwork.h"
+ AIDGameState::AIDGameState(){ BeaconOwners.Init(-1,5); BeaconProgress.Init(0.f,5); BeaconContested.Init(false,5); }
+-void AIDPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const { Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(AIDPlayerState,TeamId); DOREPLIFETIME(AIDPlayerState,Kills); DOREPLIFETIME(AIDPlayerState,Deaths); DOREPLIFETIME(AIDPlayerState,MatchScore); }
+-void AIDGameState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const { Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(AIDGameState,RemainingSeconds); DOREPLIFETIME(AIDGameState,BlueHoldSeconds); DOREPLIFETIME(AIDGameState,RedHoldSeconds); DOREPLIFETIME(AIDGameState,BeaconContested); DOREPLIFETIME(AIDGameState,BlueTickets); DOREPLIFETIME(AIDGameState,RedTickets); DOREPLIFETIME(AIDGameState,bMatchEnded); DOREPLIFETIME(AIDGameState,WinningTeam); DOREPLIFETIME(AIDGameState,BeaconOwners); DOREPLIFETIME(AIDGameState,BeaconProgress); }
++void AIDPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const { Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(AIDPlayerState,Roster); DOREPLIFETIME(AIDPlayerState,TitanCharge); DOREPLIFETIME(AIDPlayerState,bTitanDeployed); DOREPLIFETIME(AIDPlayerState,DeployReadyTime); DOREPLIFETIME(AIDPlayerState,TeamId); DOREPLIFETIME(AIDPlayerState,Kills); DOREPLIFETIME(AIDPlayerState,Deaths); DOREPLIFETIME(AIDPlayerState,MatchScore); }
++void AIDGameState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const { Super::GetLifetimeReplicatedProps(OutLifetimeProps); DOREPLIFETIME(AIDGameState,Mode); DOREPLIFETIME(AIDGameState,bCustomMatch); DOREPLIFETIME(AIDGameState,MatchId); DOREPLIFETIME(AIDGameState,ResultSerial); DOREPLIFETIME(AIDGameState,BlueKills); DOREPLIFETIME(AIDGameState,RedKills); DOREPLIFETIME(AIDGameState,RemainingSeconds); DOREPLIFETIME(AIDGameState,BlueHoldSeconds); DOREPLIFETIME(AIDGameState,RedHoldSeconds); DOREPLIFETIME(AIDGameState,BeaconContested); DOREPLIFETIME(AIDGameState,BlueTickets); DOREPLIFETIME(AIDGameState,RedTickets); DOREPLIFETIME(AIDGameState,bMatchEnded); DOREPLIFETIME(AIDGameState,WinningTeam); DOREPLIFETIME(AIDGameState,BeaconOwners); DOREPLIFETIME(AIDGameState,BeaconProgress); }
+ 
+ #include "IDArena.h"
+ void AIDGameState::BeginPlay(){ Super::BeginPlay(); IDBuildArena(GetWorld()); }
+--- /home/hiepcao/IronDawn/docs/work/wr-four-sessions-20261207/lane-3/before/IDGameState.h
++++ /home/hiepcao/IronDawn/Source/IronDawn/IDGameState.h
+@@ -3,10 +3,24 @@
+ #include "GameFramework/GameStateBase.h"
+ #include "GameFramework/PlayerState.h"
+ #include "IDGameState.generated.h"
++UENUM(BlueprintType)
++enum class EIDMatchMode : uint8 { TimedHold, Domination, BeaconRush, TeamDeathmatch };
++USTRUCT(BlueprintType)
++struct FIDMatchRosterSlot {
++ GENERATED_BODY()
++ UPROPERTY(BlueprintReadOnly) int32 SlotId=0;
++ UPROPERTY(BlueprintReadOnly) FGuid InstanceId;
++ UPROPERTY(BlueprintReadOnly) int32 Chassis=0;
++ UPROPERTY(BlueprintReadOnly) bool bSpent=false;
++};
+ UCLASS()
+ class IRONDAWN_API AIDPlayerState : public APlayerState {
+  GENERATED_BODY()
+ public:
++ UPROPERTY(Replicated, BlueprintReadOnly) TArray<FIDMatchRosterSlot> Roster;
++ UPROPERTY(Replicated, BlueprintReadOnly) float TitanCharge=0.f;
++ UPROPERTY(Replicated, BlueprintReadOnly) bool bTitanDeployed=false;
++ UPROPERTY(Replicated, BlueprintReadOnly) float DeployReadyTime=0.f;
+  UPROPERTY(Replicated, BlueprintReadOnly) int32 TeamId=0;
+  UPROPERTY(Replicated, BlueprintReadOnly) int32 Kills=0;
+  UPROPERTY(Replicated, BlueprintReadOnly) int32 Deaths=0;
+@@ -18,6 +32,12 @@
+  GENERATED_BODY()
+ public:
+  AIDGameState();
++ UPROPERTY(Replicated, BlueprintReadOnly) EIDMatchMode Mode=EIDMatchMode::TimedHold;
++ UPROPERTY(Replicated, BlueprintReadOnly) bool bCustomMatch=false;
++ UPROPERTY(Replicated, BlueprintReadOnly) FGuid MatchId;
++ UPROPERTY(Replicated, BlueprintReadOnly) int32 ResultSerial=0;
++ UPROPERTY(Replicated, BlueprintReadOnly) int32 BlueKills=0;
++ UPROPERTY(Replicated, BlueprintReadOnly) int32 RedKills=0;
+  virtual void BeginPlay() override;
+  UPROPERTY(Replicated, BlueprintReadOnly) int32 RemainingSeconds=600;
+  UPROPERTY(Replicated, BlueprintReadOnly) int32 BlueHoldSeconds=0;
+--- /home/hiepcao/IronDawn/docs/work/wr-four-sessions-20261207/lane-3/before/IDMatchRules.h
++++ /home/hiepcao/IronDawn/Source/IronDawn/IDMatchRules.h
+@@ -2,6 +2,21 @@
+ #include <algorithm>
+ #include <cmath>
+ namespace IDMatchRules {
++enum class Mode { TimedHold, Domination, BeaconRush, TeamDeathmatch };
++inline bool BeaconSpawnAllowed(bool Rush,int Team,int Owner,bool /*Contested*/){ return Rush && Team>=0 && Team<=1 && Team==Owner; }
++inline bool CanDeploy(int Slot,bool Spent,bool Alive,bool Ended,float Charge,bool TitanUsed){
++ return Slot>=0 && Slot<=5 && !Spent && !Alive && !Ended && (Slot!=5 || (Charge>=100.f && !TitanUsed));
++}
++// -2 means still playing; -1 draw. Inputs A/B are mode-specific scores.
++inline int Resolve(Mode M,int Seconds,int A,int B,int BlueTickets,int RedTickets,bool BlueAvailable,bool RedAvailable){
++ if(M!=Mode::TimedHold){
++  if(!BlueAvailable || !RedAvailable) return BlueAvailable==RedAvailable?-1:(BlueAvailable?0:1);
++  if(M!=Mode::TeamDeathmatch && (BlueTickets<=0 || RedTickets<=0)) return BlueTickets==RedTickets?-1:(BlueTickets>RedTickets?0:1);
++ }
++ if(Seconds>0) return -2;
++ if(M==Mode::Domination || M==Mode::BeaconRush) return BlueTickets==RedTickets?-1:(BlueTickets>RedTickets?0:1);
++ return A==B?-1:(A>B?0:1);
++}
+ struct CaptureState { float Progress; int Owner; };
+ inline CaptureState Capture(float Progress,int Owner,int Blue,int Red,float Step){
+  if((Blue>0)==(Red>0)) return {Progress,Owner};
+--- /home/hiepcao/IronDawn/docs/work/wr-four-sessions-20261207/lane-3/before/match_rules.cpp
++++ /home/hiepcao/IronDawn/Tests/match_rules.cpp
+@@ -3,6 +3,19 @@
+ #include <iostream>
+ int main(){
+  using namespace IDMatchRules;
++ assert(BeaconSpawnAllowed(true,0,0,true));
++ assert(!BeaconSpawnAllowed(true,0,1,false));
++ assert(!BeaconSpawnAllowed(false,0,0,false));
++ assert(Resolve(Mode::TimedHold,0,9,8,100,0,true,true)==0);
++ assert(Resolve(Mode::TeamDeathmatch,0,2,2,100,0,true,true)==-1);
++ assert(Resolve(Mode::Domination,10,0,0,0,100,true,true)==1);
++ assert(Resolve(Mode::BeaconRush,10,0,0,0,0,true,true)==-1);
++ assert(Resolve(Mode::Domination,10,0,0,100,100,false,true)==1);
++ assert(Resolve(Mode::Domination,10,0,0,100,100,true,true)==-2);
++ assert(!CanDeploy(0, true, false, false, 100, false));
++ assert(!CanDeploy(5, false, false, false, 99, false));
++ assert(CanDeploy(5, false, false, false, 100, false));
++ assert(!CanDeploy(6, false, false, false, 100, false));
+  auto P=Capture(0.f,-1,1,0,.2f); assert(P.Owner==-1 && P.Progress<0);
+  for(int I=0;I<5;++I) P=Capture(P.Progress,P.Owner,1,0,.2f);
+  assert(P.Owner==0 && P.Progress==-1.f);
+--- /dev/null
++++ /home/hiepcao/IronDawn/Source/IronDawn/IDBotController.cpp
+@@ -0,0 +1,62 @@
++#include "IDBotController.h"
++#include "IDRobot.h"
++#include "IDWeaponCatalog.h"
++#include "IDGameState.h"
++#include "IDGameMode.h"
++#include "EngineUtils.h"
++
++void AIDBotController::Tick(float Dt){
++ Super::Tick(Dt);
++ if(!HasAuthority()) return;
++ AIDGameState* GS=GetWorld()->GetGameState<AIDGameState>();
++ AIDRobot* R=Cast<AIDRobot>(GetPawn());
++ if(!GS || GS->bMatchEnded || !R || !R->IsAlive()) return;
++ if(!MoveDirection.IsNearlyZero()) R->AddMovementInput(MoveDirection,1.f);
++ DecisionRemaining-=Dt; if(DecisionRemaining>0.f) return; DecisionRemaining=.25f;
++ AIDRobot* Enemy=nullptr; float Best=MAX_flt;
++ for(TActorIterator<AIDRobot> I(GetWorld());I;++I) if(I->IsAlive() && I->TeamId!=R->TeamId){
++  float D=FVector::DistSquared2D(R->GetActorLocation(),I->GetActorLocation());
++  if(D<Best){Best=D; Enemy=*I;}
++ }
++ FVector Goal=R->GetActorLocation(); float Objective=MAX_flt;
++ if(GS->Mode!=EIDMatchMode::TeamDeathmatch) for(int32 B=0;B<GS->BeaconOwners.Num();++B){
++  if(GS->BeaconOwners[B]==R->TeamId && !GS->BeaconContested[B]) continue;
++  FVector Point=AIDGameMode::BeaconLocation(B); float D=FVector::DistSquared2D(Point,R->GetActorLocation());
++  if(D<Objective){Objective=D; Goal=Point;}
++ }
++ if(Objective==MAX_flt && Enemy) Goal=Enemy->GetActorLocation();
++ // When damaged, hold existing cover or seek a nearby lateral position occluded by world geometry.
++ if(Enemy && R->Health<R->MaxHealth*.4f){
++  if(!LineOfSightTo(Enemy)) Goal=R->GetActorLocation();
++  else {
++   const FVector Away=(R->GetActorLocation()-Enemy->GetActorLocation()).GetSafeNormal2D();
++   const FVector Side(-Away.Y,Away.X,0.f);
++   FCollisionQueryParams CoverQuery(SCENE_QUERY_STAT(MatchBotShelter),false,R);
++   for(int32 I=0;I<4;++I){
++    const FVector Candidate=R->GetActorLocation()+Side*(I%2?1.f:-1.f)*(I<2?600.f:1200.f)+Away*300.f;
++    FHitResult Shelter;
++    if(GetWorld()->LineTraceSingleByChannel(Shelter,Candidate,Enemy->GetActorLocation(),ECC_Visibility,CoverQuery)
++      && Shelter.GetActor() && !Cast<AIDRobot>(Shelter.GetActor())){ Goal=Candidate; break; }
++   }
++  }
++ }
++ FVector Dir=(Goal-R->GetActorLocation()).GetSafeNormal2D();
++ const bool Moving=FVector::DistSquared2D(Goal,R->GetActorLocation())>FMath::Square(220.f);
++ StuckSeconds=Moving && FVector::DistSquared2D(LastPosition,R->GetActorLocation())<FMath::Square(10.f)?StuckSeconds+.25f:0.f;
++ LastPosition=R->GetActorLocation();
++ FHitResult Hit; FCollisionQueryParams Q(SCENE_QUERY_STAT(MatchBotCover),false,R);
++ if(GetWorld()->LineTraceSingleByChannel(Hit,R->GetActorLocation(),R->GetActorLocation()+Dir*350.f,ECC_Visibility,Q) || StuckSeconds>.75f){
++  if(StuckSeconds>2.f) {EscapeDirection=-Dir; StuckSeconds=0.f;}
++  else EscapeDirection=FVector(-Dir.Y,Dir.X,0.f)*(GetUniqueID()%2?1.f:-1.f);
++  Dir=(Dir*.2f+EscapeDirection).GetSafeNormal2D();
++ }
++ MoveDirection=Moving?Dir:FVector::ZeroVector;
++ if(Enemy){
++  FRotator Aim=(Enemy->GetActorLocation()-R->GetActorLocation()).Rotation(); SetControlRotation(Aim); Aim.Pitch=0.f; R->SetActorRotation(Aim);
++  // Real weapon API handles fire rate, range, hardpoints, ray obstruction and ammunition.
++  if(Best<FMath::Square(R->GetWeaponDefinition().Range) && LineOfSightTo(Enemy)) R->StartFire(); else R->StopFire();
++ }else R->StopFire();
++ if(R->Health<R->MaxHealth*.65f) R->ActivateAbility();
++ if(R->Shield<R->MaxShield*.35f) R->ActivateModule();
++ if(R->OrbitalCharge>=100.f) R->ActivateOrbital();
++}
+--- /dev/null
++++ /home/hiepcao/IronDawn/Source/IronDawn/IDMatchTests.cpp
+@@ -0,0 +1,100 @@
++#if WITH_DEV_AUTOMATION_TESTS
++#include "Misc/AutomationTest.h"
++#include "Engine/Engine.h"
++#include "Engine/World.h"
++#include "Engine/GameInstance.h"
++#include "GameFramework/WorldSettings.h"
++#include "IDGameMode.h"
++#include "IDGameState.h"
++#include "IDBotController.h"
++#include "IDRobot.h"
++#include "TimerManager.h"
++#include "CoreGlobals.h"
++#include "Engine/DamageEvents.h"
++
++IMPLEMENT_SIMPLE_AUTOMATION_TEST(FIDMatchDeploymentTest,"IronDawn.Match.DeploymentLedger",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter)
++bool FIDMatchDeploymentTest::RunTest(const FString&){
++ UWorld* W=UWorld::CreateWorld(EWorldType::Game,false);
++ FWorldContext& C=GEngine->CreateNewWorldContext(EWorldType::Game); C.SetCurrentWorld(W);
++ UGameInstance* GI=NewObject<UGameInstance>(GEngine); C.OwningGameInstance=GI; W->SetGameInstance(GI);
++ W->GetWorldSettings()->DefaultGameMode=AIDGameMode::StaticClass(); FURL URL;
++ W->SetGameMode(URL); W->InitializeActorsForPlay(URL); W->BeginPlay();
++ AIDGameMode* GM=W->GetAuthGameMode<AIDGameMode>(); AIDGameState* GS=W->GetGameState<AIDGameState>();
++ TestTrue(TEXT("Configure Beacon Rush"),GM->ConfigureMatch(EIDMatchMode::BeaconRush));
++ AIDBotController* Bot=W->SpawnActor<AIDBotController>(); AIDPlayerState* PS=Bot->GetPlayerState<AIDPlayerState>();
++ TArray<FIDMatchRosterSlot> Slots;
++ for(int32 I=0;I<6;++I){ FIDMatchRosterSlot S; S.SlotId=I; S.Chassis=I==5?3:0; S.InstanceId=FGuid::NewGuid(); Slots.Add(S); }
++ TestTrue(TEXT("Register trusted roster"),GM->RegisterRoster(Bot,Slots));
++ auto Duplicate=Slots; Duplicate[1].InstanceId=Duplicate[0].InstanceId;
++ TestFalse(TEXT("Reject duplicate inventory instance"),GM->RegisterRoster(Bot,Duplicate));
++ TestFalse(TEXT("Reject negative slot"),GM->RequestDeployment(Bot,-1));
++ TestFalse(TEXT("Reject uncharged Titan"),GM->RequestDeployment(Bot,5));
++ GS->BeaconOwners[0]=1;
++ TestFalse(TEXT("Reject enemy spawn"),GM->RequestDeployment(Bot,0,0));
++ GS->BeaconOwners[0]=0; GS->BeaconContested[0]=true;
++ TestTrue(TEXT("Contested owned spawn allowed"),GM->RequestDeployment(Bot,0,0));
++ AIDRobot* First=Cast<AIDRobot>(Bot->GetPawn());
++ First->Health=First->MaxHealth*.3f;
++ Bot->Tick(.3f);
++ TestTrue(TEXT("Bot activates real ability API"),First->AbilityCooldown>0.f);
++ TestFalse(TEXT("Reject live redeploy"),GM->RequestDeployment(Bot,1));
++ if(APawn* P=Bot->GetPawn()){Bot->UnPossess(); P->Destroy();}
++ TestFalse(TEXT("Reject reused slot"),GM->RequestDeployment(Bot,0));
++ GS->BeaconOwners[0]=1;
++ TestFalse(TEXT("Ownership revalidated after menu"),GM->RequestDeployment(Bot,1,0));
++ PS->TitanCharge=100.f;
++ TestTrue(TEXT("Charged Titan deploys"),GM->RequestDeployment(Bot,5));
++ TestTrue(TEXT("Titan is separate pawn"),Cast<AIDRobot>(Bot->GetPawn())->bTitan);
++ if(APawn* P=Bot->GetPawn()){Bot->UnPossess(); P->Destroy();}
++ PS->TitanCharge=100.f;
++ TestFalse(TEXT("Titan once only"),GM->RequestDeployment(Bot,5));
++ for(int32 I=1;I<5;++I){
++  TestTrue(TEXT("Next robot can deploy"),GM->RequestDeployment(Bot,I));
++  if(APawn* P=Bot->GetPawn()){Bot->UnPossess(); P->Destroy();}
++ }
++ GM->RestartPlayer(Bot);
++ TestNull(TEXT("Exhausted roster does not respawn"),Bot->GetPawn());
++ const FGuid OldRound=GS->MatchId;
++ GM->ResetRound();
++ TestTrue(TEXT("Reset changes reward identity"),GS->MatchId!=OldRound);
++ TestFalse(TEXT("Reset clears spent"),PS->Roster[0].bSpent);
++ TestEqual(TEXT("Reset charge"),PS->TitanCharge,0.f);
++ TestFalse(TEXT("Reset Titan flag"),PS->bTitanDeployed);
++ TestTrue(TEXT("Custom TDM configuration"),GM->ConfigureMatch(EIDMatchMode::TeamDeathmatch,true,1));
++ // Avoid auto-fill; advance actual server timer twice to timeout.
++ TGuardValue<uint64> Guard(GFrameCounter,GFrameCounter);
++ ++GFrameCounter; W->GetTimerManager().Tick(0.f);
++ ++GFrameCounter; W->GetTimerManager().Tick(1.1f);
++ TestTrue(TEXT("Timeout ends round"),GS->bMatchEnded);
++ TestEqual(TEXT("Equal kills draws"),GS->WinningTeam,-1);
++ TestEqual(TEXT("Custom has no reward event"),GS->ResultSerial,0);
++ GM->ResetRound(); GM->ConfigureMatch(EIDMatchMode::TimedHold,false,1);
++ ++GFrameCounter; W->GetTimerManager().Tick(1.1f);
++ TestEqual(TEXT("One reward event"),GS->ResultSerial,1);
++ ++GFrameCounter; W->GetTimerManager().Tick(2.f);
++ TestEqual(TEXT("No repeated reward event"),GS->ResultSerial,1);
++ TestFalse(TEXT("No deploy after end"),GM->RequestDeployment(Bot,0));
++ GM->ResetRound(); GM->ConfigureMatch(EIDMatchMode::Domination,false,1);
++ GS->BlueTickets=10; GS->RedTickets=20;
++ ++GFrameCounter; W->GetTimerManager().Tick(1.1f);
++ TestEqual(TEXT("Domination timeout uses tickets"),GS->WinningTeam,1);
++ GM->ResetRound(); GM->ConfigureMatch(EIDMatchMode::BeaconRush,false,600);
++ GS->BlueTickets=0;
++ ++GFrameCounter; W->GetTimerManager().Tick(1.1f);
++ TestTrue(TEXT("Beacon Rush empty tickets ends round"),GS->bMatchEnded);
++ TestEqual(TEXT("Beacon Rush depleted team loses"),GS->WinningTeam,1);
++ GM->ResetRound(); GM->ConfigureMatch(EIDMatchMode::TeamDeathmatch,false,1);
++ GM->RestartPlayer(Bot);
++ AIDRobot* Victim=Cast<AIDRobot>(Bot->GetPawn());
++ if(TestNotNull(TEXT("TDM victim spawned"),Victim)){
++  FDamageEvent Damage;
++  Victim->TakeDamage(100000.f,Damage,nullptr,nullptr);
++  TestEqual(TEXT("TDM death scores opposing team"),GS->RedKills,1);
++  GM->HandleRobotDestroyed(Victim,nullptr);
++  TestEqual(TEXT("Duplicate death cannot score twice"),GS->RedKills,1);
++ }
++ ++GFrameCounter; W->GetTimerManager().Tick(1.1f);
++ TestEqual(TEXT("TDM timeout uses kills"),GS->WinningTeam,1);
++ W->DestroyWorld(false); GEngine->DestroyWorldContext(W); return true;
++}
++#endif

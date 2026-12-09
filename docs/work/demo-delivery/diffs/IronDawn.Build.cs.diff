@@ -1,0 +1,6 @@
+--- /tmp/irondawn-demo-before/IronDawn.Build.cs
++++ Source/IronDawn/IronDawn.Build.cs
+@@ -1,2 +1,2 @@
+ using UnrealBuildTool;
+-public class IronDawn : ModuleRules { public IronDawn(ReadOnlyTargetRules Target) : base(Target) { PCHUsage=PCHUsageMode.UseExplicitOrSharedPCHs; PublicDependencyModuleNames.AddRange(new string[]{"Core","CoreUObject","Engine","InputCore","AIModule","NavigationSystem","UMG","Slate","SlateCore","NetCore"}); } }
++public class IronDawn : ModuleRules { public IronDawn(ReadOnlyTargetRules Target) : base(Target) { PCHUsage=PCHUsageMode.UseExplicitOrSharedPCHs; PublicDependencyModuleNames.AddRange(new string[]{"Core","CoreUObject","Engine","InputCore","AIModule","NavigationSystem","UMG","Slate","SlateCore","NetCore","CoreOnline"}); } }

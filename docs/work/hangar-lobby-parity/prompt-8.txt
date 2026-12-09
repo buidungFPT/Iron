@@ -1,0 +1,29 @@
+Bạn là phiên 8/11 (lane 8) trong đợt làm sảnh Hangar mobile của IronDawn, dự án /home/hiepcao/IronDawn (UE 5.4.4). 10 phiên Codex khác đang sửa cùng codebase song song.
+
+BẮT BUỘC đọc trước, theo thứ tự, rồi chỉ đọc thêm source trong phạm vi được giao (không quét cả repo):
+1. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/context.md  (ràng buộc, phân công file, khóa build, hợp đồng API)
+2. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lobby-inventory.md  (chỉ các mục: R2, L3)
+3. api.md của lane bạn phụ thuộc (nếu có): lane-6/api.md, lane-5/api.md, lane-4/api.md
+
+Ranh giới cứng (chi tiết trong context.md):
+- Chỉ sửa/tạo: mới Source/IronDawn/IDTasks*.h/.cpp, IDUITasks*.h/.cpp, IDTasksTests.cpp. Cần đổi file lane khác → ghi yêu cầu vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-8/api.md, không tự sửa. Không hoàn tác thay đổi của phiên khác.
+- Không commit/push, không đọc secret, không tắt Unreal Editor của user.
+- Ghi sha256sum file có sẵn trước khi sửa vào lane-8/result.md.
+- Source luôn build được; build/test chỉ qua: flock /tmp/irondawn-lobby-parity.lock ...  (xem context.md).
+- Không sao chép nhận diện War Robots (tên tiền/robot/sự kiện, icon, art, âm thanh, màu). Dùng bảng màu và tên IronDawn trong context.md.
+- World bị pause ở sảnh: thứ gì chuyển động phải tick khi pause.
+- TDD: automation test trước (tên IronDawn.Tasks.*), thấy fail rồi mới code.
+
+VIỆC CỦA BẠN
+- UIDTasks (subsystem, save riêng): nhiệm vụ ngày 3–5 cái (thắng trận, hạ N robot, chơi N trận…) reset 00:00 UTC theo nguồn thời gian ghi đè được; tiến độ từ OnMatchAwarded (lane 6); nhận thưởng CR/Core.
+- Chiến dịch (L3): thang mốc điểm theo trận, phần thưởng từng mốc, mùa có ngày kết thúc (SIDCountdown).
+- Màn SIDTasksScreen (2 tab) + hàm đếm số việc nhận được để lane 11 gắn badge. Thay thế ClaimLocalTask cũ: phối hợp lane 6/11 qua api.md, không xoá API cũ khi còn nơi dùng.
+
+TIÊU CHÍ HOÀN THÀNH
+Test reset theo ngày, cộng tiến độ đúng 1 lần/trận, nhận thưởng 1 lần, mốc chiến dịch; build + test pass.
+
+KẾT QUẢ (ghi file, không trả nội dung dài trong chat)
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-8/api.md — API UIDTasks + IDMakeTasksScreen + GetClaimableCount.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-8/result.md — thay đổi, danh sách file + sha256 trước khi sửa, lệnh test đã chạy + kết quả, vấn đề còn lại.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-8/questions.md — nếu bị chặn/cần quyết định (rồi báo user).
+- Xong: ghi DONE vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-8/READY. Trả user 3–5 dòng tóm tắt + đường dẫn tuyệt đối.

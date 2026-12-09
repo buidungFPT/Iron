@@ -1,0 +1,422 @@
+[
+  {
+    "source": "/home/hiepcao/IronDawn/MODEL 3D/forge-mecha/aether-02.glb",
+    "dest": "/Game/Models/forge_mecha/aether_02",
+    "imported": [
+      "/Game/Models/forge_mecha/aether_02/aether-02_PhysicsAsset.aether-02_PhysicsAsset",
+      "/Game/Models/forge_mecha/aether_02/aether-02_Skeleton.aether-02_Skeleton",
+      "/Game/Models/forge_mecha/aether_02/AETHER_wrist_reactor_emission.AETHER_wrist_reactor_emission",
+      "/Game/Models/forge_mecha/aether_02/AETHER_brushed_white_steel.AETHER_brushed_white_steel",
+      "/Game/Models/forge_mecha/aether_02/AETHER_graphite_actuators.AETHER_graphite_actuators",
+      "/Game/Models/forge_mecha/aether_02/Aether_Emission.Aether_Emission",
+      "/Game/Models/forge_mecha/aether_02/Aether_Normal.Aether_Normal",
+      "/Game/Models/forge_mecha/aether_02/Aether_Normal1.Aether_Normal1",
+      "/Game/Models/forge_mecha/aether_02/Aether_Emission1.Aether_Emission1",
+      "/Game/Models/forge_mecha/aether_02/Aether_BaseColor1.Aether_BaseColor1",
+      "/Game/Models/forge_mecha/aether_02/Aether_BaseColor.Aether_BaseColor",
+      "/Game/Models/forge_mecha/aether_02/AETHER_opaque_smoked_glass_\u2014_reactor_emission.AETHER_opaque_smoked_glass_\u2014_reactor_emission",
+      "/Game/Models/forge_mecha/aether_02/Aether_ORM.Aether_ORM",
+      "/Game/Models/forge_mecha/aether_02/AETHER_white_steel_\u2014_reactor_emission.AETHER_white_steel_\u2014_reactor_emission",
+      "/Game/Models/forge_mecha/aether_02/aether-02.aether-02",
+      "/Game/Models/forge_mecha/aether_02/Knockback.Knockback",
+      "/Game/Models/forge_mecha/aether_02/Walk.Walk",
+      "/Game/Models/forge_mecha/aether_02/Sentinel.Sentinel",
+      "/Game/Models/forge_mecha/aether_02/Run.Run",
+      "/Game/Models/forge_mecha/aether_02/PunchCombo.PunchCombo",
+      "/Game/Models/forge_mecha/aether_02/Backflip.Backflip",
+      "/Game/Models/forge_mecha/aether_02/HitHead.HitHead",
+      "/Game/Models/forge_mecha/aether_02/HitChest.HitChest",
+      "/Game/Models/forge_mecha/aether_02/DodgeRoll.DodgeRoll",
+      "/Game/Models/forge_mecha/aether_02/KneelFire.KneelFire",
+      "/Game/Models/forge_mecha/aether_02/Collapse.Collapse"
+    ],
+    "assets": {
+      "PhysicsAsset": [
+        "/Game/Models/forge_mecha/aether_02/aether_02_PhysicsAsset"
+      ],
+      "Skeleton": [
+        "/Game/Models/forge_mecha/aether_02/aether_02_Skeleton"
+      ],
+      "MaterialInstanceConstant": [
+        "/Game/Models/forge_mecha/aether_02/AETHER_wrist_reactor_emission",
+        "/Game/Models/forge_mecha/aether_02/AETHER_brushed_white_steel",
+        "/Game/Models/forge_mecha/aether_02/AETHER_graphite_actuators",
+        "/Game/Models/forge_mecha/aether_02/AETHER_opaque_smoked_glass_reactor_emission",
+        "/Game/Models/forge_mecha/aether_02/AETHER_white_steel_reactor_emission"
+      ],
+      "Texture2D": [
+        "/Game/Models/forge_mecha/aether_02/Aether_Emission",
+        "/Game/Models/forge_mecha/aether_02/Aether_Normal",
+        "/Game/Models/forge_mecha/aether_02/Aether_Normal1",
+        "/Game/Models/forge_mecha/aether_02/Aether_Emission1",
+        "/Game/Models/forge_mecha/aether_02/Aether_BaseColor1",
+        "/Game/Models/forge_mecha/aether_02/Aether_BaseColor",
+        "/Game/Models/forge_mecha/aether_02/Aether_ORM"
+      ],
+      "SkeletalMesh": [
+        "/Game/Models/forge_mecha/aether_02/Robot_aether_02"
+      ],
+      "AnimSequence": [
+        "/Game/Models/forge_mecha/aether_02/Knockback",
+        "/Game/Models/forge_mecha/aether_02/Walk",
+        "/Game/Models/forge_mecha/aether_02/Sentinel",
+        "/Game/Models/forge_mecha/aether_02/Run",
+        "/Game/Models/forge_mecha/aether_02/PunchCombo",
+        "/Game/Models/forge_mecha/aether_02/Backflip",
+        "/Game/Models/forge_mecha/aether_02/HitHead",
+        "/Game/Models/forge_mecha/aether_02/HitChest",
+        "/Game/Models/forge_mecha/aether_02/DodgeRoll",
+        "/Game/Models/forge_mecha/aether_02/KneelFire",
+        "/Game/Models/forge_mecha/aether_02/Collapse"
+      ]
+    }
+  },
+  {
+    "source": "/home/hiepcao/IronDawn/MODEL 3D/forge-mecha/atlas-09.glb",
+    "dest": "/Game/Models/forge_mecha/atlas_09",
+    "imported": [
+      "/Game/Models/forge_mecha/atlas_09/Actuator_collars_\u2014_worn_bronze.Actuator_collars_\u2014_worn_bronze",
+      "/Game/Models/forge_mecha/atlas_09/Atlas_Emission.Atlas_Emission",
+      "/Game/Models/forge_mecha/atlas_09/atlas-09_Skeleton.atlas-09_Skeleton",
+      "/Game/Models/forge_mecha/atlas_09/Cannon_reactor_emission.Cannon_reactor_emission",
+      "/Game/Models/forge_mecha/atlas_09/atlas-09_PhysicsAsset.atlas-09_PhysicsAsset",
+      "/Game/Models/forge_mecha/atlas_09/Atlas_BaseColor.Atlas_BaseColor",
+      "/Game/Models/forge_mecha/atlas_09/Atlas_Normal.Atlas_Normal",
+      "/Game/Models/forge_mecha/atlas_09/Atlas_ORM.Atlas_ORM",
+      "/Game/Models/forge_mecha/atlas_09/Joint_housings_\u2014_blackened_steel.Joint_housings_\u2014_blackened_steel",
+      "/Game/Models/forge_mecha/atlas_09/Armor_Reactor_Emission.Armor_Reactor_Emission",
+      "/Game/Models/forge_mecha/atlas_09/atlas-09.atlas-09",
+      "/Game/Models/forge_mecha/atlas_09/PunchCombo.PunchCombo",
+      "/Game/Models/forge_mecha/atlas_09/Walk.Walk",
+      "/Game/Models/forge_mecha/atlas_09/Sentinel.Sentinel",
+      "/Game/Models/forge_mecha/atlas_09/Run.Run",
+      "/Game/Models/forge_mecha/atlas_09/Knockback.Knockback",
+      "/Game/Models/forge_mecha/atlas_09/KneelFire.KneelFire",
+      "/Game/Models/forge_mecha/atlas_09/HitHead.HitHead",
+      "/Game/Models/forge_mecha/atlas_09/Collapse.Collapse",
+      "/Game/Models/forge_mecha/atlas_09/HitChest.HitChest",
+      "/Game/Models/forge_mecha/atlas_09/Backflip.Backflip"
+    ],
+    "assets": {
+      "AnimSequence": [
+        "/Game/Models/forge_mecha/atlas_09/Collapse",
+        "/Game/Models/forge_mecha/atlas_09/HitHead",
+        "/Game/Models/forge_mecha/atlas_09/KneelFire",
+        "/Game/Models/forge_mecha/atlas_09/Knockback",
+        "/Game/Models/forge_mecha/atlas_09/Run",
+        "/Game/Models/forge_mecha/atlas_09/Sentinel",
+        "/Game/Models/forge_mecha/atlas_09/Walk",
+        "/Game/Models/forge_mecha/atlas_09/PunchCombo",
+        "/Game/Models/forge_mecha/atlas_09/HitChest",
+        "/Game/Models/forge_mecha/atlas_09/Backflip"
+      ],
+      "SkeletalMesh": [
+        "/Game/Models/forge_mecha/atlas_09/Robot_atlas_09"
+      ],
+      "MaterialInstanceConstant": [
+        "/Game/Models/forge_mecha/atlas_09/Armor_Reactor_Emission",
+        "/Game/Models/forge_mecha/atlas_09/Joint_housings_blackened_steel",
+        "/Game/Models/forge_mecha/atlas_09/Cannon_reactor_emission",
+        "/Game/Models/forge_mecha/atlas_09/Actuator_collars_worn_bronze"
+      ],
+      "Texture2D": [
+        "/Game/Models/forge_mecha/atlas_09/Atlas_ORM",
+        "/Game/Models/forge_mecha/atlas_09/Atlas_Normal",
+        "/Game/Models/forge_mecha/atlas_09/Atlas_BaseColor",
+        "/Game/Models/forge_mecha/atlas_09/Atlas_Emission"
+      ],
+      "PhysicsAsset": [
+        "/Game/Models/forge_mecha/atlas_09/atlas_09_PhysicsAsset"
+      ],
+      "Skeleton": [
+        "/Game/Models/forge_mecha/atlas_09/atlas_09_Skeleton"
+      ]
+    }
+  },
+  {
+    "source": "/home/hiepcao/IronDawn/MODEL 3D/forge-mecha/ronin-04.glb",
+    "dest": "/Game/Models/forge_mecha/ronin_04",
+    "imported": [
+      "/Game/Models/forge_mecha/ronin_04/RONIN_aged_gold_trim.RONIN_aged_gold_trim",
+      "/Game/Models/forge_mecha/ronin_04/Ronin_Normal.Ronin_Normal",
+      "/Game/Models/forge_mecha/ronin_04/ronin-04_PhysicsAsset.ronin-04_PhysicsAsset",
+      "/Game/Models/forge_mecha/ronin_04/RONIN_wrist_reactor_emission.RONIN_wrist_reactor_emission",
+      "/Game/Models/forge_mecha/ronin_04/ronin-04_Skeleton.ronin-04_Skeleton",
+      "/Game/Models/forge_mecha/ronin_04/Ronin_ORM.Ronin_ORM",
+      "/Game/Models/forge_mecha/ronin_04/Ronin_BaseColor.Ronin_BaseColor",
+      "/Game/Models/forge_mecha/ronin_04/RONIN_graphite_actuators.RONIN_graphite_actuators",
+      "/Game/Models/forge_mecha/ronin_04/RONIN_crimson_lacquer__aged_gold_and_steel.RONIN_crimson_lacquer__aged_gold_and_steel",
+      "/Game/Models/forge_mecha/ronin_04/ronin-04.ronin-04",
+      "/Game/Models/forge_mecha/ronin_04/SwordBlock.SwordBlock",
+      "/Game/Models/forge_mecha/ronin_04/Sentinel.Sentinel",
+      "/Game/Models/forge_mecha/ronin_04/SwordSlash.SwordSlash",
+      "/Game/Models/forge_mecha/ronin_04/SwordCombo.SwordCombo",
+      "/Game/Models/forge_mecha/ronin_04/Run.Run",
+      "/Game/Models/forge_mecha/ronin_04/PunchCombo.PunchCombo",
+      "/Game/Models/forge_mecha/ronin_04/Knockback.Knockback",
+      "/Game/Models/forge_mecha/ronin_04/KneelFire.KneelFire",
+      "/Game/Models/forge_mecha/ronin_04/HitHead.HitHead",
+      "/Game/Models/forge_mecha/ronin_04/Backflip.Backflip",
+      "/Game/Models/forge_mecha/ronin_04/BladeSalute.BladeSalute",
+      "/Game/Models/forge_mecha/ronin_04/HitChest.HitChest"
+    ],
+    "assets": {
+      "AnimSequence": [
+        "/Game/Models/forge_mecha/ronin_04/HitHead",
+        "/Game/Models/forge_mecha/ronin_04/KneelFire",
+        "/Game/Models/forge_mecha/ronin_04/Knockback",
+        "/Game/Models/forge_mecha/ronin_04/PunchCombo",
+        "/Game/Models/forge_mecha/ronin_04/Run",
+        "/Game/Models/forge_mecha/ronin_04/SwordCombo",
+        "/Game/Models/forge_mecha/ronin_04/SwordSlash",
+        "/Game/Models/forge_mecha/ronin_04/Sentinel",
+        "/Game/Models/forge_mecha/ronin_04/SwordBlock",
+        "/Game/Models/forge_mecha/ronin_04/Backflip",
+        "/Game/Models/forge_mecha/ronin_04/BladeSalute",
+        "/Game/Models/forge_mecha/ronin_04/HitChest"
+      ],
+      "SkeletalMesh": [
+        "/Game/Models/forge_mecha/ronin_04/Robot_ronin_04"
+      ],
+      "MaterialInstanceConstant": [
+        "/Game/Models/forge_mecha/ronin_04/RONIN_crimson_lacquer_aged_gold_and_steel",
+        "/Game/Models/forge_mecha/ronin_04/RONIN_graphite_actuators",
+        "/Game/Models/forge_mecha/ronin_04/RONIN_wrist_reactor_emission",
+        "/Game/Models/forge_mecha/ronin_04/RONIN_aged_gold_trim"
+      ],
+      "Texture2D": [
+        "/Game/Models/forge_mecha/ronin_04/Ronin_BaseColor",
+        "/Game/Models/forge_mecha/ronin_04/Ronin_ORM",
+        "/Game/Models/forge_mecha/ronin_04/Ronin_Normal"
+      ],
+      "Skeleton": [
+        "/Game/Models/forge_mecha/ronin_04/ronin_04_Skeleton"
+      ],
+      "PhysicsAsset": [
+        "/Game/Models/forge_mecha/ronin_04/ronin_04_PhysicsAsset"
+      ]
+    }
+  },
+  {
+    "source": "/home/hiepcao/IronDawn/MODEL 3D/forge-mecha/scorpio-05.glb",
+    "dest": "/Game/Models/forge_mecha/scorpio_05",
+    "imported": [
+      "/Game/Models/forge_mecha/scorpio_05/SCORPIO_desert_bronze_trim.SCORPIO_desert_bronze_trim",
+      "/Game/Models/forge_mecha/scorpio_05/scorpio-05_PhysicsAsset.scorpio-05_PhysicsAsset",
+      "/Game/Models/forge_mecha/scorpio_05/Scorpio_Emission.Scorpio_Emission",
+      "/Game/Models/forge_mecha/scorpio_05/SCORPIO_venom_emission.SCORPIO_venom_emission",
+      "/Game/Models/forge_mecha/scorpio_05/scorpio-05_Skeleton.scorpio-05_Skeleton",
+      "/Game/Models/forge_mecha/scorpio_05/Scorpio_Normal.Scorpio_Normal",
+      "/Game/Models/forge_mecha/scorpio_05/Scorpio_ORM.Scorpio_ORM",
+      "/Game/Models/forge_mecha/scorpio_05/Scorpio_BaseColor.Scorpio_BaseColor",
+      "/Game/Models/forge_mecha/scorpio_05/SCORPIO_graphite_actuators.SCORPIO_graphite_actuators",
+      "/Game/Models/forge_mecha/scorpio_05/SCORPIO_blackened_chitin__desert_bronze_\u2014_venom_emission.SCORPIO_blackened_chitin__desert_bronze_\u2014_venom_emission",
+      "/Game/Models/forge_mecha/scorpio_05/scorpio-05.scorpio-05",
+      "/Game/Models/forge_mecha/scorpio_05/Sentinel.Sentinel",
+      "/Game/Models/forge_mecha/scorpio_05/StingerStrike.StingerStrike",
+      "/Game/Models/forge_mecha/scorpio_05/Backflip.Backflip",
+      "/Game/Models/forge_mecha/scorpio_05/Run.Run",
+      "/Game/Models/forge_mecha/scorpio_05/ClawSlash.ClawSlash",
+      "/Game/Models/forge_mecha/scorpio_05/KneelFire.KneelFire"
+    ],
+    "assets": {
+      "AnimSequence": [
+        "/Game/Models/forge_mecha/scorpio_05/ClawSlash",
+        "/Game/Models/forge_mecha/scorpio_05/Run",
+        "/Game/Models/forge_mecha/scorpio_05/Backflip",
+        "/Game/Models/forge_mecha/scorpio_05/StingerStrike",
+        "/Game/Models/forge_mecha/scorpio_05/Sentinel",
+        "/Game/Models/forge_mecha/scorpio_05/KneelFire"
+      ],
+      "SkeletalMesh": [
+        "/Game/Models/forge_mecha/scorpio_05/Robot_scorpio_05"
+      ],
+      "MaterialInstanceConstant": [
+        "/Game/Models/forge_mecha/scorpio_05/SCORPIO_blackened_chitin_desert_bronze_venom_emission",
+        "/Game/Models/forge_mecha/scorpio_05/SCORPIO_graphite_actuators",
+        "/Game/Models/forge_mecha/scorpio_05/SCORPIO_venom_emission",
+        "/Game/Models/forge_mecha/scorpio_05/SCORPIO_desert_bronze_trim"
+      ],
+      "Texture2D": [
+        "/Game/Models/forge_mecha/scorpio_05/Scorpio_BaseColor",
+        "/Game/Models/forge_mecha/scorpio_05/Scorpio_ORM",
+        "/Game/Models/forge_mecha/scorpio_05/Scorpio_Normal",
+        "/Game/Models/forge_mecha/scorpio_05/Scorpio_Emission"
+      ],
+      "Skeleton": [
+        "/Game/Models/forge_mecha/scorpio_05/scorpio_05_Skeleton"
+      ],
+      "PhysicsAsset": [
+        "/Game/Models/forge_mecha/scorpio_05/scorpio_05_PhysicsAsset"
+      ]
+    }
+  },
+  {
+    "source": "/home/hiepcao/IronDawn/MODEL 3D/forge-mecha/seraph-03.glb",
+    "dest": "/Game/Models/forge_mecha/seraph_03",
+    "imported": [
+      "/Game/Models/forge_mecha/seraph_03/SERAPH_graphite_actuators.SERAPH_graphite_actuators",
+      "/Game/Models/forge_mecha/seraph_03/Seraph_Emission.Seraph_Emission",
+      "/Game/Models/forge_mecha/seraph_03/seraph-03_PhysicsAsset.seraph-03_PhysicsAsset",
+      "/Game/Models/forge_mecha/seraph_03/seraph-03_Skeleton.seraph-03_Skeleton",
+      "/Game/Models/forge_mecha/seraph_03/Seraph_Normal.Seraph_Normal",
+      "/Game/Models/forge_mecha/seraph_03/Seraph_ORM.Seraph_ORM",
+      "/Game/Models/forge_mecha/seraph_03/Seraph_BaseColor.Seraph_BaseColor",
+      "/Game/Models/forge_mecha/seraph_03/SERAPH_titanium_and_silver_\u2014_amber_emission.SERAPH_titanium_and_silver_\u2014_amber_emission",
+      "/Game/Models/forge_mecha/seraph_03/seraph-03.seraph-03",
+      "/Game/Models/forge_mecha/seraph_03/Knockback.Knockback",
+      "/Game/Models/forge_mecha/seraph_03/Sentinel.Sentinel",
+      "/Game/Models/forge_mecha/seraph_03/Run.Run",
+      "/Game/Models/forge_mecha/seraph_03/Backflip.Backflip",
+      "/Game/Models/forge_mecha/seraph_03/KneelFire.KneelFire",
+      "/Game/Models/forge_mecha/seraph_03/HitChest.HitChest",
+      "/Game/Models/forge_mecha/seraph_03/Flight.Flight",
+      "/Game/Models/forge_mecha/seraph_03/WingDeploy.WingDeploy",
+      "/Game/Models/forge_mecha/seraph_03/HitHead.HitHead"
+    ],
+    "assets": {
+      "AnimSequence": [
+        "/Game/Models/forge_mecha/seraph_03/Sentinel",
+        "/Game/Models/forge_mecha/seraph_03/Knockback",
+        "/Game/Models/forge_mecha/seraph_03/Run",
+        "/Game/Models/forge_mecha/seraph_03/Backflip",
+        "/Game/Models/forge_mecha/seraph_03/KneelFire",
+        "/Game/Models/forge_mecha/seraph_03/HitChest",
+        "/Game/Models/forge_mecha/seraph_03/Flight",
+        "/Game/Models/forge_mecha/seraph_03/WingDeploy",
+        "/Game/Models/forge_mecha/seraph_03/HitHead"
+      ],
+      "SkeletalMesh": [
+        "/Game/Models/forge_mecha/seraph_03/Robot_seraph_03"
+      ],
+      "MaterialInstanceConstant": [
+        "/Game/Models/forge_mecha/seraph_03/SERAPH_titanium_and_silver_amber_emission",
+        "/Game/Models/forge_mecha/seraph_03/SERAPH_graphite_actuators"
+      ],
+      "Texture2D": [
+        "/Game/Models/forge_mecha/seraph_03/Seraph_BaseColor",
+        "/Game/Models/forge_mecha/seraph_03/Seraph_ORM",
+        "/Game/Models/forge_mecha/seraph_03/Seraph_Normal",
+        "/Game/Models/forge_mecha/seraph_03/Seraph_Emission"
+      ],
+      "Skeleton": [
+        "/Game/Models/forge_mecha/seraph_03/seraph_03_Skeleton"
+      ],
+      "PhysicsAsset": [
+        "/Game/Models/forge_mecha/seraph_03/seraph_03_PhysicsAsset"
+      ]
+    }
+  },
+  {
+    "source": "/home/hiepcao/IronDawn/MODEL 3D/forge-mecha/titan-06.glb",
+    "dest": "/Game/Models/forge_mecha/titan_06",
+    "imported": [
+      "/Game/Models/forge_mecha/titan_06/TITAN_reactor_emission.TITAN_reactor_emission",
+      "/Game/Models/forge_mecha/titan_06/titan-06_PhysicsAsset.titan-06_PhysicsAsset",
+      "/Game/Models/forge_mecha/titan_06/Titan_Normal.Titan_Normal",
+      "/Game/Models/forge_mecha/titan_06/TITAN_chest_lens_emission.TITAN_chest_lens_emission",
+      "/Game/Models/forge_mecha/titan_06/titan-06_Skeleton.titan-06_Skeleton",
+      "/Game/Models/forge_mecha/titan_06/TITAN_graphite_actuators.TITAN_graphite_actuators",
+      "/Game/Models/forge_mecha/titan_06/Titan_BaseColor.Titan_BaseColor",
+      "/Game/Models/forge_mecha/titan_06/Titan_ORM.Titan_ORM",
+      "/Game/Models/forge_mecha/titan_06/TITAN_aged_gold_trim.TITAN_aged_gold_trim",
+      "/Game/Models/forge_mecha/titan_06/TITAN_royal_blue_lacquer__crimson_chest_and_gold.TITAN_royal_blue_lacquer__crimson_chest_and_gold",
+      "/Game/Models/forge_mecha/titan_06/titan-06.titan-06",
+      "/Game/Models/forge_mecha/titan_06/Run.Run",
+      "/Game/Models/forge_mecha/titan_06/Sentinel.Sentinel",
+      "/Game/Models/forge_mecha/titan_06/Backflip.Backflip",
+      "/Game/Models/forge_mecha/titan_06/RocketPunch.RocketPunch",
+      "/Game/Models/forge_mecha/titan_06/ChestBeam.ChestBeam",
+      "/Game/Models/forge_mecha/titan_06/KneelFire.KneelFire"
+    ],
+    "assets": {
+      "AnimSequence": [
+        "/Game/Models/forge_mecha/titan_06/Backflip",
+        "/Game/Models/forge_mecha/titan_06/Sentinel",
+        "/Game/Models/forge_mecha/titan_06/Run",
+        "/Game/Models/forge_mecha/titan_06/RocketPunch",
+        "/Game/Models/forge_mecha/titan_06/ChestBeam",
+        "/Game/Models/forge_mecha/titan_06/KneelFire"
+      ],
+      "SkeletalMesh": [
+        "/Game/Models/forge_mecha/titan_06/Robot_titan_06"
+      ],
+      "MaterialInstanceConstant": [
+        "/Game/Models/forge_mecha/titan_06/TITAN_royal_blue_lacquer_crimson_chest_and_gold",
+        "/Game/Models/forge_mecha/titan_06/TITAN_aged_gold_trim",
+        "/Game/Models/forge_mecha/titan_06/TITAN_graphite_actuators",
+        "/Game/Models/forge_mecha/titan_06/TITAN_chest_lens_emission",
+        "/Game/Models/forge_mecha/titan_06/TITAN_reactor_emission"
+      ],
+      "Texture2D": [
+        "/Game/Models/forge_mecha/titan_06/Titan_ORM",
+        "/Game/Models/forge_mecha/titan_06/Titan_BaseColor",
+        "/Game/Models/forge_mecha/titan_06/Titan_Normal"
+      ],
+      "Skeleton": [
+        "/Game/Models/forge_mecha/titan_06/titan_06_Skeleton"
+      ],
+      "PhysicsAsset": [
+        "/Game/Models/forge_mecha/titan_06/titan_06_PhysicsAsset"
+      ]
+    }
+  },
+  {
+    "source": "/home/hiepcao/IronDawn/MODEL 3D/forge-mecha/vanguard-07.glb",
+    "dest": "/Game/Models/forge_mecha/vanguard_07",
+    "imported": [
+      "/Game/Models/forge_mecha/vanguard_07/VANGUARD_signal_yellow_trim.VANGUARD_signal_yellow_trim",
+      "/Game/Models/forge_mecha/vanguard_07/vanguard-07_PhysicsAsset.vanguard-07_PhysicsAsset",
+      "/Game/Models/forge_mecha/vanguard_07/Vanguard_Emission.Vanguard_Emission",
+      "/Game/Models/forge_mecha/vanguard_07/VANGUARD_beam_emitter_emission.VANGUARD_beam_emitter_emission",
+      "/Game/Models/forge_mecha/vanguard_07/VANGUARD_sensor_emission.VANGUARD_sensor_emission",
+      "/Game/Models/forge_mecha/vanguard_07/Vanguard_Normal.Vanguard_Normal",
+      "/Game/Models/forge_mecha/vanguard_07/VANGUARD_graphite_actuators.VANGUARD_graphite_actuators",
+      "/Game/Models/forge_mecha/vanguard_07/Vanguard_ORM.Vanguard_ORM",
+      "/Game/Models/forge_mecha/vanguard_07/Vanguard_BaseColor.Vanguard_BaseColor",
+      "/Game/Models/forge_mecha/vanguard_07/vanguard-07_Skeleton.vanguard-07_Skeleton",
+      "/Game/Models/forge_mecha/vanguard_07/VANGUARD_white_armor__cobalt_chest_and_signal_red.VANGUARD_white_armor__cobalt_chest_and_signal_red",
+      "/Game/Models/forge_mecha/vanguard_07/vanguard-07.vanguard-07",
+      "/Game/Models/forge_mecha/vanguard_07/Run.Run",
+      "/Game/Models/forge_mecha/vanguard_07/ShieldGuard.ShieldGuard",
+      "/Game/Models/forge_mecha/vanguard_07/Sentinel.Sentinel",
+      "/Game/Models/forge_mecha/vanguard_07/RifleBurst.RifleBurst",
+      "/Game/Models/forge_mecha/vanguard_07/KneelFire.KneelFire",
+      "/Game/Models/forge_mecha/vanguard_07/BoostJump.BoostJump",
+      "/Game/Models/forge_mecha/vanguard_07/Backflip.Backflip"
+    ],
+    "assets": {
+      "Texture2D": [
+        "/Game/Models/forge_mecha/vanguard_07/Vanguard_BaseColor",
+        "/Game/Models/forge_mecha/vanguard_07/Vanguard_ORM",
+        "/Game/Models/forge_mecha/vanguard_07/Vanguard_Normal",
+        "/Game/Models/forge_mecha/vanguard_07/Vanguard_Emission"
+      ],
+      "MaterialInstanceConstant": [
+        "/Game/Models/forge_mecha/vanguard_07/VANGUARD_graphite_actuators",
+        "/Game/Models/forge_mecha/vanguard_07/VANGUARD_sensor_emission",
+        "/Game/Models/forge_mecha/vanguard_07/VANGUARD_beam_emitter_emission",
+        "/Game/Models/forge_mecha/vanguard_07/VANGUARD_signal_yellow_trim",
+        "/Game/Models/forge_mecha/vanguard_07/VANGUARD_white_armor_cobalt_chest_and_signal_red"
+      ],
+      "PhysicsAsset": [
+        "/Game/Models/forge_mecha/vanguard_07/vanguard_07_PhysicsAsset"
+      ],
+      "Skeleton": [
+        "/Game/Models/forge_mecha/vanguard_07/vanguard_07_Skeleton"
+      ],
+      "SkeletalMesh": [
+        "/Game/Models/forge_mecha/vanguard_07/Robot_vanguard_07"
+      ],
+      "AnimSequence": [
+        "/Game/Models/forge_mecha/vanguard_07/Run",
+        "/Game/Models/forge_mecha/vanguard_07/ShieldGuard",
+        "/Game/Models/forge_mecha/vanguard_07/Sentinel",
+        "/Game/Models/forge_mecha/vanguard_07/RifleBurst",
+        "/Game/Models/forge_mecha/vanguard_07/KneelFire",
+        "/Game/Models/forge_mecha/vanguard_07/BoostJump",
+        "/Game/Models/forge_mecha/vanguard_07/Backflip"
+      ]
+    }
+  }
+]

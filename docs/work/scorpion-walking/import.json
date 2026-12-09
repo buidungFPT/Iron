@@ -1,0 +1,28 @@
+{
+  "mesh": "/Game/Models/wr_scorpion/Walking/Robot_ScorpionWalking.Robot_ScorpionWalking",
+  "bones": [
+    "ScorpionWalkingRig",
+    "B",
+    "L1-L",
+    "L2-L",
+    "L3-L",
+    "L4-L",
+    "L1-R",
+    "L2-R",
+    "L3-R",
+    "L4-R",
+    "Head",
+    "scorpion_ability_door",
+    "scorpion_ability_left_part",
+    "scorpion_ability_right_part",
+    "scorpion_tail4",
+    "scorpion_tail3",
+    "scorpion_tail2",
+    "scorpion_tail1",
+    "scorpion_ability_lower_tail_door",
+    "scorpion_ability_upper_tail_door"
+  ],
+  "materials": [
+    "/Game/Models/wr_scorpion/Materials/M_standard59.M_standard59"
+  ]
+}

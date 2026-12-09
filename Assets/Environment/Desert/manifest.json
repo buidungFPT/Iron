@@ -1,0 +1,31 @@
+{
+  "textures": [
+    "T_Asphalt.png",
+    "T_Asphalt_N.png",
+    "T_Asphalt_ORM.png",
+    "T_Bark.png",
+    "T_Bark_N.png",
+    "T_Bark_ORM.png",
+    "T_Concrete.png",
+    "T_Concrete_N.png",
+    "T_Concrete_ORM.png",
+    "T_Leaf.png",
+    "T_Leaf_N.png",
+    "T_Leaf_ORM.png",
+    "T_Rock.png",
+    "T_Rock_N.png",
+    "T_Rock_ORM.png",
+    "T_Roof.png",
+    "T_Roof_N.png",
+    "T_Roof_ORM.png",
+    "T_Sand.png",
+    "T_Sand_N.png",
+    "T_Sand_ORM.png"
+  ],
+  "meshes": [
+    "SM_ChamferBlock.obj",
+    "SM_DesertRock.obj",
+    "SM_PalmCrown.obj",
+    "SM_PalmTrunk.obj"
+  ]
+}

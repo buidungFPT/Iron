@@ -1,0 +1,68 @@
+{
+  "loose_vertices": 0,
+  "duplicate_faces": 0,
+  "bbox": {
+    "min": [
+      -5.944748693309521e-09,
+      -0.1901857703924179,
+      -0.15200001001358032
+    ],
+    "max": [
+      1.5500000715255737,
+      0.14499999582767487,
+      0.2759999930858612
+    ]
+  },
+  "dimensions": [
+    1.5500000774703224,
+    0.3351857662200928,
+    0.42800000309944153
+  ],
+  "triangles": 17847,
+  "material_slots": 1,
+  "socket_to_max_x": 1.1920928955078125e-07,
+  "checks": {
+    "one_mesh": true,
+    "min_x": true,
+    "length": true,
+    "width": true,
+    "height": true,
+    "triangles": true,
+    "slots": true,
+    "socket": true,
+    "origin": true,
+    "no_loose_vertices": true,
+    "no_duplicate_faces": true,
+    "textures": true
+  },
+  "blend_texture_connections": {
+    "T_W_Stillwatch_BaseColor": {
+      "linked": true,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "T_W_Stillwatch_Normal": {
+      "linked": true,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "T_W_Stillwatch_ORM": {
+      "linked": true,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "T_W_Stillwatch_Emissive": {
+      "linked": true,
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  }
+}

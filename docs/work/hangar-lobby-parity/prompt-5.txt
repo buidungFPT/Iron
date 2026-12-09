@@ -1,0 +1,30 @@
+Bạn là phiên 5/11 (lane 5) trong đợt làm sảnh Hangar mobile của IronDawn, dự án /home/hiepcao/IronDawn (UE 5.4.4). 10 phiên Codex khác đang sửa cùng codebase song song.
+
+BẮT BUỘC đọc trước, theo thứ tự, rồi chỉ đọc thêm source trong phạm vi được giao (không quét cả repo):
+1. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/context.md  (ràng buộc, phân công file, khóa build, hợp đồng API)
+2. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lobby-inventory.md  (chỉ các mục: X1, X2)
+3. api.md của lane bạn phụ thuộc (nếu có): (không)
+
+Ranh giới cứng (chi tiết trong context.md):
+- Chỉ sửa/tạo: mới Source/IronDawn/IDUIBadge.h/.cpp, IDUICountdown.h/.cpp, IDUIWidgetTests.cpp. Cần đổi file lane khác → ghi yêu cầu vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-5/api.md, không tự sửa. Không hoàn tác thay đổi của phiên khác.
+- Không commit/push, không đọc secret, không tắt Unreal Editor của user.
+- Ghi sha256sum file có sẵn trước khi sửa vào lane-5/result.md.
+- Source luôn build được; build/test chỉ qua: flock /tmp/irondawn-lobby-parity.lock ...  (xem context.md).
+- Không sao chép nhận diện War Robots (tên tiền/robot/sự kiện, icon, art, âm thanh, màu). Dùng bảng màu và tên IronDawn trong context.md.
+- World bị pause ở sảnh: thứ gì chuyển động phải tick khi pause.
+- TDD: automation test trước (tên IronDawn.UIWidgets.*), thấy fail rồi mới code.
+
+VIỆC CỦA BẠN
+Công bố API trong lane-5/api.md NGAY ĐẦU (lane 7–10 phụ thuộc), rồi làm:
+- SIDBadge: chấm đỏ / số (1–99, ">99") / dấu "!", ẩn khi 0; TAttribute<int32> Count, bool bAlert; dùng phủ góc trên phải một nút (helper IDWithBadge(TSharedRef<SWidget>, TAttribute<int32>, bool)).
+- SIDCountdown: TAttribute<FDateTime> EndUtc + nguồn thời gian ghi đè được; định dạng tiếng Việt gọn: "41n 6g", "1g 30p", "45p", "12s"; hết hạn → text cấu hình được.
+- Hàm thuần IDFormatRemaining(FTimespan) có test.
+
+TIÊU CHÍ HOÀN THÀNH
+Test định dạng mọi khoảng (ngày/giờ/phút/giây/hết hạn), badge ẩn/hiện/giới hạn; build + test pass.
+
+KẾT QUẢ (ghi file, không trả nội dung dài trong chat)
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-5/api.md — API SIDBadge/SIDCountdown/IDFormatRemaining.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-5/result.md — thay đổi, danh sách file + sha256 trước khi sửa, lệnh test đã chạy + kết quả, vấn đề còn lại.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-5/questions.md — nếu bị chặn/cần quyết định (rồi báo user).
+- Xong: ghi DONE vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-5/READY. Trả user 3–5 dòng tóm tắt + đường dẫn tuyệt đối.

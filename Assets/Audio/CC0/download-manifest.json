@@ -1,0 +1,149 @@
+{
+  "downloads": [
+    {
+      "file": "Originals/mech-stomp-step-sound/stomp.flac",
+      "url": "https://opengameart.org/sites/default/files/stomp.flac",
+      "bytes": 12135,
+      "sha256": "c9114c31ab07a371db12bfb22190d3a8e08424813319b67b6040df1f23fa9bba",
+      "source": "https://opengameart.org/content/mech-stomp-step-sound",
+      "author": "hc; qubodup",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/mechanical-explosion/mechanical_explosion.wav",
+      "url": "https://opengameart.org/sites/default/files/mechanical_explosion.wav",
+      "bytes": 522402,
+      "sha256": "13e9f713bd0d5921b223b01d29d68bb7625a1a1fbf1894af35ebfd5ef72c8632",
+      "source": "https://opengameart.org/content/mechanical-explosion",
+      "author": "Spring Spring",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/25-cc0-bang-firework-sfx/25-CC0-bang-sfx.zip",
+      "url": "https://opengameart.org/sites/default/files/25-CC0-bang-sfx.zip",
+      "bytes": 1390498,
+      "sha256": "c0c9ecc11e2dc0d190f0cced755569858234b8528286bc83becb6314c663407f",
+      "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+      "author": "rubberduck",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/sci-fi-sounds/sci-fi_sounds.zip",
+      "url": "https://opengameart.org/sites/default/files/sci-fi_sounds.zip",
+      "bytes": 5875104,
+      "sha256": "119340f351a5098ad814f78719438c0da355a9ce8a4c8a3af6a8d48aa3d49e04",
+      "source": "https://opengameart.org/content/sci-fi-sounds",
+      "author": "Kenney",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/doomsday-laser-cannon-sound-effect/doomsday_laser_cannon_long.wav",
+      "url": "https://opengameart.org/sites/default/files/doomsday_laser_cannon_long.wav",
+      "bytes": 3712418,
+      "sha256": "a8bec22b2ab2af66cb5b49d87f90c6348f5851a9902bf9ebfe2ac727f902d0a4",
+      "source": "https://opengameart.org/content/doomsday-laser-cannon-sound-effect",
+      "author": "TAD",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/doomsday-laser-cannon-sound-effect/doomsday_laser_cannon_midium_.wav",
+      "url": "https://opengameart.org/sites/default/files/doomsday_laser_cannon_midium_.wav",
+      "bytes": 2029366,
+      "sha256": "8544a679616061a29885ddb23eeb8d605c0b83b0ab190df99d3190b33503a8a8",
+      "source": "https://opengameart.org/content/doomsday-laser-cannon-sound-effect",
+      "author": "TAD",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/doomsday-laser-cannon-sound-effect/doomsday_laser_cannon_short.wav",
+      "url": "https://opengameart.org/sites/default/files/doomsday_laser_cannon_short.wav",
+      "bytes": 619388,
+      "sha256": "434b3a06d91260e61452b5cde8ff71ab8306cf0ad4551af6fd2a11b674937ba6",
+      "source": "https://opengameart.org/content/doomsday-laser-cannon-sound-effect",
+      "author": "TAD",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/mechanical-sounds/clank1.wav",
+      "url": "https://opengameart.org/sites/default/files/clank1.wav",
+      "bytes": 59436,
+      "sha256": "899a46a8423fa0ca349b3c70a07a422d1eaa3a58695ce6facfbae074dd70226f",
+      "source": "https://opengameart.org/content/mechanical-sounds",
+      "author": "BMacZero",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/mechanical-sounds/lightclunk1.wav",
+      "url": "https://opengameart.org/sites/default/files/lightclunk1.wav",
+      "bytes": 32812,
+      "sha256": "d5a2aa8764c02924f6ed6fbaad0c650ab2d57ec57a626cee9e6645f941dbc8fa",
+      "source": "https://opengameart.org/content/mechanical-sounds",
+      "author": "BMacZero",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/mechanical-sounds/lightclunk2.wav",
+      "url": "https://opengameart.org/sites/default/files/lightclunk2.wav",
+      "bytes": 26668,
+      "sha256": "987be837a5941ded9a81572c319b9bf8f57d9f89741a5781fc7104adc87d60f5",
+      "source": "https://opengameart.org/content/mechanical-sounds",
+      "author": "BMacZero",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/mechanical-sounds/mechanical1.wav",
+      "url": "https://opengameart.org/sites/default/files/mechanical1.wav",
+      "bytes": 80940,
+      "sha256": "de520ad93fa9f4df357b31a8fdef7778d8df994574c861f9337d5241fee5db33",
+      "source": "https://opengameart.org/content/mechanical-sounds",
+      "author": "BMacZero",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/mechanical-sounds/mechanical2.wav",
+      "url": "https://opengameart.org/sites/default/files/mechanical2.wav",
+      "bytes": 53292,
+      "sha256": "27b4b6c3517c90d635295fca48fccd747950f869d680c871662f26038c3665ef",
+      "source": "https://opengameart.org/content/mechanical-sounds",
+      "author": "BMacZero",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/mechanical-sounds/rattle1.wav",
+      "url": "https://opengameart.org/sites/default/files/rattle1.wav",
+      "bytes": 68652,
+      "sha256": "65ae71cd800986e4e4c0c1a180221c0f240f6ffd9e306f8634c0335a5e3f039a",
+      "source": "https://opengameart.org/content/mechanical-sounds",
+      "author": "BMacZero",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/mechanical-sounds/squeakyclick1.wav",
+      "url": "https://opengameart.org/sites/default/files/squeakyclick1.wav",
+      "bytes": 35884,
+      "sha256": "27b9430c35123a6b2e662b4268adb2238c59fa02522b060756d47666c6b0ffe0",
+      "source": "https://opengameart.org/content/mechanical-sounds",
+      "author": "BMacZero",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/mechanical-sounds/squeakyclick2.wav",
+      "url": "https://opengameart.org/sites/default/files/squeakyclick2.wav",
+      "bytes": 48172,
+      "sha256": "33adab3bd231593b4d1a7d3735b869275550e469fa6656ff7f836d8c391e5f0e",
+      "source": "https://opengameart.org/content/mechanical-sounds",
+      "author": "BMacZero",
+      "license": "CC0-1.0"
+    },
+    {
+      "file": "Originals/mechanical-sounds/typewriter.wav",
+      "url": "https://opengameart.org/sites/default/files/typewriter.wav",
+      "bytes": 10334,
+      "sha256": "f62eade0c6b597f9faa00406ff74924d61f75ff770b906e45b90388b81907bd3",
+      "source": "https://opengameart.org/content/mechanical-sounds",
+      "author": "BMacZero",
+      "license": "CC0-1.0"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,28 @@
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vscode/
+*.sln
+
+# Raw downloaded model packs (2.7 GB, several files >100 MB); the game uses the imported copies in Content/
+MODEL 3D/
+
+# Python caches, tool logs and throwaway screenshots
+__pycache__/
+*.pyc
+*.log
+*.blend1
+docs/work/**/shots/
+
+# Only the robot models the game references (verified via the asset registry from /Game/Maps/Arena + code paths).
+# The rest are review/candidate imports; their sources stay local in MODEL 3D/.
+Content/Models/*
+!Content/Models/wr_scorpion/
+!Content/Models/cryptic_fenrir_rig/
+!Content/Models/wr_titans_kid/
+!Content/Models/forge_mecha/
+Content/Models/forge_mecha/*
+!Content/Models/forge_mecha/ronin_04/
+# Dev-only review map that needs the excluded models.
+Content/Maps/NewRobotReview.umap

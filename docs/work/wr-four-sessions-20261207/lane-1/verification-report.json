@@ -1,0 +1,359 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "hiepcao-MS-7D22",
+			"instance": "F772B66B1D2A47D2A452AC1573FFED0A",
+			"instanceName": "hiepcao-MS-7D22-526547",
+			"platform": "LinuxEditor",
+			"oSVersion": "Ubuntu 24.04.5 LTS 7.0.0-44-generic",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce GTX 1650 (NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build  (dvs-builder@U22-I3-AF05-06-2)  Wed Aug 26 05:20:50 UTC 2026)",
+			"cPUModel": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+			"rAMInGB": 32,
+			"renderMode": "SM5",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.12.07-19.51.06",
+	"succeeded": 16,
+	"succeededWithWarnings": 3,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.69075298309326172,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Deployment",
+			"fullTestPath": "IronDawn.FrontEnd.Deployment",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.042693682014942169,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Warning",
+						"message": "LogStreaming: Failed to read file '../../../../../IronDawn/Saved/SaveGames/IronDawnFrontendTest_199010A846964B91A919760CDB1CD43D.sav' error. [log]",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "/home/hiepcao/IronDawn/Source/IronDawn/IDProgression.cpp",
+					"lineNumber": 27,
+					"timestamp": "2026.12.07-12.51.05"
+				}
+			],
+			"warnings": 1,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Persistence",
+			"fullTestPath": "IronDawn.Progression.Persistence",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.0080675911158323288,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Warning",
+						"message": "LogStreaming: Failed to read file '../../../../../IronDawn/Saved/SaveGames/IronDawnTest_4567335ACE424104A3E8820049458BE5.sav' error. [log]",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "/home/hiepcao/IronDawn/Source/IronDawn/IDProgression.cpp",
+					"lineNumber": 27,
+					"timestamp": "2026.12.07-12.51.06"
+				}
+			],
+			"warnings": 1,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Rules",
+			"fullTestPath": "IronDawn.Progression.Rules",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.011972584761679173,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Warning",
+						"message": "LogStreaming: Failed to read file '../../../../../IronDawn/Saved/SaveGames/IronDawnTest_39DBF548ACED4DD3B6C82E7A46543BB4.sav' error. [log]",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "/home/hiepcao/IronDawn/Source/IronDawn/IDProgression.cpp",
+					"lineNumber": 27,
+					"timestamp": "2026.12.07-12.51.06"
+				}
+			],
+			"warnings": 1,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CatalogIntegrity",
+			"fullTestPath": "IronDawn.Arsenal.CatalogIntegrity",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.0084478305652737617,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Combat",
+			"fullTestPath": "IronDawn.Arsenal.Combat",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.10406927019357681,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CompatibleCycles",
+			"fullTestPath": "IronDawn.Arsenal.CompatibleCycles",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.0061215800233185291,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "HardpointValidation",
+			"fullTestPath": "IronDawn.Combat.HardpointValidation",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.0079486733302474022,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "LoadoutRoles",
+			"fullTestPath": "IronDawn.Combat.LoadoutRoles",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.0082780448719859123,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MagazineRules",
+			"fullTestPath": "IronDawn.Combat.MagazineRules",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.0082927374169230461,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ShieldOverflow",
+			"fullTestPath": "IronDawn.Combat.ShieldOverflow",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.0082369288429617882,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CombatPresentation",
+			"fullTestPath": "IronDawn.Demo.CombatPresentation",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.049357406795024872,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Contract",
+			"fullTestPath": "IronDawn.FrontEnd.Contract",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.0079908091574907303,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ImportedRobotAppearance",
+			"fullTestPath": "IronDawn.Integration.ImportedRobotAppearance",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.01170632615685463,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ServerMatch",
+			"fullTestPath": "IronDawn.Integration.ServerMatch",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.040995307266712189,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TimedDesert",
+			"fullTestPath": "IronDawn.Integration.TimedDesert",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.068345509469509125,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "DeploymentLedger",
+			"fullTestPath": "IronDawn.Match.DeploymentLedger",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.16786724328994751,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FenrirWalking",
+			"fullTestPath": "IronDawn.Movement.FenrirWalking",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.097341485321521759,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "60 FPS maximum-speed ankle error: 0.001 cm",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.07-12.51.06"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "15 FPS maximum-speed ankle error: 0.001 cm",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.12.07-12.51.06"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Inventory",
+			"fullTestPath": "IronDawn.Progression.Inventory",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.012533833272755146,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SelectionLifecycle",
+			"fullTestPath": "IronDawn.Targeting.SelectionLifecycle",
+			"state": "Success",
+			"deviceInstance": [
+				"F772B66B1D2A47D2A452AC1573FFED0A"
+			],
+			"duration": 0.020486107096076012,
+			"dateTime": "0001.01.01-00.00.00",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

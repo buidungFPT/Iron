@@ -1,0 +1,92 @@
+{
+  "blender_version": "4.5.15 LTS",
+  "bbox_min": [
+    -6.381863038029678e-09,
+    -0.20500004291534424,
+    -0.17298218607902527
+  ],
+  "bbox_max": [
+    1.6050000190734863,
+    0.20499998331069946,
+    0.17000000178813934
+  ],
+  "dimensions_m": [
+    1.6050000254553494,
+    0.4100000262260437,
+    0.3429821878671646
+  ],
+  "triangles": 18892,
+  "material_slots": 1,
+  "socket_to_max_x": 0.0,
+  "fbx_texture_connections": {
+    "T_W_StormReed_BaseColor": {
+      "connected": true,
+      "exists": true,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "T_W_StormReed_Emissive": {
+      "connected": true,
+      "exists": true,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "T_W_StormReed_Normal": {
+      "connected": true,
+      "exists": true,
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "texture_connections_in_blend": {
+    "T_W_StormReed_BaseColor": {
+      "connected": true,
+      "exists": true,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "T_W_StormReed_Emissive": {
+      "connected": true,
+      "exists": true,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "T_W_StormReed_Normal": {
+      "connected": true,
+      "exists": true,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "T_W_StormReed_ORM": {
+      "connected": true,
+      "exists": true,
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "fbx_orm_auto_connection": false,
+  "checks": {
+    "one_mesh": true,
+    "min_x": true,
+    "dimensions": true,
+    "triangles": true,
+    "slots": true,
+    "socket": true,
+    "textures": true
+  },
+  "pass": true
+}

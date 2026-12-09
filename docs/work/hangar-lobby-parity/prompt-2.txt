@@ -1,0 +1,30 @@
+Bạn là phiên 2/11 (lane 2) trong đợt làm sảnh Hangar mobile của IronDawn, dự án /home/hiepcao/IronDawn (UE 5.4.4). 10 phiên Codex khác đang sửa cùng codebase song song.
+
+BẮT BUỘC đọc trước, theo thứ tự, rồi chỉ đọc thêm source trong phạm vi được giao (không quét cả repo):
+1. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/context.md  (ràng buộc, phân công file, khóa build, hợp đồng API)
+2. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lobby-inventory.md  (chỉ các mục: V4, V5, C3 (phần hiển thị bệ trống))
+3. api.md của lane bạn phụ thuộc (nếu có): lane-3/api.md, lane-6/api.md
+
+Ranh giới cứng (chi tiết trong context.md):
+- Chỉ sửa/tạo: Source/IronDawn/IDHangarDisplay.h/.cpp, IDHangarTests.cpp, IDRobotVisuals.h/.cpp. Cần đổi file lane khác → ghi yêu cầu vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-2/api.md, không tự sửa. Không hoàn tác thay đổi của phiên khác.
+- Không commit/push, không đọc secret, không tắt Unreal Editor của user.
+- Ghi sha256sum file có sẵn trước khi sửa vào lane-2/result.md.
+- Source luôn build được; build/test chỉ qua: flock /tmp/irondawn-lobby-parity.lock ...  (xem context.md).
+- Không sao chép nhận diện War Robots (tên tiền/robot/sự kiện, icon, art, âm thanh, màu). Dùng bảng màu và tên IronDawn trong context.md.
+- World bị pause ở sảnh: thứ gì chuyển động phải tick khi pause.
+- TDD: automation test trước (tên IronDawn.Hangar.*), thấy fail rồi mới code.
+
+VIỆC CỦA BẠN
+A. V4 idle: robot đứng yên có nhún thở nhẹ ở thân/model, súng lắc/xoay chậm; robot đang chọn quay nhẹ về phía camera. Chạy khi world pause; tắt ở chất lượng 0.
+B. V5 bệ nâng: khi RebuildBay đổi khung/súng hoặc khi chọn bay: robot cũ hạ xuống dưới mặt bệ, robot mới nâng lên (~0.6 s), có tia quét sáng mỏng. Cung cấp API cho lane 1/11 kích hoạt.
+C. Bay trống: hỗ trợ hiển thị bệ không có robot (archetype INDEX_NONE theo API lane 6) với điểm neo cho nút "+" (GetPadTop vẫn hợp lệ).
+D. Khi lane 3 READY: thay BuildStage() hiện tại bằng API của IDHangarStage (giữ vòng chọn bệ hoạt động).
+
+TIÊU CHÍ HOÀN THÀNH
+Test cho trạng thái animation (thời lượng nâng, vị trí cuối đúng bệ, idle không trôi khỏi bệ), bay trống; test Hangar.* cũ pass; build + test pass.
+
+KẾT QUẢ (ghi file, không trả nội dung dài trong chat)
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-2/api.md — API hiệu ứng (PlayBayTransition, SetIdleEnabled, bay trống) cho lane 1/11; yêu cầu gửi lane 6 nếu cần.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-2/result.md — thay đổi, danh sách file + sha256 trước khi sửa, lệnh test đã chạy + kết quả, vấn đề còn lại.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-2/questions.md — nếu bị chặn/cần quyết định (rồi báo user).
+- Xong: ghi DONE vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-2/READY. Trả user 3–5 dòng tóm tắt + đường dẫn tuyệt đối.

@@ -1,0 +1,2 @@
+using UnrealBuildTool;
+public class IronDawn : ModuleRules { public IronDawn(ReadOnlyTargetRules Target) : base(Target) { PCHUsage=PCHUsageMode.UseExplicitOrSharedPCHs; bUseUnity=false; /* UI .cpp files define same-named colors in anonymous namespaces */ PublicDependencyModuleNames.AddRange(new string[]{"Core","CoreUObject","Engine","InputCore","AIModule","NavigationSystem","UMG","Slate","SlateCore","NetCore","CoreOnline"}); } }

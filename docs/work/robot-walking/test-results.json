@@ -1,0 +1,81 @@
+{
+  "source": "/tmp/irondawn-walking-tests.log",
+  "tests": [
+    {
+      "path": "IronDawn.Arsenal.CatalogIntegrity",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Arsenal.Combat",
+      "result": "Fail"
+    },
+    {
+      "path": "IronDawn.Arsenal.CompatibleCycles",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Combat.HardpointValidation",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Combat.LoadoutRoles",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Combat.MagazineRules",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Combat.ShieldOverflow",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Demo.CombatPresentation",
+      "result": "Fail"
+    },
+    {
+      "path": "IronDawn.FrontEnd.Contract",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.FrontEnd.Deployment",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Integration.ImportedRobotAppearance",
+      "result": "Fail"
+    },
+    {
+      "path": "IronDawn.Integration.ServerMatch",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Integration.TimedDesert",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Match.DeploymentLedger",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Movement.FenrirWalking",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Progression.Inventory",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Progression.Persistence",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Progression.Rules",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Targeting.SelectionLifecycle",
+      "result": "Success"
+    }
+  ]
+}

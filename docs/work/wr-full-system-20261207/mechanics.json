@@ -1,0 +1,2236 @@
+{
+  "as_of": "2026-12-07",
+  "scope": "Coverage targets; not an exhaustive item catalogue or proof of implementation",
+  "evidence_legend": {
+    "E": "Official text confirms existence; current parameters unverified",
+    "H": "Historical official reference",
+    "T": "Account/cohort experiment",
+    "U": "Needs further verification",
+    "D": "Proposed IronDawn engineering acceptance; not a claim about WR internals"
+  },
+  "requirements": [
+    {
+      "id": "A01",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "Move/strafe/turn",
+      "evidence": "D",
+      "sources": [
+        "S23"
+      ],
+      "acceptance_proposal": "Đo tốc độ, gia tốc, leo dốc và scale cm/m.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "A02",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "Chân, thân và turret độc lập",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Bước chân khớp vận tốc; ngắm không xoay sai chân.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "A03",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "Camera third-person và va chạm",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Cover sát tường không gây bắn xuyên vật cản.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "A04",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "Auto/manual target và cycle",
+      "evidence": "E",
+      "sources": [
+        "S23"
+      ],
+      "acceptance_proposal": "Giữ/chuyển mục tiêu ổn định, UI rõ lựa chọn.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "A05",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "Ưu tiên mục tiêu",
+      "evidence": "E",
+      "sources": [
+        "S23"
+      ],
+      "acceptance_proposal": "Có setting; trọng số tự chọn phải ghi đề xuất.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "A06",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "LOS, range, lock acquisition/loss",
+      "evidence": "D",
+      "sources": [
+        "S23"
+      ],
+      "acceptance_proposal": "Server kiểm tra lại mục tiêu tại phát bắn.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "A07",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "Touch và keyboard/mouse",
+      "evidence": "D",
+      "sources": [
+        "S04"
+      ],
+      "acceptance_proposal": "Thao tác tương đương; tránh input kẹt khi mở menu.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "A08",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "Remap/scale combat HUD",
+      "evidence": "E",
+      "sources": [
+        "S04"
+      ],
+      "acceptance_proposal": "Lưu layout, reset default, safe area.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "A09",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "Jump/dash/flight/hover",
+      "evidence": "H",
+      "sources": [
+        "S22"
+      ],
+      "acceptance_proposal": "Test collision, landing và không vượt ranh map.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "A10",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "Teleport đi/về, cancel",
+      "evidence": "E",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Vị trí đích hợp lệ; không teleport vào vật cản.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "A11",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "Melee và va chạm trong ability",
+      "evidence": "E",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Một đòn không nhân hit từ cùng contact.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "A12",
+      "group": "Điều khiển và cảm giác robot",
+      "owner": 1,
+      "mechanic": "PhaseThrough xuyên chassis",
+      "evidence": "U",
+      "sources": [
+        "S09"
+      ],
+      "acceptance_proposal": "Kiểm rõ xuyên robot hay cả môi trường; không tự suy.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B01",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Light/Medium/Heavy hardpoints",
+      "evidence": "E",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Chặn sai mount; mỗi nòng có transform đúng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B02",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Titan Alpha/Beta",
+      "evidence": "H",
+      "sources": [
+        "S22"
+      ],
+      "acceptance_proposal": "Không cho lắp sang chassis thường.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B03",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Magazine/reload từng hardpoint",
+      "evidence": "D",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Bắn/nạp một khẩu không reset khẩu khác.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B04",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Salvo/burst/pellets",
+      "evidence": "D",
+      "sources": [
+        "S08"
+      ],
+      "acceptance_proposal": "Đếm projectile và damage không nhân ngoài định nghĩa.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B05",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Reload cả băng và từng viên",
+      "evidence": "E",
+      "sources": [
+        "S08"
+      ],
+      "acceptance_proposal": "Kiểm partial reload và giữ nút fire.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B06",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Reload while firing",
+      "evidence": "U",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Tra theo family, không áp chung mọi súng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B07",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Heat/overheat/cooldown",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Meter, pause và cooldown được server quản lý.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B08",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Hitscan/beam/projectile/guided",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Mỗi delivery có bài test travel/occlusion riêng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B09",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Arc/artillery và indirect fire",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Min range, lock, vật cản cần đo riêng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B10",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Chain/ricochet",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Giới hạn target, bounce và duplicate hit.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B11",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Mines và delayed detonation",
+      "evidence": "E",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Owner chết/đổi round phải cleanup đúng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B12",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Splash radius và shielding",
+      "evidence": "D",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Không coi mọi AoE đều bỏ qua mọi cover/shield.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B13",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Kinetic/energy/explosive/sonic",
+      "evidence": "H",
+      "sources": [
+        "S03"
+      ],
+      "acceptance_proposal": "Damage channel và exception theo weapon definition.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B14",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Distance/continuous-fire scaling",
+      "evidence": "U",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Tách modifier khỏi damage gốc; tra từng family.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B15",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Life-steal/repair-on-hit",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Không hồi từ hit không hợp lệ hoặc đồng đội.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B16",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Percentage/max-durability damage",
+      "evidence": "E",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Tách base damage, cap và damage type.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B17",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Weapon destruction và bảo vệ súng",
+      "evidence": "E",
+      "sources": [
+        "S08"
+      ],
+      "acceptance_proposal": "Có ngoại lệ item; xác suất/ngưỡng chưa xác minh.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B18",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Damage chân/limp",
+      "evidence": "U",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Chưa có nguồn đủ chắc; cần capture, không bịa threshold.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "B19",
+      "group": "Vũ khí và sát thương",
+      "owner": 1,
+      "mechanic": "Counterplay theo lớp weapon",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Mỗi family cần profile shield/range/status thật.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C01",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "HP hiện tại / grey / maximum HP",
+      "evidence": "E",
+      "sources": [
+        "S23"
+      ],
+      "acceptance_proposal": "Tách damage thường, grey và giảm maximum.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C02",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Physical shield và hướng chắn",
+      "evidence": "E",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Trace theo hình học và hướng, không thanh shield toàn thân.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C03",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Ancile",
+      "evidence": "U",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Tra loại damage bị chặn và ngoại lệ hiện tại.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C04",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Aegis capacity/regeneration",
+      "evidence": "E",
+      "sources": [
+        "S15"
+      ],
+      "acceptance_proposal": "Break, regen delay và owner lifecycle.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C05",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Absorber theo thời gian",
+      "evidence": "E",
+      "sources": [
+        "S08"
+      ],
+      "acceptance_proposal": "Không giản lược thành Aegis nhiều HP.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C06",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Forcefield nhiều lớp",
+      "evidence": "E",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Giảm damage theo trạng thái, không lẫn physical shield.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C07",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Defense Points / mitigation",
+      "evidence": "E",
+      "sources": [
+        "S02"
+      ],
+      "acceptance_proposal": "Tra công thức/cap; phân biệt giảm DP và xuyên DP.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C08",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Reflector và damage redirection",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Không phản xạ đệ quy; tách blocked và returned damage.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C09",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Stealth / Invisibility",
+      "evidence": "E",
+      "sources": [
+        "S08"
+      ],
+      "acceptance_proposal": "Không dùng chung flag; đo quy tắc lock/hit riêng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C10",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Quantum Radar/Sensor",
+      "evidence": "E",
+      "sources": [
+        "S02"
+      ],
+      "acceptance_proposal": "Range/active window và counter tương ứng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C11",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Shieldbreaker",
+      "evidence": "H",
+      "sources": [
+        "S23"
+      ],
+      "acceptance_proposal": "Tách bypass energy shield khỏi phá capacity.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C12",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Phase Shift/invulnerability",
+      "evidence": "U",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Test trạng thái mục tiêu, damage và capture khi phase.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C13",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "DoT / corrosion",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Stack, tick, source credit và expiry.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C14",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Freeze / Lock-down",
+      "evidence": "E",
+      "sources": [
+        "S02"
+      ],
+      "acceptance_proposal": "Accumulation, active và immunity là ba state.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C15",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Suppression",
+      "evidence": "E",
+      "sources": [
+        "S02"
+      ],
+      "acceptance_proposal": "Không chặn hoàn toàn fire nếu chỉ giảm damage.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C16",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "EMP",
+      "evidence": "E",
+      "sources": [
+        "S23"
+      ],
+      "acceptance_proposal": "Danh sách hành động bị khóa theo nguồn; không khóa tất cả.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C17",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Blind / Rust / Slowdown",
+      "evidence": "E",
+      "sources": [
+        "S23"
+      ],
+      "acceptance_proposal": "Từng effect có counter, timer và icon riêng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C18",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Blast accumulation/trigger",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Không nổ mỗi viên nếu chưa đạt ngưỡng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C19",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Deathmark / Taunt / Gravity",
+      "evidence": "U",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Tra semantics/source/counter trước khi triển khai.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C20",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "CLEANSE / Anticontrol / immunity",
+      "evidence": "E",
+      "sources": [
+        "S23"
+      ],
+      "acceptance_proposal": "Gỡ effect nào, tiêu charge nào, còn immunity nào.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C21",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Last Stand/Amplifier stacks",
+      "evidence": "E",
+      "sources": [
+        "S02"
+      ],
+      "acceptance_proposal": "Ngưỡng, rearm, stacking và one-life/battle scope.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C22",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Repair ally / self / grey repair",
+      "evidence": "E",
+      "sources": [
+        "S23"
+      ],
+      "acceptance_proposal": "Không vượt cap; source reward đúng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "C23",
+      "group": "Phòng thủ và trạng thái",
+      "owner": 1,
+      "mechanic": "Buff stacking và thứ tự tính damage",
+      "evidence": "D",
+      "sources": [
+        "S02"
+      ],
+      "acceptance_proposal": "Đặc tả thứ tự riêng, test kết hợp nhiều nguồn.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D01",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Nhiều Hangar Decks",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Chọn từ kho hangar; giới hạn deploy do mode quản lý.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D02",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Stable item instance và inventory",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Hai khẩu cùng definition vẫn là hai instance.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D03",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Equip/unequip/filter/sort/sell",
+      "evidence": "D",
+      "sources": [
+        "S03"
+      ],
+      "acceptance_proposal": "Không mất nhầm item đang dùng; validate transaction.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D04",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Tier và MK1/MK2/MK3",
+      "evidence": "E",
+      "sources": [
+        "S06"
+      ],
+      "acceptance_proposal": "Mốc level/bonus khác nhau theo item/version.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D05",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Upgrade robot/weapon có stat thật",
+      "evidence": "D",
+      "sources": [
+        "S10"
+      ],
+      "acceptance_proposal": "UI và snapshot combat dùng cùng dữ liệu.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D06",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Timer upgrade cũ",
+      "evidence": "H",
+      "sources": [
+        "S11"
+      ],
+      "acceptance_proposal": "Giữ profile timer tách với cohort Spare Parts.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D07",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Spare Parts / instant upgrade",
+      "evidence": "T",
+      "sources": [
+        "S10"
+      ],
+      "acceptance_proposal": "Cohort/config riêng, không tự bật cho mọi account.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D08",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Pilot tier/Training Center",
+      "evidence": "E",
+      "sources": [
+        "S03"
+      ],
+      "acceptance_proposal": "Lọc tương thích, không gộp mọi pilot.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D09",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Pilot skill/rank/retrain",
+      "evidence": "U",
+      "sources": [
+        "S26"
+      ],
+      "acceptance_proposal": "Cần xác minh level/cost/pool và Titan pilot riêng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D10",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Legendary/Ultimate pilot compatibility",
+      "evidence": "U",
+      "sources": [
+        "S08"
+      ],
+      "acceptance_proposal": "Tra đúng build/version, không suy theo tên.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D11",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Drone gắn robot, predefined skill",
+      "evidence": "H",
+      "sources": [
+        "S20"
+      ],
+      "acceptance_proposal": "Không xây hệ chip tùy ý theo guide trước 8.8.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D12",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Drone level và unlock ability",
+      "evidence": "H",
+      "sources": [
+        "S20"
+      ],
+      "acceptance_proposal": "Upgrade phải đổi hiệu lực runtime, không chỉ số level.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D13",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Specialization Base/additional",
+      "evidence": "E",
+      "sources": [
+        "S02"
+      ],
+      "acceptance_proposal": "Permanent effects khác active module cell.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D14",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Active/passive module và Power Cells",
+      "evidence": "E",
+      "sources": [
+        "S02"
+      ],
+      "acceptance_proposal": "Cost/cooldown/ownership phải server xác thực.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D15",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Titan Hull/Engine/Core và pilot",
+      "evidence": "H",
+      "sources": [
+        "S22"
+      ],
+      "acceptance_proposal": "Tách progression Titan, tra pilot hiện hành bổ sung.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D16",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Mothership charge/ability",
+      "evidence": "E",
+      "sources": [
+        "S23"
+      ],
+      "acceptance_proposal": "Charge source cần đo riêng; không chỉ một nút AoE.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D17",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Turret Support/Protection/Attack",
+      "evidence": "E",
+      "sources": [
+        "S15"
+      ],
+      "acceptance_proposal": "Mỗi ship có slot compatibility.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D18",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Turret unequip destruction",
+      "evidence": "E",
+      "sources": [
+        "S15"
+      ],
+      "acceptance_proposal": "Nếu giữ luật này phải có preview/confirm; đo lại live.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D19",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Mothership upgrade / turret không upgrade",
+      "evidence": "E",
+      "sources": [
+        "S15"
+      ],
+      "acceptance_proposal": "Không nâng turret theo một level giả.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D20",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Components/crafting Workshop",
+      "evidence": "E",
+      "sources": [
+        "S03"
+      ],
+      "acceptance_proposal": "Có sản xuất/nhận/lắp thực, không nút placeholder.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D21",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Special Edition vs Ultimate",
+      "evidence": "E",
+      "sources": [
+        "S06"
+      ],
+      "acceptance_proposal": "Variant và Intel identity không được gộp sai.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "D22",
+      "group": "Build, hỗ trợ và tiến trình trang bị",
+      "owner": 2,
+      "mechanic": "Paintjob/skin và stat bonus",
+      "evidence": "U",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Tra license, bonus theo item; dùng asset riêng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E01",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Domination",
+      "evidence": "H",
+      "sources": [
+        "S01"
+      ],
+      "acceptance_proposal": "Base spawn; đo ticket/capture hiện tại, không dùng hold-score thay thế.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E02",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Beacon Rush",
+      "evidence": "H",
+      "sources": [
+        "S01"
+      ],
+      "acceptance_proposal": "Spawn beacon theo ownership server tại thời điểm xử lý.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E03",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Team Deathmatch",
+      "evidence": "H",
+      "sources": [
+        "S01"
+      ],
+      "acceptance_proposal": "Kill/replace/timeout và tie có test riêng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E04",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "FFA và token recovery",
+      "evidence": "H",
+      "sources": [
+        "S21"
+      ],
+      "acceptance_proposal": "Không áp luật robot chết cấm dùng lại tuyệt đối.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E05",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Skirmish preset và ngoại lệ mount",
+      "evidence": "H",
+      "sources": [
+        "S21"
+      ],
+      "acceptance_proposal": "Loadout do mode cấp, không làm hỏng inventory thường.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E06",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Rotating experimental queue",
+      "evidence": "E",
+      "sources": [
+        "S04"
+      ],
+      "acceptance_proposal": "Rule set/reward/rating flags theo rotation.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E07",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Push payload",
+      "evidence": "E",
+      "sources": [
+        "S24"
+      ],
+      "acceptance_proposal": "Majority, checkpoints, speed và terminal win.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E08",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Extermination PvE",
+      "evidence": "E",
+      "sources": [
+        "S04"
+      ],
+      "acceptance_proposal": "Stages, wave AI, modifier, reward; không đổi bot 6v6 rồi gọi PvE.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E09",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Custom game/lobby",
+      "evidence": "H",
+      "sources": [
+        "S01"
+      ],
+      "acceptance_proposal": "Roster/map/mode và reward policy tách ranked.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E10",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Quick match và mode selection",
+      "evidence": "D",
+      "sources": [
+        "S12"
+      ],
+      "acceptance_proposal": "Queue là service, không giả timer tìm trận local.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E11",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "5 robot + 1 Titan / all-hangar",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Rule chuẩn tách exception của FFA/Skirmish/PvE.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E12",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Titan charge/deploy một lần",
+      "evidence": "H",
+      "sources": [
+        "S22"
+      ],
+      "acceptance_proposal": "Không biến robot đang sống thành Titan.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E13",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Capture/neutralize/contested",
+      "evidence": "D",
+      "sources": [
+        "S01"
+      ],
+      "acceptance_proposal": "Xác minh radius/time/height/ability exception.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E14",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Spawn delay/protection/selection",
+      "evidence": "U",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Chưa chốt hằng số, không tự gọi chuẩn WR.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E15",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Mech-out / timeout / tie",
+      "evidence": "D",
+      "sources": [
+        "S01"
+      ],
+      "acceptance_proposal": "Server kết thúc đúng một lần, reward không lặp.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E16",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Tactical Shift hazards/buff zones",
+      "evidence": "E",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Warning/active/recovery và mode eligibility tách nhau.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E17",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Ground Zero modifiers",
+      "evidence": "E",
+      "sources": [
+        "S08"
+      ],
+      "acceptance_proposal": "Map rules có lifecycle, không buff toàn trận.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E18",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Map cover, elevation, LOS, boundaries",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Đo đường đi, lane, cover và range bằng capture.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E19",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Map variants / seasonal environments",
+      "evidence": "E",
+      "sources": [
+        "S03"
+      ],
+      "acceptance_proposal": "Content inventory riêng; không đổi collision do skin.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E20",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Spectate/elimination/redeploy flow",
+      "evidence": "E",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Report dismiss/reopen không làm tiêu slot.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "E21",
+      "group": "Mode, deployment và bản đồ",
+      "owner": 3,
+      "mechanic": "Bots, waves và objective AI",
+      "evidence": "D",
+      "sources": [
+        "S04"
+      ],
+      "acceptance_proposal": "Bot phải theo đúng luật loadout/ability/mode.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F01",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Silver / Gold / Platinum",
+      "evidence": "E",
+      "sources": [
+        "S26"
+      ],
+      "acceptance_proposal": "Wallet typed, không dùng chung một credits cho mọi sink.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F02",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Modules currency",
+      "evidence": "E",
+      "sources": [
+        "S26"
+      ],
+      "acceptance_proposal": "Tách khỏi module definition/instance.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F03",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Microchips / Memorium",
+      "evidence": "E",
+      "sources": [
+        "S26"
+      ],
+      "acceptance_proposal": "Tách drone upgrade và pilot progression.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F04",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Power Cells / Keys",
+      "evidence": "E",
+      "sources": [
+        "S26"
+      ],
+      "acceptance_proposal": "Consumption và chest transaction không trừ hai lần.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F05",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Thorium / Upgrade Tokens",
+      "evidence": "E",
+      "sources": [
+        "S26"
+      ],
+      "acceptance_proposal": "Tách clan treasury, personal wallet và milestone costs.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F06",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "D-Gems / premium offers",
+      "evidence": "E",
+      "sources": [
+        "S26"
+      ],
+      "acceptance_proposal": "Receipt/entitlement online; không tự nối thanh toán.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F07",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Item components và Spare Parts",
+      "evidence": "T",
+      "sources": [
+        "S10"
+      ],
+      "acceptance_proposal": "Hai loại nguyên liệu khác nhau; không gộp.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F08",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Source/sink ledger",
+      "evidence": "D",
+      "sources": [
+        "S26"
+      ],
+      "acceptance_proposal": "Mỗi cấp phát/tiêu có transaction ID và lý do.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F09",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Battle rewards / Honor Points",
+      "evidence": "E",
+      "sources": [
+        "S04"
+      ],
+      "acceptance_proposal": "Authoritative result và claim idempotent.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F10",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Workshop production slots",
+      "evidence": "E",
+      "sources": [
+        "S03"
+      ],
+      "acceptance_proposal": "Server time; cycle/claim/stop và ad bonus đúng profile.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F11",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Daily/bonus tasks",
+      "evidence": "H",
+      "sources": [
+        "S24"
+      ],
+      "acceptance_proposal": "Reset rõ UTC, không dựa clock client.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F12",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Battle Crates theo league",
+      "evidence": "E",
+      "sources": [
+        "S04"
+      ],
+      "acceptance_proposal": "Tiến độ và reset riêng với Black Market.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F13",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Supply Center",
+      "evidence": "U",
+      "sources": [
+        "S29"
+      ],
+      "acceptance_proposal": "Có cơ chế nhưng chưa xác minh pool/cooldown/ads live.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F14",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Boosters theo trận",
+      "evidence": "U",
+      "sources": [
+        "S26"
+      ],
+      "acceptance_proposal": "Chưa chốt loại, auto-use và refund khi chưa deploy.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F15",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Premium entitlement",
+      "evidence": "E",
+      "sources": [
+        "S16"
+      ],
+      "acceptance_proposal": "Expiry và bonus, chồng ngày; tra cohort upgrade khác nhau.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F16",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Black Market chest/Superchest",
+      "evidence": "E",
+      "sources": [
+        "S13"
+      ],
+      "acceptance_proposal": "Version/cohort theo account; pool/odds chưa xác minh.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F17",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Black Market month reset",
+      "evidence": "E",
+      "sources": [
+        "S13"
+      ],
+      "acceptance_proposal": "Auto-open key dư; không tăng sai leaderboard progress.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F18",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Hank shipyard / orbital store",
+      "evidence": "E",
+      "sources": [
+        "S15"
+      ],
+      "acceptance_proposal": "Reward pool và cost phải cấu hình theo event/version.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F19",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Ultimate Luck / Supergame",
+      "evidence": "U",
+      "sources": [
+        "S28"
+      ],
+      "acceptance_proposal": "Có công bố lịch sử; chưa xác minh quan hệ UI hiện hành.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "F20",
+      "group": "Kinh tế và tài nguyên",
+      "owner": 2,
+      "mechanic": "Sell/scrap/resource compensation",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Preview kết quả, tránh bán item đang equip.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G01",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Event Hub",
+      "evidence": "E",
+      "sources": [
+        "S03"
+      ],
+      "acceptance_proposal": "News, daily, tasks và extra rewards cùng event ID.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G02",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Event points / task milestones",
+      "evidence": "E",
+      "sources": [
+        "S03"
+      ],
+      "acceptance_proposal": "Điểm theo lịch, không claim lại sau reconnect.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G03",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Operations free/premium tracks",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Mốc free/paid và quest theo operation.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G04",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Data Pads categories/pools",
+      "evidence": "H",
+      "sources": [
+        "S27"
+      ],
+      "acceptance_proposal": "Pool rõ, reward và duplicate policy chưa chốt.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G05",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Data Pad expiry auto-open",
+      "evidence": "E",
+      "sources": [
+        "S14"
+      ],
+      "acceptance_proposal": "Cấp phát một lần và inbox notification.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G06",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Leaderboards points/milestones/ranks",
+      "evidence": "U",
+      "sources": [
+        "S17"
+      ],
+      "acceptance_proposal": "Cần tra scoring/tie/reset/pool hiện hành.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G07",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Leaderboard account eligibility",
+      "evidence": "E",
+      "sources": [
+        "S17"
+      ],
+      "acceptance_proposal": "Không trộn ban/eligibility với mất dữ liệu UI.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G08",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Daily login / event daily gifts",
+      "evidence": "E",
+      "sources": [
+        "S03"
+      ],
+      "acceptance_proposal": "Calendar, missed day và UTC rule theo event.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G09",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Limited offers / discounts",
+      "evidence": "E",
+      "sources": [
+        "S16"
+      ],
+      "acceptance_proposal": "Expiry, cohort và purchase history do server quyết định.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G10",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Gift codes / web daily rewards",
+      "evidence": "U",
+      "sources": [
+        "S18"
+      ],
+      "acceptance_proposal": "Cần tra redemption/cooldown/platform hiện hành.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G11",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Ads và ad skips",
+      "evidence": "E",
+      "sources": [
+        "S16"
+      ],
+      "acceptance_proposal": "Reward callback một lần; không tự thêm ad SDK.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G12",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Titles/achievements/profile badges",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Unlock condition và equip cosmetic profile.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G13",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "News, inbox và compensation",
+      "evidence": "E",
+      "sources": [
+        "S14"
+      ],
+      "acceptance_proposal": "Thông báo có trạng thái đọc/claim riêng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "G14",
+      "group": "Live events và vòng giữ chân",
+      "owner": 2,
+      "mechanic": "Catalog/balance/event remote config",
+      "evidence": "D",
+      "sources": [
+        "S10"
+      ],
+      "acceptance_proposal": "Versioned config và rollout, không hardcode lịch event.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H01",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "MMR matchmaking / widening",
+      "evidence": "E",
+      "sources": [
+        "S12"
+      ],
+      "acceptance_proposal": "Không giả WR dùng gear score; algorithm không công khai đầy đủ.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H02",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Solo/squad queue policies",
+      "evidence": "E",
+      "sources": [
+        "S12"
+      ],
+      "acceptance_proposal": "Ưu tiên đối đầu squad, không hứa luôn squad-vs-squad.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H03",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Leagues/rating floor/return adjustment",
+      "evidence": "E",
+      "sources": [
+        "S04"
+      ],
+      "acceptance_proposal": "Xác minh season/reset và reward; không chỉ số local.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H04",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Intel collection và item progression",
+      "evidence": "E",
+      "sources": [
+        "S06"
+      ],
+      "acceptance_proposal": "Kiểm duplicate event, variant identity và account scope.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H05",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Profile / stats / collection viewer",
+      "evidence": "E",
+      "sources": [
+        "S06"
+      ],
+      "acceptance_proposal": "Không lộ dữ liệu riêng; public/private fields rõ.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H06",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Friends/invites/squad lobby",
+      "evidence": "D",
+      "sources": [
+        "S12"
+      ],
+      "acceptance_proposal": "Presence và invitation lifecycle online thật.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H07",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Cross-platform clan membership",
+      "evidence": "E",
+      "sources": [
+        "S05"
+      ],
+      "acceptance_proposal": "Identity thống nhất, không trùng account/player ID.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H08",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Clan creation/search/join/recruitment",
+      "evidence": "E",
+      "sources": [
+        "S05"
+      ],
+      "acceptance_proposal": "Membership có transition, invite và role checks.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H09",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Leader/Senior Officer/Officer roles",
+      "evidence": "E",
+      "sources": [
+        "S05"
+      ],
+      "acceptance_proposal": "Permission server-side, không chỉ ẩn nút.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H10",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Treasury/Thorium donation",
+      "evidence": "E",
+      "sources": [
+        "S05"
+      ],
+      "acceptance_proposal": "Donation atomic, log và chống double spend.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H11",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Starbase sections và maintenance",
+      "evidence": "E",
+      "sources": [
+        "S05"
+      ],
+      "acceptance_proposal": "Server scheduler, cap/claim/offline states.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H12",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Personal clan resource capacity",
+      "evidence": "E",
+      "sources": [
+        "S05"
+      ],
+      "acceptance_proposal": "Không dùng một kho cap chung cho mọi thành viên.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H13",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Join delay / inactive leader transfer",
+      "evidence": "E",
+      "sources": [
+        "S05"
+      ],
+      "acceptance_proposal": "Điều kiện theo loại bonus, không một delay dùng chung.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H14",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Collective weekly clan tasks",
+      "evidence": "E",
+      "sources": [
+        "S03"
+      ],
+      "acceptance_proposal": "Eligibility khác bonus join delay; không backfill sai.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H15",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Clan Shipyard và mothership components",
+      "evidence": "U",
+      "sources": [
+        "S05"
+      ],
+      "acceptance_proposal": "Bài 2024 chỉ nói dự kiến; phải xác minh nguồn mới.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "H16",
+      "group": "Ranked, social và clan",
+      "owner": 3,
+      "mechanic": "Clan competition/chat/social tools",
+      "evidence": "U",
+      "sources": [
+        "S05"
+      ],
+      "acceptance_proposal": "Cần kiểm client/role/moderation; không bịa rule.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I01",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "Tutorial/onboarding/unlocks",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Luồng mở khóa item/hệ thống có thể test từ save mới.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I02",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "Hangar preview / equipment cards",
+      "evidence": "E",
+      "sources": [
+        "S03"
+      ],
+      "acceptance_proposal": "Hiện đúng build, không chỉ model trang trí.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I03",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "Combat HUD / status / damage feedback",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Chỉ báo shield/HP/status theo state đã replicate.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I04",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "Elimination Report",
+      "evidence": "E",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Đọc build đối thủ tại thời điểm chết.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I05",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "Result scoreboard và inspect loadout",
+      "evidence": "D",
+      "sources": [
+        "S07"
+      ],
+      "acceptance_proposal": "Kết quả server, hiển thị reward/rating đúng nguồn.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I06",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "Graphics quality / FPS / battery",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Đo thiết bị thật, không xác nhận bằng NullRHI.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I07",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "Music/SFX/UI/master audio",
+      "evidence": "E",
+      "sources": [
+        "S25"
+      ],
+      "acceptance_proposal": "Settings persist, loop cleanup và concurrency.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I08",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "Language / accessibility / safe area",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Không phụ thuộc màu duy nhất cho trạng thái.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I09",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "Account/settings/help/report navigation",
+      "evidence": "D",
+      "sources": [
+        "S18"
+      ],
+      "acceptance_proposal": "Không dựng nút hỗ trợ không có đường xử lý.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I10",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "Robot/Titan/item catalog đầy đủ",
+      "evidence": "U",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Cần manifest từng item; đợt này chưa kiểm kê hết.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I11",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "Map catalog và seasonal variants",
+      "evidence": "U",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Danh sách + version + gameplay layout còn phải thu thập.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "I12",
+      "group": "Trải nghiệm sản phẩm và nội dung",
+      "owner": 4,
+      "mechanic": "VFX/audio/animation per mechanic",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Tín hiệu có tác dụng gameplay phải đọc được ở preset thấp.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J01",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "Account authentication/link/cloud save",
+      "evidence": "E",
+      "sources": [
+        "S18"
+      ],
+      "acceptance_proposal": "Server identity, migration và conflict resolution.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J02",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "Cross-device/crossplay restrictions",
+      "evidence": "E",
+      "sources": [
+        "S19"
+      ],
+      "acceptance_proposal": "Không mặc định Steam/console có cùng quyền transfer.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J03",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "Dedicated server / session allocation",
+      "evidence": "D",
+      "sources": [
+        "S12"
+      ],
+      "acceptance_proposal": "Cần kiểm thật >=2 client và server process.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J04",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "Authoritative damage/loadout/economy",
+      "evidence": "D",
+      "sources": [
+        "S12"
+      ],
+      "acceptance_proposal": "Không nhận stats/ownership/charge do client tự khai.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J05",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "Reconnect / disconnect / match recovery",
+      "evidence": "D",
+      "sources": [
+        "S12"
+      ],
+      "acceptance_proposal": "Không reset roster/charge/reward khi reconnect.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J06",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "Transaction ledger / receipt validation",
+      "evidence": "D",
+      "sources": [
+        "S16"
+      ],
+      "acceptance_proposal": "Giải quyết retry/refund/duplicate grant trước thu tiền thật.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J07",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "Anti-cheat/report/penalty/appeal",
+      "evidence": "E",
+      "sources": [
+        "S17"
+      ],
+      "acceptance_proposal": "Chính sách và review server; không chỉ nút report.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J08",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "LiveOps scheduler / UTC / cohort",
+      "evidence": "D",
+      "sources": [
+        "S10"
+      ],
+      "acceptance_proposal": "Event và experiment có version, không nhầm account test với live chung.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J09",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "Telemetry/crash/performance monitoring",
+      "evidence": "D",
+      "sources": [
+        "S30"
+      ],
+      "acceptance_proposal": "Có evidence test và privacy boundaries.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J10",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "Customer support/account recovery",
+      "evidence": "D",
+      "sources": [
+        "S19"
+      ],
+      "acceptance_proposal": "Có luồng xử lý mất account/item/reward.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J11",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "Android/iOS/PC distribution/update",
+      "evidence": "D",
+      "sources": [
+        "S19"
+      ],
+      "acceptance_proposal": "Build/signing/store/version compatibility xác minh riêng.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    },
+    {
+      "id": "J12",
+      "group": "Online và vận hành",
+      "owner": 4,
+      "mechanic": "Load testing và economy reconciliation",
+      "evidence": "D",
+      "sources": [
+        "S12"
+      ],
+      "acceptance_proposal": "Kiểm concurrency, claim retry, reset season và clock skew.",
+      "implementation_status": "Chưa audit phiên triển khai",
+      "priority": "Chưa chốt"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Lane 3 — server match contract
+Implemented; verification details in result.md. Keep TimedHold default. EIDMatchMode: TimedHold, Domination, BeaconRush, TeamDeathmatch (additional modes only when implemented).
+- AIDGameMode::RequestDeployment(AController*, int32 SlotId, int32 BeaconIndex=-1): authority only, called by lane 4 controller RPC with its own controller. Slot 0..4 robots, 5 Titan. Base=-1. Server rechecks ownership; contested owned beacon remains valid. Reject live pawn, spent/invalid slot, Titan undercharge, ended round, cooldown.
+- RegisterRoster(AController*, const TArray<FIDMatchRosterSlot>&): authority trusted inventory adapter BEFORE first deploy. SlotId stable 0..5; InstanceId FGuid; Chassis 0..2 / 3 Titan. Never accept arbitrary client inventory. Starter roster fallback for existing RestartPlayer path. Runtime apply via ConfigureLoadout / InitializeTitan (lane 1).
+- AIDPlayerState replicated Roster (slot, GUID, chassis, spent), TitanCharge, bTitanDeployed, DeployReadyTime. AIDGameState replicated Mode, BlueKills/RedKills, MatchId, ResultSerial plus existing scores/tickets/end/winner. ResultSerial increments once, lane 4 rewards keyed MatchId. No rewards emitted for custom rounds.
+- ConfigureMatch(Mode, bCustom=false, Duration=600), ResetRound(): authority only, destroys current deployed pawns, resets ledger/score/clock. Configure before players spawn. Balance values are IronDawn proposals, not verified WR constants.
+- Disconnect: ledger retained for valid authenticated UniqueNetId only; no insecure name/address fallback. Offline anonymous reconnect identity cannot be verified.
+- Lane 4 must connect deploy UI/RPC + trusted inventory snapshots; lane 1 must keep legacy ActivateTitan from bypassing server match ledger. Match-owned charge is earned passively on deployed robots and enemy kills (prototype configuration), not client pawn charge.
+
+## Integration notes
+Implemented signatures above. ResetRound also schedules bot redeployment (0.1 seconds); configure immediately after reset before next tick. Human deployment remains explicit. Pending death timers carry old MatchId and cannot deploy into a reset round. FillBots respects roster/cooldown.
+Legacy RestartPlayer auto-selects next unspent slot for compatibility; lane 4 may choose to avoid calling it for humans awaiting UI. Bot logic now lives in IDBotController.cpp and uses normal robot public APIs; do not SetBot(true), which would also run legacy robot AI.
+Authenticated reconnect restores ledger only for valid UniqueNetId. Anonymous sessions have no identity verification; do not claim secure online reconnect without a real login provider. Disconnect destroys the old pawn and retains spent slots. Offline inventory remains local prototype.
+P1 custom slice: ConfigureMatch(mode, true, seconds) uses real implemented rules and suppresses ResultSerial reward event; lobby/invites/team/map selection are not implemented here.
+
+Resolved interim shared build blocker: build-test-final.log stopped in IDArsenalTests.cpp:176 (`FDamageEvent` incomplete, missing Engine/DamageEvents.h include). File belongs to combat test lane, left untouched by match lane. Combat lane supplied include; final verification-3.log build/test exit 0, 19/19 automation success.

@@ -1,0 +1,17 @@
+{
+  "total": 112,
+  "groups": {
+    "01_Gunfire": 13,
+    "02_Missile_Explosions": 15,
+    "03_Cannon": 5,
+    "04_Movement": 30,
+    "05_Energy_Cannon": 18,
+    "06_Mechanical": 20,
+    "07_Extras": 11
+  },
+  "format": "WAV PCM signed 16-bit mono 48000 Hz",
+  "all_decoded": true,
+  "all_headers_verified": true,
+  "auditioned": false,
+  "integrated_in_unreal": false
+}

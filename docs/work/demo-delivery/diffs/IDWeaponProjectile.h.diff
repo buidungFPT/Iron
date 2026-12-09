@@ -1,0 +1,10 @@
+--- /tmp/irondawn-demo-before/IDWeaponProjectile.h
++++ Source/IronDawn/IDWeaponProjectile.h
+@@ -25,4 +25,7 @@
+     FIDWeaponDefinition Gun;
+     FVector Velocity = FVector::ZeroVector;
+     float Travelled = 0.f;
++    FVector LastTrailPoint = FVector::ZeroVector;
++    float TrailElapsed = 0.f;
++    void UpdateTrail(float DeltaSeconds);
+ };

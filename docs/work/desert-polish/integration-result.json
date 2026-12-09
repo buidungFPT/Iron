@@ -1,0 +1,45 @@
+{
+  "total": 3,
+  "failed": 1,
+  "tests": [
+    {
+      "name": "IronDawn.Integration.ImportedRobotAppearance",
+      "state": "Fail",
+      "errors": [
+        "Expected 'Visible mesh uses expected downloaded model' to be true.",
+        "Expected 'Model has the intended height' to be true.",
+        "Expected 'Model feet align with capsule floor' to be true.",
+        "Expected 'Imported texture material retained' to be true.",
+        "Expected 'One imported model visible, no placeholder blocks' to be 1, but it was 2.",
+        "Expected 'Visible mesh uses expected downloaded model' to be true.",
+        "Expected 'Model has the intended height' to be true.",
+        "Expected 'Model feet align with capsule floor' to be true.",
+        "Expected 'Imported texture material retained' to be true.",
+        "Expected 'One imported model visible, no placeholder blocks' to be 1, but it was 2.",
+        "Expected 'Visible mesh uses expected downloaded model' to be true.",
+        "Expected 'Model has the intended height' to be true.",
+        "Expected 'Model feet align with capsule floor' to be true.",
+        "Expected 'Imported texture material retained' to be true.",
+        "Expected 'One imported model visible, no placeholder blocks' to be 1, but it was 2.",
+        "Expected 'Titan activated' to be true.",
+        "Expected 'Visible mesh uses expected downloaded model' to be true.",
+        "Expected 'Model has the intended height' to be true.",
+        "Expected 'Visible mesh uses expected downloaded model' to be true.",
+        "Expected 'Model has the intended height' to be true.",
+        "Expected 'Model feet align with capsule floor' to be true.",
+        "Expected 'Imported texture material retained' to be true.",
+        "Expected 'One imported model visible, no placeholder blocks' to be 1, but it was 2."
+      ]
+    },
+    {
+      "name": "IronDawn.Integration.ServerMatch",
+      "state": "Success",
+      "errors": []
+    },
+    {
+      "name": "IronDawn.Integration.TimedDesert",
+      "state": "Success",
+      "errors": []
+    }
+  ]
+}

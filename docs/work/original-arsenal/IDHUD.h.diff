@@ -1,0 +1,14 @@
+--- IDHUD.h before
+
++++ IDHUD.h after
+
+@@ -10,6 +10,8 @@
+
+ private:
+  TWeakObjectPtr<AActor> InputPawn;
+  bool bCombatBlocked=false;
++ bool bArsenal=false, bOverdrive=false;
++ int32 ArsenalMount=1, ArsenalPage=0;
+  float Scale=1.f;
+  bool bHangar=false,bRewarded=false,bTouchFire=false;
+  bool PreviousTouch[10]={};

@@ -1,0 +1,7 @@
+# Server match integration test
+
+Added only Source/IronDawn/IDIntegrationTests.cpp, test IronDawn.Integration.ServerMatch.
+
+Creates transient real UWorld and engine world context, bare game instance (deliberately no Init/subsystems), actual AIDGameMode and game state through SetGameMode/InitializeActorsForPlay/BeginPlay. Advances actual world TimerManager to trigger production FillBots and respawn callbacks. Includes actual ECC_Visibility line trace across a robot capsule (other robots ignored), asserting pawn hit; this covers reported capsule collision regression. Checks twelve possessed AI robots with six per team and correct player states; same-team damage rejection; enemy durability reduction; lethal damage and unpossession; kill/death and fifteen ticket accounting exactly once; scheduled real pawn respawn preserving team.
+
+No mocks, no existing map dependency, no local players, no progression subsystem initialization or save access. Scope destructor destroys world/context. Test uses direct production TakeDamage entry point and timer advancement for determinism, not world Tick: therefore does not verify firing-loop damage delivery, movement/physics, client replication, map geometry, human joining, or rendered HUD. Compilation/runtime verification delegated to root's integrated UE build/run, not claimed passing yet. UE5.4 source selectively checked for SetGameMode and GameInstance::CreateGameModeForURL initialization requirements.

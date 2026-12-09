@@ -1,0 +1,87 @@
+{
+  "reportCreatedOn": "2026.12.07-20.10.08",
+  "count": 20,
+  "failed": 0,
+  "results": [
+    {
+      "path": "IronDawn.FrontEnd.Deployment",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Progression.Persistence",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Progression.Rules",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Arsenal.CatalogIntegrity",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Arsenal.Combat",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Arsenal.CompatibleCycles",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Combat.HardpointValidation",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Combat.LoadoutRoles",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Combat.MagazineRules",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Combat.ShieldOverflow",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Demo.CombatPresentation",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.FrontEnd.Contract",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Integration.ImportedRobotAppearance",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Integration.ServerMatch",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Integration.TimedDesert",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Match.DeploymentLedger",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Movement.FenrirWalking",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Movement.ScorpionWalking",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Progression.Inventory",
+      "result": "Success"
+    },
+    {
+      "path": "IronDawn.Targeting.SelectionLifecycle",
+      "result": "Success"
+    }
+  ]
+}

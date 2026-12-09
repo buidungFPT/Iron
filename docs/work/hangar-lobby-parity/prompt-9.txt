@@ -1,0 +1,30 @@
+Bạn là phiên 9/11 (lane 9) trong đợt làm sảnh Hangar mobile của IronDawn, dự án /home/hiepcao/IronDawn (UE 5.4.4). 10 phiên Codex khác đang sửa cùng codebase song song.
+
+BẮT BUỘC đọc trước, theo thứ tự, rồi chỉ đọc thêm source trong phạm vi được giao (không quét cả repo):
+1. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/context.md  (ràng buộc, phân công file, khóa build, hợp đồng API)
+2. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lobby-inventory.md  (chỉ các mục: L2, L4, L5, L6)
+3. api.md của lane bạn phụ thuộc (nếu có): lane-6/api.md, lane-5/api.md, lane-4/api.md, lane-7/api.md (ưu đãi)
+
+Ranh giới cứng (chi tiết trong context.md):
+- Chỉ sửa/tạo: mới Source/IronDawn/IDRewards*.h/.cpp, IDEvents*.h/.cpp, IDUIEvents*.h/.cpp, IDRewardsTests.cpp. Cần đổi file lane khác → ghi yêu cầu vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-9/api.md, không tự sửa. Không hoàn tác thay đổi của phiên khác.
+- Không commit/push, không đọc secret, không tắt Unreal Editor của user.
+- Ghi sha256sum file có sẵn trước khi sửa vào lane-9/result.md.
+- Source luôn build được; build/test chỉ qua: flock /tmp/irondawn-lobby-parity.lock ...  (xem context.md).
+- Không sao chép nhận diện War Robots (tên tiền/robot/sự kiện, icon, art, âm thanh, màu). Dùng bảng màu và tên IronDawn trong context.md.
+- World bị pause ở sảnh: thứ gì chuyển động phải tick khi pause.
+- TDD: automation test trước (tên IronDawn.Rewards.*), thấy fail rồi mới code.
+
+VIỆC CỦA BẠN
+- Hòm tiếp tế (L5): điểm tích từ trận mở hòm, bảng xác suất phần thưởng có seed (test được), reset theo tháng.
+- Sự kiện (L2, L4): lịch sự kiện local cấu hình trong code (tên/hình riêng IronDawn, thời gian bắt đầu/kết thúc), banner có đếm ngược, màn chi tiết sự kiện.
+- Ưu đãi (L6): danh sách làm mới theo chu kỳ (vd 4 giờ), mua qua lane 7/ví lane 6.
+- Hàm số liệu cho badge. Ghi rõ lịch/ưu đãi là local, bản thật cần server.
+
+TIÊU CHÍ HOÀN THÀNH
+Test mở hòm (seed cố định), reset tháng, sự kiện đang chạy/hết hạn, ưu đãi làm mới; build + test pass.
+
+KẾT QUẢ (ghi file, không trả nội dung dài trong chat)
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-9/api.md — API + các hàm IDMake...Screen/Banner cho lane 11.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-9/result.md — thay đổi, danh sách file + sha256 trước khi sửa, lệnh test đã chạy + kết quả, vấn đề còn lại.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-9/questions.md — nếu bị chặn/cần quyết định (rồi báo user).
+- Xong: ghi DONE vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-9/READY. Trả user 3–5 dòng tóm tắt + đường dẫn tuyệt đối.

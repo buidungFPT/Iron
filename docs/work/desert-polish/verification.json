@@ -1,0 +1,80 @@
+{
+  "textures": [
+    "/Game/Environment/Desert/T_Sand.T_Sand",
+    "/Game/Environment/Desert/T_Sand_N.T_Sand_N",
+    "/Game/Environment/Desert/T_Sand_ORM.T_Sand_ORM",
+    "/Game/Environment/Desert/T_Concrete.T_Concrete",
+    "/Game/Environment/Desert/T_Concrete_N.T_Concrete_N",
+    "/Game/Environment/Desert/T_Concrete_ORM.T_Concrete_ORM",
+    "/Game/Environment/Desert/T_Asphalt.T_Asphalt",
+    "/Game/Environment/Desert/T_Asphalt_N.T_Asphalt_N",
+    "/Game/Environment/Desert/T_Asphalt_ORM.T_Asphalt_ORM",
+    "/Game/Environment/Desert/T_Rock.T_Rock",
+    "/Game/Environment/Desert/T_Rock_N.T_Rock_N",
+    "/Game/Environment/Desert/T_Rock_ORM.T_Rock_ORM",
+    "/Game/Environment/Desert/T_Roof.T_Roof",
+    "/Game/Environment/Desert/T_Roof_N.T_Roof_N",
+    "/Game/Environment/Desert/T_Roof_ORM.T_Roof_ORM",
+    "/Game/Environment/Desert/T_Bark.T_Bark",
+    "/Game/Environment/Desert/T_Bark_N.T_Bark_N",
+    "/Game/Environment/Desert/T_Bark_ORM.T_Bark_ORM",
+    "/Game/Environment/Desert/T_Leaf.T_Leaf",
+    "/Game/Environment/Desert/T_Leaf_N.T_Leaf_N",
+    "/Game/Environment/Desert/T_Leaf_ORM.T_Leaf_ORM"
+  ],
+  "materials": [
+    "/Game/Environment/Desert/M_Sand.M_Sand",
+    "/Game/Environment/Desert/M_Concrete.M_Concrete",
+    "/Game/Environment/Desert/M_Asphalt.M_Asphalt",
+    "/Game/Environment/Desert/M_Rock.M_Rock",
+    "/Game/Environment/Desert/M_Roof.M_Roof",
+    "/Game/Environment/Desert/M_Bark.M_Bark",
+    "/Game/Environment/Desert/M_Leaf.M_Leaf",
+    "/Game/Environment/Desert/M_Glass.M_Glass",
+    "/Game/Environment/Desert/M_Sky.M_Sky"
+  ],
+  "meshes": [
+    {
+      "asset": "/Game/Environment/Desert/SM_ChamferBlock.SM_ChamferBlock",
+      "size": [
+        100.0,
+        100.0,
+        100.0
+      ]
+    },
+    {
+      "asset": "/Game/Environment/Desert/SM_DesertRock.SM_DesertRock",
+      "size": [
+        115.15106201171875,
+        109.29182815551758,
+        100.0
+      ]
+    },
+    {
+      "asset": "/Game/Environment/Desert/SM_PalmTrunk.SM_PalmTrunk",
+      "size": [
+        88.53200912475586,
+        61.72922897338867,
+        900.0
+      ]
+    },
+    {
+      "asset": "/Game/Environment/Desert/SM_PalmCrown.SM_PalmCrown",
+      "size": [
+        636.2127380371094,
+        657.1614990234375,
+        159.9239501953125
+      ]
+    }
+  ],
+  "surface_texture_samples": {
+    "Sand": 3,
+    "Concrete": 3,
+    "Asphalt": 3,
+    "Rock": 3,
+    "Roof": 3,
+    "Bark": 3,
+    "Leaf": 3
+  },
+  "cook_directory_configured": true
+}

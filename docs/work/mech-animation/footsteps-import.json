@@ -1,0 +1,19 @@
+{
+  "root": "/Game/MechAnim/Audio",
+  "assets": 16,
+  "attenuation": {
+    "ATT_Footstep": "spatialized, approximately 200-4000cm falloff",
+    "ATT_FootstepTitan": "spatialized, approximately 200-6000cm falloff"
+  },
+  "concurrency": {
+    "SC_Footstep": {"max_count": 8, "rule": "StopFarthestThenOldest"}
+  },
+  "groups": {
+    "Light": "SFX_Step_Light_01..03",
+    "Medium": "SFX_Step_Medium_01..03",
+    "Heavy": "SFX_Step_Heavy_01..03",
+    "Titan": "SFX_Step_Titan_01..03",
+    "Servo": "SFX_Servo_Loop, SFX_Servo_Stop",
+    "Events": "SFX_Land_Heavy, SFX_Collapse"
+  }
+}

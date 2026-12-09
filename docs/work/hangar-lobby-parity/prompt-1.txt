@@ -1,0 +1,30 @@
+Bạn là phiên 1/11 (lane 1) trong đợt làm sảnh Hangar mobile của IronDawn, dự án /home/hiepcao/IronDawn (UE 5.4.4). 10 phiên Codex khác đang sửa cùng codebase song song.
+
+BẮT BUỘC đọc trước, theo thứ tự, rồi chỉ đọc thêm source trong phạm vi được giao (không quét cả repo):
+1. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/context.md  (ràng buộc, phân công file, khóa build, hợp đồng API)
+2. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lobby-inventory.md  (chỉ các mục: C1, V1, V2, V3)
+3. api.md của lane bạn phụ thuộc (nếu có): lane-2/api.md (nếu có thay đổi GetBayCamera/GetOverviewCamera)
+
+Ranh giới cứng (chi tiết trong context.md):
+- Chỉ sửa/tạo: Source/IronDawn/IDFrontEnd.h/.cpp, IDController.h/.cpp, IDFrontEndTests.cpp; mới IDHangarCamera.h/.cpp, IDHangarCameraTests.cpp. Cần đổi file lane khác → ghi yêu cầu vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-1/api.md, không tự sửa. Không hoàn tác thay đổi của phiên khác.
+- Không commit/push, không đọc secret, không tắt Unreal Editor của user.
+- Ghi sha256sum file có sẵn trước khi sửa vào lane-1/result.md.
+- Source luôn build được; build/test chỉ qua: flock /tmp/irondawn-lobby-parity.lock ...  (xem context.md).
+- Không sao chép nhận diện War Robots (tên tiền/robot/sự kiện, icon, art, âm thanh, màu). Dùng bảng màu và tên IronDawn trong context.md.
+- World bị pause ở sảnh: thứ gì chuyển động phải tick khi pause.
+- TDD: automation test trước (tên IronDawn.HangarCamera / IronDawn.FrontEnd.*), thấy fail rồi mới code.
+
+VIỆC CỦA BẠN
+A. Lỗi C1 (ưu tiên số 1): user chạy Play in Editor, sảnh hiện nhưng chạm/click robot trên bệ khác không chọn được bay. Làm theo systematic debugging: tái hiện (PIE hoặc Scripts/play.sh khi VRAM cho phép), thêm log chẩn đoán tạm cho chuỗi BayLayout → ProjectHangarBay → GetViewportSize → vị trí SCanvas → hit test SButton (DPI của game layer, LocalSize, LayoutScale, PIE viewport offset). Tìm nguyên nhân gốc rồi mới sửa; tách phép đổi tọa độ thành hàm thuần có test; gỡ log tạm khi xong. Ghi nguyên nhân gốc vào result.md.
+B. V1–V2: màn Detail: kéo ngang xoay 360° quanh robot, kéo dọc nghiêng trong [-10°, 35°], có quán tính giảm dần; cuộn chuột / chụm 2 ngón zoom khoảng cách trong [900, 2200] cm. Sảnh: kéo ngang lia nhẹ ±20°, nhả ra trở về. Chạm (không kéo) vẫn là chọn robot — phân biệt chạm/kéo bằng ngưỡng khoảng cách.
+C. V3: chuyển camera tổng quan ↔ bay ↔ bay mượt ~0.5 s easing, chạy khi world pause (điều khiển từ Slate Tick hoặc camera tick khi pause).
+Toán orbit/zoom/blend đặt ở IDHangarCamera.* (hàm thuần, test được).
+
+TIÊU CHÍ HOÀN THÀNH
+Nguyên nhân gốc C1 được ghi + test hồi quy; chọn được mọi bay bằng chạm; orbit/zoom/blend có test toán; test FrontEnd cũ vẫn pass; build + Scripts/test.sh pass.
+
+KẾT QUẢ (ghi file, không trả nội dung dài trong chat)
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-1/api.md — API camera (orbit/zoom/blend, input chạm/kéo) để lane 11 dùng; ghi rõ thời điểm bàn giao IDFrontEnd/IDController cho lane 11.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-1/result.md — thay đổi, danh sách file + sha256 trước khi sửa, lệnh test đã chạy + kết quả, vấn đề còn lại.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-1/questions.md — nếu bị chặn/cần quyết định (rồi báo user).
+- Xong: ghi DONE vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-1/READY. Trả user 3–5 dòng tóm tắt + đường dẫn tuyệt đối.

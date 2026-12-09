@@ -1,0 +1,33 @@
+Bạn là phiên 3/11 (lane 3) trong đợt làm sảnh Hangar mobile của IronDawn, dự án /home/hiepcao/IronDawn (UE 5.4.4). 10 phiên Codex khác đang sửa cùng codebase song song.
+
+BẮT BUỘC đọc trước, theo thứ tự, rồi chỉ đọc thêm source trong phạm vi được giao (không quét cả repo):
+1. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/context.md  (ràng buộc, phân công file, khóa build, hợp đồng API)
+2. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lobby-inventory.md  (chỉ các mục: V6, V7, V8, V9)
+3. api.md của lane bạn phụ thuộc (nếu có): (không) — đọc IDHangarDisplay.cpp hàm BuildStage để biết bố cục bệ hiện tại
+
+Ranh giới cứng (chi tiết trong context.md):
+- Chỉ sửa/tạo: mới Source/IronDawn/IDHangarStage.h/.cpp, IDHangarStageTests.cpp, Scripts/Hangar/*, asset /Game/Hangar/*, nguồn Assets/Hangar/*. Cần đổi file lane khác → ghi yêu cầu vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-3/api.md, không tự sửa. Không hoàn tác thay đổi của phiên khác.
+- Không commit/push, không đọc secret, không tắt Unreal Editor của user.
+- Ghi sha256sum file có sẵn trước khi sửa vào lane-3/result.md.
+- Source luôn build được; build/test chỉ qua: flock /tmp/irondawn-lobby-parity.lock ...  (xem context.md).
+- Không sao chép nhận diện War Robots (tên tiền/robot/sự kiện, icon, art, âm thanh, màu). Dùng bảng màu và tên IronDawn trong context.md.
+- World bị pause ở sảnh: thứ gì chuyển động phải tick khi pause.
+- TDD: automation test trước (tên IronDawn.HangarStage.*), thấy fail rồi mới code.
+
+VIỆC CỦA BẠN
+Dựng sân khấu sảnh riêng của IronDawn (không chép bố cục/hình ảnh WR):
+- V6 vòng sáng phát quang dưới bệ + nhịp sáng chậm, trạng thái chọn/không chọn (cam/xanh IronDawn), hologram mảnh.
+- V7 phông nền: bầu trời/hành tinh hoặc quỹ đạo xoay chậm, đèn căn cứ xa nhìn qua ô cửa lớn phía sau bệ.
+- V8 đèn spot từng bệ, dải đèn chạy trên sàn/tường, hạt bụi lơ lửng (instanced mesh hoặc Niagara — cần module mới thì gửi yêu cầu lane 11 sửa IronDawn.Build.cs).
+- V9 bộ trang trí theo mùa riêng IronDawn, bật/tắt bằng tham số.
+Material phát sáng / asset mới: sinh bằng script Python (theo mẫu Scripts/Environment/generate.py + import_assets.py), import qua Unreal Python commandlet trong khóa build. Mọi chuyển động chạy khi pause; theo chất lượng: 0 tắt hạt/đèn động, 1 giảm.
+Công bố sớm trong api.md: IDHangarStage::Build(AActor* Owner, const TArray<FVector>& PadLocals, int32 Quality), SetSelectedPad(int32), SetSeasonal(bool).
+
+TIÊU CHÍ HOÀN THÀNH
+Test: Build tạo đủ thành phần theo số bệ, Quality 0 không tạo hạt/đèn động, SetSelectedPad đổi trạng thái; asset có trong cook list nếu cần; build + test pass.
+
+KẾT QUẢ (ghi file, không trả nội dung dài trong chat)
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-3/api.md — API dựng sân khấu cho lane 2; danh sách asset và cách tái tạo.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-3/result.md — thay đổi, danh sách file + sha256 trước khi sửa, lệnh test đã chạy + kết quả, vấn đề còn lại.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-3/questions.md — nếu bị chặn/cần quyết định (rồi báo user).
+- Xong: ghi DONE vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-3/READY. Trả user 3–5 dòng tóm tắt + đường dẫn tuyệt đối.

@@ -1,0 +1,2702 @@
+[
+  {
+    "id": 0,
+    "family": "Cannon",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 120,
+    "polygons": 74,
+    "muzzle_x": 104.37000274658203
+  },
+  {
+    "id": 1,
+    "family": "Laser",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 152,
+    "polygons": 134,
+    "muzzle_x": 103.5999984741211
+  },
+  {
+    "id": 2,
+    "family": "Scatter",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 264,
+    "polygons": 158,
+    "muzzle_x": 91.77000427246094
+  },
+  {
+    "id": 3,
+    "family": "Rotary",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 568,
+    "polygons": 374,
+    "muzzle_x": 105.77000427246094
+  },
+  {
+    "id": 4,
+    "family": "Autocannon",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 192,
+    "polygons": 116,
+    "muzzle_x": 102.27000427246094
+  },
+  {
+    "id": 5,
+    "family": "Rail",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 72,
+    "polygons": 50,
+    "muzzle_x": 105.3499984741211
+  },
+  {
+    "id": 6,
+    "family": "Sniper",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 144,
+    "polygons": 88,
+    "muzzle_x": 114.17000579833984
+  },
+  {
+    "id": 7,
+    "family": "Pulse",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 496,
+    "polygons": 452,
+    "muzzle_x": 104.37000274658203
+  },
+  {
+    "id": 8,
+    "family": "Plasma",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 176,
+    "polygons": 148,
+    "muzzle_x": 102.5248794555664
+  },
+  {
+    "id": 9,
+    "family": "Arc",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 104,
+    "polygons": 66,
+    "muzzle_x": 102.19999694824219
+  },
+  {
+    "id": 10,
+    "family": "Chain",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 184,
+    "polygons": 110,
+    "muzzle_x": 105.77000427246094
+  },
+  {
+    "id": 11,
+    "family": "Flame",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 208,
+    "polygons": 124,
+    "muzzle_x": 108.56999969482422
+  },
+  {
+    "id": 12,
+    "family": "Cryo",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 144,
+    "polygons": 92,
+    "muzzle_x": 104.37000274658203
+  },
+  {
+    "id": 13,
+    "family": "Acid",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 160,
+    "polygons": 96,
+    "muzzle_x": 105.06999969482422
+  },
+  {
+    "id": 14,
+    "family": "Rockets",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 192,
+    "polygons": 116,
+    "muzzle_x": 98.0
+  },
+  {
+    "id": 15,
+    "family": "Guided",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 112,
+    "polygons": 72,
+    "muzzle_x": 99.75
+  },
+  {
+    "id": 16,
+    "family": "Mortar",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 192,
+    "polygons": 116,
+    "muzzle_x": 77.7699966430664
+  },
+  {
+    "id": 17,
+    "family": "Flak",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 328,
+    "polygons": 194,
+    "muzzle_x": 88.2699966430664
+  },
+  {
+    "id": 18,
+    "family": "Sonic",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 496,
+    "polygons": 452,
+    "muzzle_x": 93.42487335205078
+  },
+  {
+    "id": 19,
+    "family": "EMP",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 184,
+    "polygons": 150,
+    "muzzle_x": 84.0
+  },
+  {
+    "id": 20,
+    "family": "Suppressor",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 72,
+    "polygons": 50,
+    "muzzle_x": 103.5999984741211
+  },
+  {
+    "id": 21,
+    "family": "Snare",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 288,
+    "polygons": 212,
+    "muzzle_x": 98.77000427246094
+  },
+  {
+    "id": 22,
+    "family": "Shieldbreaker",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 72,
+    "polygons": 50,
+    "muzzle_x": 103.25
+  },
+  {
+    "id": 23,
+    "family": "Siphon",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 376,
+    "polygons": 302,
+    "muzzle_x": 102.27000427246094
+  },
+  {
+    "id": 24,
+    "family": "Harpoon",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 144,
+    "polygons": 92,
+    "muzzle_x": 105.77000427246094
+  },
+  {
+    "id": 25,
+    "family": "Thermal",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 176,
+    "polygons": 116,
+    "muzzle_x": 104.37000274658203
+  },
+  {
+    "id": 26,
+    "family": "Gravity",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 352,
+    "polygons": 328,
+    "muzzle_x": 90.53109741210938
+  },
+  {
+    "id": 27,
+    "family": "Shrapnel",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 336,
+    "polygons": 200,
+    "muzzle_x": 100.17000579833984
+  },
+  {
+    "id": 28,
+    "family": "Disruptor",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 160,
+    "polygons": 140,
+    "muzzle_x": 102.54999542236328
+  },
+  {
+    "id": 29,
+    "family": "Accelerator",
+    "mount": 0,
+    "overdrive": false,
+    "vertices": 528,
+    "polygons": 476,
+    "muzzle_x": 105.3499984741211
+  },
+  {
+    "id": 30,
+    "family": "Cannon",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 120,
+    "polygons": 74,
+    "muzzle_x": 149.10000610351562
+  },
+  {
+    "id": 31,
+    "family": "Laser",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 152,
+    "polygons": 134,
+    "muzzle_x": 148.0
+  },
+  {
+    "id": 32,
+    "family": "Scatter",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 264,
+    "polygons": 158,
+    "muzzle_x": 131.10000610351562
+  },
+  {
+    "id": 33,
+    "family": "Rotary",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 568,
+    "polygons": 374,
+    "muzzle_x": 151.10000610351562
+  },
+  {
+    "id": 34,
+    "family": "Autocannon",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 192,
+    "polygons": 116,
+    "muzzle_x": 146.10000610351562
+  },
+  {
+    "id": 35,
+    "family": "Rail",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 72,
+    "polygons": 50,
+    "muzzle_x": 150.5
+  },
+  {
+    "id": 36,
+    "family": "Sniper",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 144,
+    "polygons": 88,
+    "muzzle_x": 163.10000610351562
+  },
+  {
+    "id": 37,
+    "family": "Pulse",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 496,
+    "polygons": 452,
+    "muzzle_x": 149.10000610351562
+  },
+  {
+    "id": 38,
+    "family": "Plasma",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 176,
+    "polygons": 148,
+    "muzzle_x": 146.464111328125
+  },
+  {
+    "id": 39,
+    "family": "Arc",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 104,
+    "polygons": 66,
+    "muzzle_x": 146.0
+  },
+  {
+    "id": 40,
+    "family": "Chain",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 184,
+    "polygons": 110,
+    "muzzle_x": 151.10000610351562
+  },
+  {
+    "id": 41,
+    "family": "Flame",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 208,
+    "polygons": 124,
+    "muzzle_x": 155.10000610351562
+  },
+  {
+    "id": 42,
+    "family": "Cryo",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 144,
+    "polygons": 92,
+    "muzzle_x": 149.10000610351562
+  },
+  {
+    "id": 43,
+    "family": "Acid",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 160,
+    "polygons": 96,
+    "muzzle_x": 150.10000610351562
+  },
+  {
+    "id": 44,
+    "family": "Rockets",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 192,
+    "polygons": 116,
+    "muzzle_x": 140.0
+  },
+  {
+    "id": 45,
+    "family": "Guided",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 112,
+    "polygons": 72,
+    "muzzle_x": 142.5
+  },
+  {
+    "id": 46,
+    "family": "Mortar",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 192,
+    "polygons": 116,
+    "muzzle_x": 111.0999984741211
+  },
+  {
+    "id": 47,
+    "family": "Flak",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 328,
+    "polygons": 194,
+    "muzzle_x": 126.0999984741211
+  },
+  {
+    "id": 48,
+    "family": "Sonic",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 496,
+    "polygons": 452,
+    "muzzle_x": 133.464111328125
+  },
+  {
+    "id": 49,
+    "family": "EMP",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 184,
+    "polygons": 150,
+    "muzzle_x": 120.0
+  },
+  {
+    "id": 50,
+    "family": "Suppressor",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 72,
+    "polygons": 50,
+    "muzzle_x": 148.0
+  },
+  {
+    "id": 51,
+    "family": "Snare",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 288,
+    "polygons": 212,
+    "muzzle_x": 141.10000610351562
+  },
+  {
+    "id": 52,
+    "family": "Shieldbreaker",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 72,
+    "polygons": 50,
+    "muzzle_x": 147.5
+  },
+  {
+    "id": 53,
+    "family": "Siphon",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 376,
+    "polygons": 302,
+    "muzzle_x": 146.10000610351562
+  },
+  {
+    "id": 54,
+    "family": "Harpoon",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 144,
+    "polygons": 92,
+    "muzzle_x": 151.10000610351562
+  },
+  {
+    "id": 55,
+    "family": "Thermal",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 176,
+    "polygons": 116,
+    "muzzle_x": 149.10000610351562
+  },
+  {
+    "id": 56,
+    "family": "Gravity",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 352,
+    "polygons": 328,
+    "muzzle_x": 129.33013916015625
+  },
+  {
+    "id": 57,
+    "family": "Shrapnel",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 336,
+    "polygons": 200,
+    "muzzle_x": 143.10000610351562
+  },
+  {
+    "id": 58,
+    "family": "Disruptor",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 160,
+    "polygons": 140,
+    "muzzle_x": 146.5
+  },
+  {
+    "id": 59,
+    "family": "Accelerator",
+    "mount": 1,
+    "overdrive": false,
+    "vertices": 528,
+    "polygons": 476,
+    "muzzle_x": 150.5
+  },
+  {
+    "id": 60,
+    "family": "Cannon",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 136,
+    "polygons": 86,
+    "muzzle_x": 193.8300018310547
+  },
+  {
+    "id": 61,
+    "family": "Laser",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 168,
+    "polygons": 146,
+    "muzzle_x": 192.39999389648438
+  },
+  {
+    "id": 62,
+    "family": "Scatter",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 280,
+    "polygons": 170,
+    "muzzle_x": 170.4300079345703
+  },
+  {
+    "id": 63,
+    "family": "Rotary",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 584,
+    "polygons": 386,
+    "muzzle_x": 196.4300079345703
+  },
+  {
+    "id": 64,
+    "family": "Autocannon",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 208,
+    "polygons": 128,
+    "muzzle_x": 189.9300079345703
+  },
+  {
+    "id": 65,
+    "family": "Rail",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 88,
+    "polygons": 62,
+    "muzzle_x": 195.64999389648438
+  },
+  {
+    "id": 66,
+    "family": "Sniper",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 160,
+    "polygons": 100,
+    "muzzle_x": 212.02999877929688
+  },
+  {
+    "id": 67,
+    "family": "Pulse",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 512,
+    "polygons": 464,
+    "muzzle_x": 193.8300018310547
+  },
+  {
+    "id": 68,
+    "family": "Plasma",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 192,
+    "polygons": 160,
+    "muzzle_x": 190.40333557128906
+  },
+  {
+    "id": 69,
+    "family": "Arc",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 120,
+    "polygons": 78,
+    "muzzle_x": 189.79998779296875
+  },
+  {
+    "id": 70,
+    "family": "Chain",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 200,
+    "polygons": 122,
+    "muzzle_x": 196.4300079345703
+  },
+  {
+    "id": 71,
+    "family": "Flame",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 224,
+    "polygons": 136,
+    "muzzle_x": 201.6300048828125
+  },
+  {
+    "id": 72,
+    "family": "Cryo",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 160,
+    "polygons": 104,
+    "muzzle_x": 193.8300018310547
+  },
+  {
+    "id": 73,
+    "family": "Acid",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 176,
+    "polygons": 108,
+    "muzzle_x": 195.1300048828125
+  },
+  {
+    "id": 74,
+    "family": "Rockets",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 208,
+    "polygons": 128,
+    "muzzle_x": 182.0
+  },
+  {
+    "id": 75,
+    "family": "Guided",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 128,
+    "polygons": 84,
+    "muzzle_x": 185.25
+  },
+  {
+    "id": 76,
+    "family": "Mortar",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 208,
+    "polygons": 128,
+    "muzzle_x": 144.42999267578125
+  },
+  {
+    "id": 77,
+    "family": "Flak",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 344,
+    "polygons": 206,
+    "muzzle_x": 163.92999267578125
+  },
+  {
+    "id": 78,
+    "family": "Sonic",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 512,
+    "polygons": 464,
+    "muzzle_x": 173.5033416748047
+  },
+  {
+    "id": 79,
+    "family": "EMP",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 200,
+    "polygons": 162,
+    "muzzle_x": 156.0
+  },
+  {
+    "id": 80,
+    "family": "Suppressor",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 88,
+    "polygons": 62,
+    "muzzle_x": 192.39999389648438
+  },
+  {
+    "id": 81,
+    "family": "Snare",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 304,
+    "polygons": 224,
+    "muzzle_x": 183.4300079345703
+  },
+  {
+    "id": 82,
+    "family": "Shieldbreaker",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 88,
+    "polygons": 62,
+    "muzzle_x": 191.75
+  },
+  {
+    "id": 83,
+    "family": "Siphon",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 392,
+    "polygons": 314,
+    "muzzle_x": 189.9300079345703
+  },
+  {
+    "id": 84,
+    "family": "Harpoon",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 160,
+    "polygons": 104,
+    "muzzle_x": 196.4300079345703
+  },
+  {
+    "id": 85,
+    "family": "Thermal",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 192,
+    "polygons": 128,
+    "muzzle_x": 193.8300018310547
+  },
+  {
+    "id": 86,
+    "family": "Gravity",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 368,
+    "polygons": 340,
+    "muzzle_x": 168.12918090820312
+  },
+  {
+    "id": 87,
+    "family": "Shrapnel",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 352,
+    "polygons": 212,
+    "muzzle_x": 186.02999877929688
+  },
+  {
+    "id": 88,
+    "family": "Disruptor",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 176,
+    "polygons": 152,
+    "muzzle_x": 190.4499969482422
+  },
+  {
+    "id": 89,
+    "family": "Accelerator",
+    "mount": 2,
+    "overdrive": false,
+    "vertices": 544,
+    "polygons": 488,
+    "muzzle_x": 195.64999389648438
+  },
+  {
+    "id": 90,
+    "family": "Cannon",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 144,
+    "polygons": 92,
+    "muzzle_x": 223.65000915527344
+  },
+  {
+    "id": 91,
+    "family": "Laser",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 176,
+    "polygons": 152,
+    "muzzle_x": 222.0
+  },
+  {
+    "id": 92,
+    "family": "Scatter",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 288,
+    "polygons": 176,
+    "muzzle_x": 196.65000915527344
+  },
+  {
+    "id": 93,
+    "family": "Rotary",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 592,
+    "polygons": 392,
+    "muzzle_x": 226.65000915527344
+  },
+  {
+    "id": 94,
+    "family": "Autocannon",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 216,
+    "polygons": 134,
+    "muzzle_x": 219.15000915527344
+  },
+  {
+    "id": 95,
+    "family": "Rail",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 96,
+    "polygons": 68,
+    "muzzle_x": 225.75
+  },
+  {
+    "id": 96,
+    "family": "Sniper",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 168,
+    "polygons": 106,
+    "muzzle_x": 244.65000915527344
+  },
+  {
+    "id": 97,
+    "family": "Pulse",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 520,
+    "polygons": 470,
+    "muzzle_x": 223.65000915527344
+  },
+  {
+    "id": 98,
+    "family": "Plasma",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 200,
+    "polygons": 166,
+    "muzzle_x": 219.6961669921875
+  },
+  {
+    "id": 99,
+    "family": "Arc",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 128,
+    "polygons": 84,
+    "muzzle_x": 219.0
+  },
+  {
+    "id": 100,
+    "family": "Chain",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 208,
+    "polygons": 128,
+    "muzzle_x": 226.65000915527344
+  },
+  {
+    "id": 101,
+    "family": "Flame",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 232,
+    "polygons": 142,
+    "muzzle_x": 232.65000915527344
+  },
+  {
+    "id": 102,
+    "family": "Cryo",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 168,
+    "polygons": 110,
+    "muzzle_x": 223.65000915527344
+  },
+  {
+    "id": 103,
+    "family": "Acid",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 184,
+    "polygons": 114,
+    "muzzle_x": 225.15000915527344
+  },
+  {
+    "id": 104,
+    "family": "Rockets",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 216,
+    "polygons": 134,
+    "muzzle_x": 210.0
+  },
+  {
+    "id": 105,
+    "family": "Guided",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 136,
+    "polygons": 90,
+    "muzzle_x": 213.75
+  },
+  {
+    "id": 106,
+    "family": "Mortar",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 216,
+    "polygons": 134,
+    "muzzle_x": 166.64999389648438
+  },
+  {
+    "id": 107,
+    "family": "Flak",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 352,
+    "polygons": 212,
+    "muzzle_x": 189.14999389648438
+  },
+  {
+    "id": 108,
+    "family": "Sonic",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 520,
+    "polygons": 470,
+    "muzzle_x": 200.1961669921875
+  },
+  {
+    "id": 109,
+    "family": "EMP",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 208,
+    "polygons": 168,
+    "muzzle_x": 180.0
+  },
+  {
+    "id": 110,
+    "family": "Suppressor",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 96,
+    "polygons": 68,
+    "muzzle_x": 222.0
+  },
+  {
+    "id": 111,
+    "family": "Snare",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 312,
+    "polygons": 230,
+    "muzzle_x": 211.65000915527344
+  },
+  {
+    "id": 112,
+    "family": "Shieldbreaker",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 96,
+    "polygons": 68,
+    "muzzle_x": 221.25
+  },
+  {
+    "id": 113,
+    "family": "Siphon",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 400,
+    "polygons": 320,
+    "muzzle_x": 219.15000915527344
+  },
+  {
+    "id": 114,
+    "family": "Harpoon",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 168,
+    "polygons": 110,
+    "muzzle_x": 226.65000915527344
+  },
+  {
+    "id": 115,
+    "family": "Thermal",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 200,
+    "polygons": 134,
+    "muzzle_x": 223.65000915527344
+  },
+  {
+    "id": 116,
+    "family": "Gravity",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 376,
+    "polygons": 346,
+    "muzzle_x": 193.99520874023438
+  },
+  {
+    "id": 117,
+    "family": "Shrapnel",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 360,
+    "polygons": 218,
+    "muzzle_x": 214.65000915527344
+  },
+  {
+    "id": 118,
+    "family": "Disruptor",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 184,
+    "polygons": 158,
+    "muzzle_x": 219.75
+  },
+  {
+    "id": 119,
+    "family": "Accelerator",
+    "mount": 3,
+    "overdrive": false,
+    "vertices": 552,
+    "polygons": 494,
+    "muzzle_x": 225.75
+  },
+  {
+    "id": 120,
+    "family": "Cannon",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 144,
+    "polygons": 92,
+    "muzzle_x": 275.83502197265625
+  },
+  {
+    "id": 121,
+    "family": "Laser",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 176,
+    "polygons": 152,
+    "muzzle_x": 273.8000183105469
+  },
+  {
+    "id": 122,
+    "family": "Scatter",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 288,
+    "polygons": 176,
+    "muzzle_x": 242.53501892089844
+  },
+  {
+    "id": 123,
+    "family": "Rotary",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 592,
+    "polygons": 392,
+    "muzzle_x": 279.5350036621094
+  },
+  {
+    "id": 124,
+    "family": "Autocannon",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 216,
+    "polygons": 134,
+    "muzzle_x": 270.2850036621094
+  },
+  {
+    "id": 125,
+    "family": "Rail",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 96,
+    "polygons": 68,
+    "muzzle_x": 278.4250183105469
+  },
+  {
+    "id": 126,
+    "family": "Sniper",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 168,
+    "polygons": 106,
+    "muzzle_x": 301.7350158691406
+  },
+  {
+    "id": 127,
+    "family": "Pulse",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 520,
+    "polygons": 470,
+    "muzzle_x": 275.83502197265625
+  },
+  {
+    "id": 128,
+    "family": "Plasma",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 200,
+    "polygons": 166,
+    "muzzle_x": 270.9586181640625
+  },
+  {
+    "id": 129,
+    "family": "Arc",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 128,
+    "polygons": 84,
+    "muzzle_x": 270.1000061035156
+  },
+  {
+    "id": 130,
+    "family": "Chain",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 208,
+    "polygons": 128,
+    "muzzle_x": 279.5350036621094
+  },
+  {
+    "id": 131,
+    "family": "Flame",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 232,
+    "polygons": 142,
+    "muzzle_x": 286.9350280761719
+  },
+  {
+    "id": 132,
+    "family": "Cryo",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 168,
+    "polygons": 110,
+    "muzzle_x": 275.83502197265625
+  },
+  {
+    "id": 133,
+    "family": "Acid",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 184,
+    "polygons": 114,
+    "muzzle_x": 277.6850280761719
+  },
+  {
+    "id": 134,
+    "family": "Rockets",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 216,
+    "polygons": 134,
+    "muzzle_x": 259.0
+  },
+  {
+    "id": 135,
+    "family": "Guided",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 136,
+    "polygons": 90,
+    "muzzle_x": 263.625
+  },
+  {
+    "id": 136,
+    "family": "Mortar",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 216,
+    "polygons": 134,
+    "muzzle_x": 205.53500366210938
+  },
+  {
+    "id": 137,
+    "family": "Flak",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 352,
+    "polygons": 212,
+    "muzzle_x": 233.28500366210938
+  },
+  {
+    "id": 138,
+    "family": "Sonic",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 520,
+    "polygons": 470,
+    "muzzle_x": 246.9086151123047
+  },
+  {
+    "id": 139,
+    "family": "EMP",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 208,
+    "polygons": 168,
+    "muzzle_x": 222.0
+  },
+  {
+    "id": 140,
+    "family": "Suppressor",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 96,
+    "polygons": 68,
+    "muzzle_x": 273.8000183105469
+  },
+  {
+    "id": 141,
+    "family": "Snare",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 312,
+    "polygons": 230,
+    "muzzle_x": 261.0350036621094
+  },
+  {
+    "id": 142,
+    "family": "Shieldbreaker",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 96,
+    "polygons": 68,
+    "muzzle_x": 272.875
+  },
+  {
+    "id": 143,
+    "family": "Siphon",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 400,
+    "polygons": 320,
+    "muzzle_x": 270.2850036621094
+  },
+  {
+    "id": 144,
+    "family": "Harpoon",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 168,
+    "polygons": 110,
+    "muzzle_x": 279.5350036621094
+  },
+  {
+    "id": 145,
+    "family": "Thermal",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 200,
+    "polygons": 134,
+    "muzzle_x": 275.83502197265625
+  },
+  {
+    "id": 146,
+    "family": "Gravity",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 376,
+    "polygons": 346,
+    "muzzle_x": 239.26075744628906
+  },
+  {
+    "id": 147,
+    "family": "Shrapnel",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 360,
+    "polygons": 218,
+    "muzzle_x": 264.7350158691406
+  },
+  {
+    "id": 148,
+    "family": "Disruptor",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 184,
+    "polygons": 158,
+    "muzzle_x": 271.0249938964844
+  },
+  {
+    "id": 149,
+    "family": "Accelerator",
+    "mount": 4,
+    "overdrive": false,
+    "vertices": 552,
+    "polygons": 494,
+    "muzzle_x": 278.4250183105469
+  },
+  {
+    "id": 150,
+    "family": "Cannon",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 160,
+    "polygons": 104,
+    "muzzle_x": 104.37000274658203
+  },
+  {
+    "id": 151,
+    "family": "Laser",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 192,
+    "polygons": 164,
+    "muzzle_x": 103.5999984741211
+  },
+  {
+    "id": 152,
+    "family": "Scatter",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 304,
+    "polygons": 188,
+    "muzzle_x": 91.77000427246094
+  },
+  {
+    "id": 153,
+    "family": "Rotary",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 608,
+    "polygons": 404,
+    "muzzle_x": 105.77000427246094
+  },
+  {
+    "id": 154,
+    "family": "Autocannon",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 232,
+    "polygons": 146,
+    "muzzle_x": 102.27000427246094
+  },
+  {
+    "id": 155,
+    "family": "Rail",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 112,
+    "polygons": 80,
+    "muzzle_x": 105.3499984741211
+  },
+  {
+    "id": 156,
+    "family": "Sniper",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 184,
+    "polygons": 118,
+    "muzzle_x": 114.17000579833984
+  },
+  {
+    "id": 157,
+    "family": "Pulse",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 536,
+    "polygons": 482,
+    "muzzle_x": 104.37000274658203
+  },
+  {
+    "id": 158,
+    "family": "Plasma",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 216,
+    "polygons": 178,
+    "muzzle_x": 102.5248794555664
+  },
+  {
+    "id": 159,
+    "family": "Arc",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 144,
+    "polygons": 96,
+    "muzzle_x": 102.19999694824219
+  },
+  {
+    "id": 160,
+    "family": "Chain",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 224,
+    "polygons": 140,
+    "muzzle_x": 105.77000427246094
+  },
+  {
+    "id": 161,
+    "family": "Flame",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 248,
+    "polygons": 154,
+    "muzzle_x": 108.56999969482422
+  },
+  {
+    "id": 162,
+    "family": "Cryo",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 184,
+    "polygons": 122,
+    "muzzle_x": 104.37000274658203
+  },
+  {
+    "id": 163,
+    "family": "Acid",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 200,
+    "polygons": 126,
+    "muzzle_x": 105.06999969482422
+  },
+  {
+    "id": 164,
+    "family": "Rockets",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 232,
+    "polygons": 146,
+    "muzzle_x": 98.0
+  },
+  {
+    "id": 165,
+    "family": "Guided",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 152,
+    "polygons": 102,
+    "muzzle_x": 99.75
+  },
+  {
+    "id": 166,
+    "family": "Mortar",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 232,
+    "polygons": 146,
+    "muzzle_x": 77.7699966430664
+  },
+  {
+    "id": 167,
+    "family": "Flak",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 368,
+    "polygons": 224,
+    "muzzle_x": 88.2699966430664
+  },
+  {
+    "id": 168,
+    "family": "Sonic",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 536,
+    "polygons": 482,
+    "muzzle_x": 93.42487335205078
+  },
+  {
+    "id": 169,
+    "family": "EMP",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 224,
+    "polygons": 180,
+    "muzzle_x": 84.0
+  },
+  {
+    "id": 170,
+    "family": "Suppressor",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 112,
+    "polygons": 80,
+    "muzzle_x": 103.5999984741211
+  },
+  {
+    "id": 171,
+    "family": "Snare",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 328,
+    "polygons": 242,
+    "muzzle_x": 98.77000427246094
+  },
+  {
+    "id": 172,
+    "family": "Shieldbreaker",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 112,
+    "polygons": 80,
+    "muzzle_x": 103.25
+  },
+  {
+    "id": 173,
+    "family": "Siphon",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 416,
+    "polygons": 332,
+    "muzzle_x": 102.27000427246094
+  },
+  {
+    "id": 174,
+    "family": "Harpoon",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 184,
+    "polygons": 122,
+    "muzzle_x": 105.77000427246094
+  },
+  {
+    "id": 175,
+    "family": "Thermal",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 216,
+    "polygons": 146,
+    "muzzle_x": 104.37000274658203
+  },
+  {
+    "id": 176,
+    "family": "Gravity",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 392,
+    "polygons": 358,
+    "muzzle_x": 90.53109741210938
+  },
+  {
+    "id": 177,
+    "family": "Shrapnel",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 376,
+    "polygons": 230,
+    "muzzle_x": 100.17000579833984
+  },
+  {
+    "id": 178,
+    "family": "Disruptor",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 200,
+    "polygons": 170,
+    "muzzle_x": 102.54999542236328
+  },
+  {
+    "id": 179,
+    "family": "Accelerator",
+    "mount": 0,
+    "overdrive": true,
+    "vertices": 568,
+    "polygons": 506,
+    "muzzle_x": 105.3499984741211
+  },
+  {
+    "id": 180,
+    "family": "Cannon",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 160,
+    "polygons": 104,
+    "muzzle_x": 149.10000610351562
+  },
+  {
+    "id": 181,
+    "family": "Laser",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 192,
+    "polygons": 164,
+    "muzzle_x": 148.0
+  },
+  {
+    "id": 182,
+    "family": "Scatter",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 304,
+    "polygons": 188,
+    "muzzle_x": 131.10000610351562
+  },
+  {
+    "id": 183,
+    "family": "Rotary",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 608,
+    "polygons": 404,
+    "muzzle_x": 151.10000610351562
+  },
+  {
+    "id": 184,
+    "family": "Autocannon",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 232,
+    "polygons": 146,
+    "muzzle_x": 146.10000610351562
+  },
+  {
+    "id": 185,
+    "family": "Rail",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 112,
+    "polygons": 80,
+    "muzzle_x": 150.5
+  },
+  {
+    "id": 186,
+    "family": "Sniper",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 184,
+    "polygons": 118,
+    "muzzle_x": 163.10000610351562
+  },
+  {
+    "id": 187,
+    "family": "Pulse",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 536,
+    "polygons": 482,
+    "muzzle_x": 149.10000610351562
+  },
+  {
+    "id": 188,
+    "family": "Plasma",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 216,
+    "polygons": 178,
+    "muzzle_x": 146.464111328125
+  },
+  {
+    "id": 189,
+    "family": "Arc",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 144,
+    "polygons": 96,
+    "muzzle_x": 146.0
+  },
+  {
+    "id": 190,
+    "family": "Chain",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 224,
+    "polygons": 140,
+    "muzzle_x": 151.10000610351562
+  },
+  {
+    "id": 191,
+    "family": "Flame",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 248,
+    "polygons": 154,
+    "muzzle_x": 155.10000610351562
+  },
+  {
+    "id": 192,
+    "family": "Cryo",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 184,
+    "polygons": 122,
+    "muzzle_x": 149.10000610351562
+  },
+  {
+    "id": 193,
+    "family": "Acid",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 200,
+    "polygons": 126,
+    "muzzle_x": 150.10000610351562
+  },
+  {
+    "id": 194,
+    "family": "Rockets",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 232,
+    "polygons": 146,
+    "muzzle_x": 140.0
+  },
+  {
+    "id": 195,
+    "family": "Guided",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 152,
+    "polygons": 102,
+    "muzzle_x": 142.5
+  },
+  {
+    "id": 196,
+    "family": "Mortar",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 232,
+    "polygons": 146,
+    "muzzle_x": 111.0999984741211
+  },
+  {
+    "id": 197,
+    "family": "Flak",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 368,
+    "polygons": 224,
+    "muzzle_x": 126.0999984741211
+  },
+  {
+    "id": 198,
+    "family": "Sonic",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 536,
+    "polygons": 482,
+    "muzzle_x": 133.464111328125
+  },
+  {
+    "id": 199,
+    "family": "EMP",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 224,
+    "polygons": 180,
+    "muzzle_x": 120.0
+  },
+  {
+    "id": 200,
+    "family": "Suppressor",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 112,
+    "polygons": 80,
+    "muzzle_x": 148.0
+  },
+  {
+    "id": 201,
+    "family": "Snare",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 328,
+    "polygons": 242,
+    "muzzle_x": 141.10000610351562
+  },
+  {
+    "id": 202,
+    "family": "Shieldbreaker",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 112,
+    "polygons": 80,
+    "muzzle_x": 147.5
+  },
+  {
+    "id": 203,
+    "family": "Siphon",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 416,
+    "polygons": 332,
+    "muzzle_x": 146.10000610351562
+  },
+  {
+    "id": 204,
+    "family": "Harpoon",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 184,
+    "polygons": 122,
+    "muzzle_x": 151.10000610351562
+  },
+  {
+    "id": 205,
+    "family": "Thermal",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 216,
+    "polygons": 146,
+    "muzzle_x": 149.10000610351562
+  },
+  {
+    "id": 206,
+    "family": "Gravity",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 392,
+    "polygons": 358,
+    "muzzle_x": 129.33013916015625
+  },
+  {
+    "id": 207,
+    "family": "Shrapnel",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 376,
+    "polygons": 230,
+    "muzzle_x": 143.10000610351562
+  },
+  {
+    "id": 208,
+    "family": "Disruptor",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 200,
+    "polygons": 170,
+    "muzzle_x": 146.5
+  },
+  {
+    "id": 209,
+    "family": "Accelerator",
+    "mount": 1,
+    "overdrive": true,
+    "vertices": 568,
+    "polygons": 506,
+    "muzzle_x": 150.5
+  },
+  {
+    "id": 210,
+    "family": "Cannon",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 176,
+    "polygons": 116,
+    "muzzle_x": 193.8300018310547
+  },
+  {
+    "id": 211,
+    "family": "Laser",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 208,
+    "polygons": 176,
+    "muzzle_x": 192.39999389648438
+  },
+  {
+    "id": 212,
+    "family": "Scatter",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 320,
+    "polygons": 200,
+    "muzzle_x": 170.4300079345703
+  },
+  {
+    "id": 213,
+    "family": "Rotary",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 624,
+    "polygons": 416,
+    "muzzle_x": 196.4300079345703
+  },
+  {
+    "id": 214,
+    "family": "Autocannon",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 248,
+    "polygons": 158,
+    "muzzle_x": 189.9300079345703
+  },
+  {
+    "id": 215,
+    "family": "Rail",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 128,
+    "polygons": 92,
+    "muzzle_x": 195.64999389648438
+  },
+  {
+    "id": 216,
+    "family": "Sniper",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 200,
+    "polygons": 130,
+    "muzzle_x": 212.02999877929688
+  },
+  {
+    "id": 217,
+    "family": "Pulse",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 552,
+    "polygons": 494,
+    "muzzle_x": 193.8300018310547
+  },
+  {
+    "id": 218,
+    "family": "Plasma",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 232,
+    "polygons": 190,
+    "muzzle_x": 190.40333557128906
+  },
+  {
+    "id": 219,
+    "family": "Arc",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 160,
+    "polygons": 108,
+    "muzzle_x": 189.79998779296875
+  },
+  {
+    "id": 220,
+    "family": "Chain",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 240,
+    "polygons": 152,
+    "muzzle_x": 196.4300079345703
+  },
+  {
+    "id": 221,
+    "family": "Flame",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 264,
+    "polygons": 166,
+    "muzzle_x": 201.6300048828125
+  },
+  {
+    "id": 222,
+    "family": "Cryo",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 200,
+    "polygons": 134,
+    "muzzle_x": 193.8300018310547
+  },
+  {
+    "id": 223,
+    "family": "Acid",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 216,
+    "polygons": 138,
+    "muzzle_x": 195.1300048828125
+  },
+  {
+    "id": 224,
+    "family": "Rockets",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 248,
+    "polygons": 158,
+    "muzzle_x": 182.0
+  },
+  {
+    "id": 225,
+    "family": "Guided",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 168,
+    "polygons": 114,
+    "muzzle_x": 185.25
+  },
+  {
+    "id": 226,
+    "family": "Mortar",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 248,
+    "polygons": 158,
+    "muzzle_x": 144.42999267578125
+  },
+  {
+    "id": 227,
+    "family": "Flak",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 384,
+    "polygons": 236,
+    "muzzle_x": 163.92999267578125
+  },
+  {
+    "id": 228,
+    "family": "Sonic",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 552,
+    "polygons": 494,
+    "muzzle_x": 173.5033416748047
+  },
+  {
+    "id": 229,
+    "family": "EMP",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 240,
+    "polygons": 192,
+    "muzzle_x": 156.0
+  },
+  {
+    "id": 230,
+    "family": "Suppressor",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 128,
+    "polygons": 92,
+    "muzzle_x": 192.39999389648438
+  },
+  {
+    "id": 231,
+    "family": "Snare",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 344,
+    "polygons": 254,
+    "muzzle_x": 183.4300079345703
+  },
+  {
+    "id": 232,
+    "family": "Shieldbreaker",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 128,
+    "polygons": 92,
+    "muzzle_x": 191.75
+  },
+  {
+    "id": 233,
+    "family": "Siphon",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 432,
+    "polygons": 344,
+    "muzzle_x": 189.9300079345703
+  },
+  {
+    "id": 234,
+    "family": "Harpoon",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 200,
+    "polygons": 134,
+    "muzzle_x": 196.4300079345703
+  },
+  {
+    "id": 235,
+    "family": "Thermal",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 232,
+    "polygons": 158,
+    "muzzle_x": 193.8300018310547
+  },
+  {
+    "id": 236,
+    "family": "Gravity",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 408,
+    "polygons": 370,
+    "muzzle_x": 168.12918090820312
+  },
+  {
+    "id": 237,
+    "family": "Shrapnel",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 392,
+    "polygons": 242,
+    "muzzle_x": 186.02999877929688
+  },
+  {
+    "id": 238,
+    "family": "Disruptor",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 216,
+    "polygons": 182,
+    "muzzle_x": 190.4499969482422
+  },
+  {
+    "id": 239,
+    "family": "Accelerator",
+    "mount": 2,
+    "overdrive": true,
+    "vertices": 584,
+    "polygons": 518,
+    "muzzle_x": 195.64999389648438
+  },
+  {
+    "id": 240,
+    "family": "Cannon",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 184,
+    "polygons": 122,
+    "muzzle_x": 223.65000915527344
+  },
+  {
+    "id": 241,
+    "family": "Laser",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 216,
+    "polygons": 182,
+    "muzzle_x": 222.0
+  },
+  {
+    "id": 242,
+    "family": "Scatter",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 328,
+    "polygons": 206,
+    "muzzle_x": 196.65000915527344
+  },
+  {
+    "id": 243,
+    "family": "Rotary",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 632,
+    "polygons": 422,
+    "muzzle_x": 226.65000915527344
+  },
+  {
+    "id": 244,
+    "family": "Autocannon",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 256,
+    "polygons": 164,
+    "muzzle_x": 219.15000915527344
+  },
+  {
+    "id": 245,
+    "family": "Rail",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 136,
+    "polygons": 98,
+    "muzzle_x": 225.75
+  },
+  {
+    "id": 246,
+    "family": "Sniper",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 208,
+    "polygons": 136,
+    "muzzle_x": 244.65000915527344
+  },
+  {
+    "id": 247,
+    "family": "Pulse",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 560,
+    "polygons": 500,
+    "muzzle_x": 223.65000915527344
+  },
+  {
+    "id": 248,
+    "family": "Plasma",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 240,
+    "polygons": 196,
+    "muzzle_x": 219.6961669921875
+  },
+  {
+    "id": 249,
+    "family": "Arc",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 168,
+    "polygons": 114,
+    "muzzle_x": 219.0
+  },
+  {
+    "id": 250,
+    "family": "Chain",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 248,
+    "polygons": 158,
+    "muzzle_x": 226.65000915527344
+  },
+  {
+    "id": 251,
+    "family": "Flame",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 272,
+    "polygons": 172,
+    "muzzle_x": 232.65000915527344
+  },
+  {
+    "id": 252,
+    "family": "Cryo",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 208,
+    "polygons": 140,
+    "muzzle_x": 223.65000915527344
+  },
+  {
+    "id": 253,
+    "family": "Acid",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 224,
+    "polygons": 144,
+    "muzzle_x": 225.15000915527344
+  },
+  {
+    "id": 254,
+    "family": "Rockets",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 256,
+    "polygons": 164,
+    "muzzle_x": 210.0
+  },
+  {
+    "id": 255,
+    "family": "Guided",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 176,
+    "polygons": 120,
+    "muzzle_x": 213.75
+  },
+  {
+    "id": 256,
+    "family": "Mortar",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 256,
+    "polygons": 164,
+    "muzzle_x": 166.64999389648438
+  },
+  {
+    "id": 257,
+    "family": "Flak",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 392,
+    "polygons": 242,
+    "muzzle_x": 189.14999389648438
+  },
+  {
+    "id": 258,
+    "family": "Sonic",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 560,
+    "polygons": 500,
+    "muzzle_x": 200.1961669921875
+  },
+  {
+    "id": 259,
+    "family": "EMP",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 248,
+    "polygons": 198,
+    "muzzle_x": 180.0
+  },
+  {
+    "id": 260,
+    "family": "Suppressor",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 136,
+    "polygons": 98,
+    "muzzle_x": 222.0
+  },
+  {
+    "id": 261,
+    "family": "Snare",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 352,
+    "polygons": 260,
+    "muzzle_x": 211.65000915527344
+  },
+  {
+    "id": 262,
+    "family": "Shieldbreaker",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 136,
+    "polygons": 98,
+    "muzzle_x": 221.25
+  },
+  {
+    "id": 263,
+    "family": "Siphon",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 440,
+    "polygons": 350,
+    "muzzle_x": 219.15000915527344
+  },
+  {
+    "id": 264,
+    "family": "Harpoon",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 208,
+    "polygons": 140,
+    "muzzle_x": 226.65000915527344
+  },
+  {
+    "id": 265,
+    "family": "Thermal",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 240,
+    "polygons": 164,
+    "muzzle_x": 223.65000915527344
+  },
+  {
+    "id": 266,
+    "family": "Gravity",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 416,
+    "polygons": 376,
+    "muzzle_x": 193.99520874023438
+  },
+  {
+    "id": 267,
+    "family": "Shrapnel",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 400,
+    "polygons": 248,
+    "muzzle_x": 214.65000915527344
+  },
+  {
+    "id": 268,
+    "family": "Disruptor",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 224,
+    "polygons": 188,
+    "muzzle_x": 219.75
+  },
+  {
+    "id": 269,
+    "family": "Accelerator",
+    "mount": 3,
+    "overdrive": true,
+    "vertices": 592,
+    "polygons": 524,
+    "muzzle_x": 225.75
+  },
+  {
+    "id": 270,
+    "family": "Cannon",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 184,
+    "polygons": 122,
+    "muzzle_x": 275.83502197265625
+  },
+  {
+    "id": 271,
+    "family": "Laser",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 216,
+    "polygons": 182,
+    "muzzle_x": 273.8000183105469
+  },
+  {
+    "id": 272,
+    "family": "Scatter",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 328,
+    "polygons": 206,
+    "muzzle_x": 242.53501892089844
+  },
+  {
+    "id": 273,
+    "family": "Rotary",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 632,
+    "polygons": 422,
+    "muzzle_x": 279.5350036621094
+  },
+  {
+    "id": 274,
+    "family": "Autocannon",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 256,
+    "polygons": 164,
+    "muzzle_x": 270.2850036621094
+  },
+  {
+    "id": 275,
+    "family": "Rail",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 136,
+    "polygons": 98,
+    "muzzle_x": 278.4250183105469
+  },
+  {
+    "id": 276,
+    "family": "Sniper",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 208,
+    "polygons": 136,
+    "muzzle_x": 301.7350158691406
+  },
+  {
+    "id": 277,
+    "family": "Pulse",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 560,
+    "polygons": 500,
+    "muzzle_x": 275.83502197265625
+  },
+  {
+    "id": 278,
+    "family": "Plasma",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 240,
+    "polygons": 196,
+    "muzzle_x": 270.9586181640625
+  },
+  {
+    "id": 279,
+    "family": "Arc",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 168,
+    "polygons": 114,
+    "muzzle_x": 270.1000061035156
+  },
+  {
+    "id": 280,
+    "family": "Chain",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 248,
+    "polygons": 158,
+    "muzzle_x": 279.5350036621094
+  },
+  {
+    "id": 281,
+    "family": "Flame",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 272,
+    "polygons": 172,
+    "muzzle_x": 286.9350280761719
+  },
+  {
+    "id": 282,
+    "family": "Cryo",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 208,
+    "polygons": 140,
+    "muzzle_x": 275.83502197265625
+  },
+  {
+    "id": 283,
+    "family": "Acid",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 224,
+    "polygons": 144,
+    "muzzle_x": 277.6850280761719
+  },
+  {
+    "id": 284,
+    "family": "Rockets",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 256,
+    "polygons": 164,
+    "muzzle_x": 259.0
+  },
+  {
+    "id": 285,
+    "family": "Guided",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 176,
+    "polygons": 120,
+    "muzzle_x": 263.625
+  },
+  {
+    "id": 286,
+    "family": "Mortar",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 256,
+    "polygons": 164,
+    "muzzle_x": 205.53500366210938
+  },
+  {
+    "id": 287,
+    "family": "Flak",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 392,
+    "polygons": 242,
+    "muzzle_x": 233.28500366210938
+  },
+  {
+    "id": 288,
+    "family": "Sonic",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 560,
+    "polygons": 500,
+    "muzzle_x": 246.9086151123047
+  },
+  {
+    "id": 289,
+    "family": "EMP",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 248,
+    "polygons": 198,
+    "muzzle_x": 222.0
+  },
+  {
+    "id": 290,
+    "family": "Suppressor",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 136,
+    "polygons": 98,
+    "muzzle_x": 273.8000183105469
+  },
+  {
+    "id": 291,
+    "family": "Snare",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 352,
+    "polygons": 260,
+    "muzzle_x": 261.0350036621094
+  },
+  {
+    "id": 292,
+    "family": "Shieldbreaker",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 136,
+    "polygons": 98,
+    "muzzle_x": 272.875
+  },
+  {
+    "id": 293,
+    "family": "Siphon",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 440,
+    "polygons": 350,
+    "muzzle_x": 270.2850036621094
+  },
+  {
+    "id": 294,
+    "family": "Harpoon",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 208,
+    "polygons": 140,
+    "muzzle_x": 279.5350036621094
+  },
+  {
+    "id": 295,
+    "family": "Thermal",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 240,
+    "polygons": 164,
+    "muzzle_x": 275.83502197265625
+  },
+  {
+    "id": 296,
+    "family": "Gravity",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 416,
+    "polygons": 376,
+    "muzzle_x": 239.26075744628906
+  },
+  {
+    "id": 297,
+    "family": "Shrapnel",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 400,
+    "polygons": 248,
+    "muzzle_x": 264.7350158691406
+  },
+  {
+    "id": 298,
+    "family": "Disruptor",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 224,
+    "polygons": 188,
+    "muzzle_x": 271.0249938964844
+  },
+  {
+    "id": 299,
+    "family": "Accelerator",
+    "mount": 4,
+    "overdrive": true,
+    "vertices": 592,
+    "polygons": 524,
+    "muzzle_x": 278.4250183105469
+  }
+]

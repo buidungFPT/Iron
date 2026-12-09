@@ -1,0 +1,6 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "AIController.h"
+#include "IDBotController.generated.h"
+USTRUCT(BlueprintType) struct FIDBotTuning { GENERATED_BODY() UPROPERTY(EditAnywhere,BlueprintReadWrite) float ReactionDelay=.32f; UPROPERTY(EditAnywhere,BlueprintReadWrite) float AimErrorDegrees=3.f; UPROPERTY(EditAnywhere,BlueprintReadWrite) float AimErrorRecovery=2.5f; UPROPERTY(EditAnywhere,BlueprintReadWrite) float TargetSwitchMargin=.18f; UPROPERTY(EditAnywhere,BlueprintReadWrite) float OptimalRangeFactor=.72f; UPROPERTY(EditAnywhere,BlueprintReadWrite) float StrafeFrequency=1.4f; };
+UCLASS() class IRONDAWN_API AIDBotController:public AAIController { GENERATED_BODY() public: AIDBotController(){bWantsPlayerState=true;PrimaryActorTick.bCanEverTick=true;} virtual void Tick(float) override; static float ScoreTarget(float,float,float,bool,bool); static bool ShouldSwitchTarget(float,float,float); static float AimErrorAfter(float,float,float); static int32 AssignBeacon(int32,int32); FIDBotTuning Tuning; private: float DecisionRemaining=0,StuckSeconds=0,TargetAge=0,AimHold=0; FVector LastPosition=FVector::ZeroVector,MoveDirection=FVector::ZeroVector,CurrentGoal=FVector::ZeroVector; TWeakObjectPtr<class AIDRobot> CurrentTarget; };

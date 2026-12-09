@@ -1,0 +1,28 @@
+Bạn là phiên 4/11 (lane 4) trong đợt làm sảnh Hangar mobile của IronDawn, dự án /home/hiepcao/IronDawn (UE 5.4.4). 10 phiên Codex khác đang sửa cùng codebase song song.
+
+BẮT BUỘC đọc trước, theo thứ tự, rồi chỉ đọc thêm source trong phạm vi được giao (không quét cả repo):
+1. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/context.md  (ràng buộc, phân công file, khóa build, hợp đồng API)
+2. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lobby-inventory.md  (chỉ các mục: V10, V11)
+3. api.md của lane bạn phụ thuộc (nếu có): (không) — đọc IDCombatAudio.cpp (USoundWaveProcedural) làm mẫu
+
+Ranh giới cứng (chi tiết trong context.md):
+- Chỉ sửa/tạo: mới Source/IronDawn/IDUIAudio.h/.cpp, IDUIButton.h/.cpp, IDUIAudioTests.cpp. Cần đổi file lane khác → ghi yêu cầu vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-4/api.md, không tự sửa. Không hoàn tác thay đổi của phiên khác.
+- Không commit/push, không đọc secret, không tắt Unreal Editor của user.
+- Ghi sha256sum file có sẵn trước khi sửa vào lane-4/result.md.
+- Source luôn build được; build/test chỉ qua: flock /tmp/irondawn-lobby-parity.lock ...  (xem context.md).
+- Không sao chép nhận diện War Robots (tên tiền/robot/sự kiện, icon, art, âm thanh, màu). Dùng bảng màu và tên IronDawn trong context.md.
+- World bị pause ở sảnh: thứ gì chuyển động phải tick khi pause.
+- TDD: automation test trước (tên IronDawn.UIAudio.*), thấy fail rồi mới code.
+
+VIỆC CỦA BẠN
+A. V10 âm thanh tự tạo (procedural hoặc file tự sinh): nền hangar loop nhỏ, tiếng bấm nút, mở/đóng panel, bệ nâng, nhận thưởng, lỗi. API IDUIAudio::Play(UWorld*, EIDUISound) + StartAmbience/StopAmbience; tôn trọng âm lượng (nếu chưa có setting thì thêm biến cấu hình, đề xuất UI cho lane 11). Không phát trong commandlet/NullRHI.
+B. V11 SIDUIButton: nút Slate có scale khi nhấn (~0.95), sáng khi hover, phát âm click; hỗ trợ style chính (cam) và phụ; widget trượt/mờ dần khi xuất hiện (SIDUIReveal hoặc hàm helper).
+
+TIÊU CHÍ HOÀN THÀNH
+Test: mỗi EIDUISound tạo dữ liệu âm hợp lệ (độ dài > 0, không clip), SIDUIButton gọi callback + yêu cầu âm thanh; build + test pass.
+
+KẾT QUẢ (ghi file, không trả nội dung dài trong chat)
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-4/api.md — API SIDUIButton/IDUIAudio cho lane 11 và lane 7–10.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-4/result.md — thay đổi, danh sách file + sha256 trước khi sửa, lệnh test đã chạy + kết quả, vấn đề còn lại.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-4/questions.md — nếu bị chặn/cần quyết định (rồi báo user).
+- Xong: ghi DONE vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-4/READY. Trả user 3–5 dòng tóm tắt + đường dẫn tuyệt đối.

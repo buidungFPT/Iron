@@ -1,0 +1,612 @@
+--- docs/work/wr-four-sessions-20261207/lane-4/before/IDController.h
++++ Source/IronDawn/IDController.h
+@@ -1,14 +1,20 @@
+ #pragma once
+ #include "CoreMinimal.h"
+ #include "GameFramework/PlayerController.h"
++#include "IDGameState.h"
+ #include "IDController.generated.h"
+ class SIDFrontEnd;
+ class ACameraActor;
+-UCLASS()
++UCLASS(Config=Game)
+ class IRONDAWN_API AIDController : public APlayerController {
+  GENERATED_BODY()
+ public:
+  AIDController();
++ virtual void AddYawInput(float Value) override;
++ virtual void AddPitchInput(float Value) override;
++ void SetAimSettings(float Sensitivity, bool Invert);
++ float GetAimSensitivity() const { return AimSensitivity; }
++ bool IsAimInverted() const { return bInvertAim; }
+  virtual void Tick(float DeltaSeconds) override;
+  virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+  UFUNCTION(BlueprintCallable) void OpenFrontEnd();
+@@ -17,10 +23,14 @@
+  void PreviewRobot(int32 Archetype);
+  void SelectFrontEndWeapon(int32 Id);
+  int32 GetFrontEndWeapon() const { return FrontEndWeapon; }
++ EIDMatchMode FrontEndMode=EIDMatchMode::TimedHold;
++ UFUNCTION(Server,Reliable) void ServerRequestDeployment(int32 SlotId,int32 BeaconIndex=-1);
+  int32 SelectedArchetype=0;
+  UFUNCTION(Server,Reliable) void ServerRestartRound();
+  UFUNCTION(Server,Reliable) void ServerChooseRobot(int32 Archetype);
+ private:
++ UPROPERTY(Config) float AimSensitivity=1.f;
++ UPROPERTY(Config) bool bInvertAim=false;
+  bool bFrontEndOpen=false, bHasDeployed=false;
+  int32 FrontEndWeapon=30;
+  TSharedPtr<SIDFrontEnd> FrontEnd;
+--- docs/work/wr-four-sessions-20261207/lane-4/before/IDHUD.h
++++ Source/IronDawn/IDHUD.h
+@@ -10,11 +10,11 @@
+ private:
+  TWeakObjectPtr<AActor> InputPawn;
+  bool bCombatBlocked=false;
+- bool bArsenal=false, bOverdrive=false;
+- int32 ArsenalMount=1, ArsenalPage=0;
++ int32 SpawnBeacon=-1;
+  float Scale=1.f;
+- bool bHangar=false,bRewarded=false,bTouchFire=false;
++ bool bHangar=false,bTouchFire=false;
+  bool PreviousTouch[10]={};
++ bool TargetTouch[10]={};
+  FVector2D PreviousPosition[10];
+  void Rect(float X,float Y,float W,float H,FLinearColor C);
+  void Label(const FString& Text,float X,float Y,float Size,FLinearColor C=FLinearColor::White);
+--- docs/work/wr-four-sessions-20261207/lane-4/before/IDFrontEnd.h
++++ Source/IronDawn/IDFrontEnd.h
+@@ -21,7 +21,7 @@
+  TSharedPtr<SEditableTextBox> NameInput;
+  EScreen Screen=EScreen::Welcome, ReturnScreen=EScreen::Welcome;
+  FString Message;
+- int32 WeaponPage=0;
++ int32 Hardpoint=0;
+  bool bArsenal=false;
+  UIDProgression* Progress() const;
+  void Refresh();
+--- docs/work/wr-four-sessions-20261207/lane-4/before/IDFrontEndTests.cpp
++++ Source/IronDawn/IDFrontEndTests.cpp
+@@ -19,6 +19,8 @@
+ #include "IDRobot.h"
+ #include "IDGameMode.h"
+ #include "IDGameState.h"
++#include "Engine/DamageEvents.h"
++#include "TimerManager.h"
+ #include "Engine/Engine.h"
+ #include "Engine/World.h"
+ #include "Engine/GameInstance.h"
+@@ -52,6 +54,7 @@
+     Spawn.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+     AIDRobot* Robot=World->SpawnActor<AIDRobot>(AIDRobot::StaticClass(),FVector(0,0,500),FRotator::ZeroRotator,Spawn);
+     if(TestNotNull(TEXT("Controller spawned"),PC) && TestNotNull(TEXT("Robot spawned"),Robot) && TestNotNull(TEXT("Progression subsystem"),P)){
++        PC->PlayerState=World->SpawnActor<AIDPlayerState>();
+         PC->Possess(Robot);
+         PC->OpenFrontEnd();
+         TestTrue(TEXT("Frontend opens for local standalone player"),PC->IsFrontEndOpen());
+@@ -64,11 +67,10 @@
+         P->EquipRobot(0,2);
+         PC->PreviewRobot(2);
+         TestEqual(TEXT("Preview uses selected model class"),Robot->GetLoadoutIndex(),2);
+-        PC->SelectFrontEndWeapon(60);
+-        PC->SelectFrontEndWeapon(90); // Beta is a Titan-only mount.
+-        TestEqual(TEXT("Titan-only equipment rejected in normal hangar"),PC->GetFrontEndWeapon(),60);
+-        PC->SelectFrontEndWeapon(31);
+-        TestEqual(TEXT("Weapon selection can change repeatedly while paused"),PC->GetFrontEndWeapon(),31);
++        TestTrue(TEXT("Upgrade selected robot"),P->UpgradeRobot(0));
++        PC->FrontEndMode=EIDMatchMode::BeaconRush;
++        FIDLoadoutSnapshot ExpectedBuild;
++        TestTrue(TEXT("Selected build validates before deploy"),P->GetCombatBuild(0,ExpectedBuild));
+         // Exercise actual Slate construction and every navigation screen without a renderer.
+         TSharedRef<SIDFrontEnd> Widget=SNew(SIDFrontEnd).Owner(PC);
+         TestTrue(TEXT("Frontend takes keyboard focus"),Widget->SupportsKeyboardFocus());
+@@ -90,13 +92,39 @@
+         TestFalse(TEXT("Deployment closes frontend"),PC->IsFrontEndOpen());
+         TestFalse(TEXT("Match resumes on deployment"),World->IsPaused());
+         TestFalse(TEXT("Combat cursor hidden"),PC->bShowMouseCursor);
+-        TestEqual(TEXT("Combat camera restored"),PC->GetViewTarget(),static_cast<AActor*>(Robot));
+-        TestEqual(TEXT("Selected class deploys"),Robot->GetLoadoutIndex(),2);
+-        TestEqual(TEXT("Selected weapon deploys"),Robot->WeaponIndex,31);
++        TestEqual(TEXT("Combat camera restored"),PC->GetViewTarget(),static_cast<AActor*>(PC->GetPawn()));
++        TestEqual(TEXT("Selected class deploys"),Cast<AIDRobot>(PC->GetPawn())->GetLoadoutIndex(),2);
++        Robot=Cast<AIDRobot>(PC->GetPawn());
++        TestEqual(TEXT("Inventory weapon deploys"),Robot->WeaponIndex,ExpectedBuild.WeaponIds[0]);
++        TestEqual(TEXT("Robot upgrade snapshot applied"),Robot->MaxHealth,AIDRobot::GetStats(2).Health*ExpectedBuild.HealthScale);
++        TestTrue(TEXT("Upgrade changes combat hull"),Robot->MaxHealth>AIDRobot::GetStats(2).Health);
++        TestTrue(TEXT("Selected mode starts"),World->GetGameState<AIDGameState>()->Mode==EIDMatchMode::BeaconRush);
++        TestEqual(TEXT("All hardpoints applied"),Robot->WeaponSlots.Num(),ExpectedBuild.WeaponIds.Num());
++        PC->ServerRequestDeployment(1,-1);
++        TestEqual(TEXT("Live pawn cannot deploy again"),PC->GetPawn(),static_cast<APawn*>(Robot));
++        PC->ServerRequestDeployment(99,99);
++        TestEqual(TEXT("Invalid deployment cannot replace pawn"),PC->GetPawn(),static_cast<APawn*>(Robot));
+         TestTrue(TEXT("Robot input restored"),Robot->InputEnabled());
+         TestFalse(TEXT("Double deployment rejected"),PC->DeployFromFrontEnd());
+         PC->OpenFrontEnd();
+         TestFalse(TEXT("Startup menu cannot reset a live match"),PC->IsFrontEndOpen());
++        Robot->EquipWeapon(ExpectedBuild.WeaponIds[0]+1);
++        TestEqual(TEXT("Deployed build cannot change via legacy equip"),Robot->WeaponIndex,ExpectedBuild.WeaponIds[0]);
++        FDamageEvent Lethal;
++        Robot->TakeDamage(100000.f,Lethal,nullptr,nullptr);
++        TestNull(TEXT("Dead human unpossessed"),PC->GetPawn());
++        { TGuardValue<uint64> Frames(GFrameCounter,GFrameCounter);
++          ++GFrameCounter; World->GetTimerManager().Tick(0.f);
++          ++GFrameCounter; World->GetTimerManager().Tick(5.1f); }
++        TestNull(TEXT("Human waits for explicit slot after cooldown"),PC->GetPawn());
++        PC->ServerRequestDeployment(0,-1);
++        TestNull(TEXT("Dead slot cannot be reused"),PC->GetPawn());
++        PC->ServerRequestDeployment(1,-1);
++        if(TestNotNull(TEXT("Human selects next saved build"),PC->GetPawn())){
++            FIDLoadoutSnapshot NextBuild; P->GetCombatBuild(1,NextBuild);
++            TestEqual(TEXT("Redeploy consumes next build"),Cast<AIDRobot>(PC->GetPawn())->WeaponIndex,NextBuild.WeaponIds[0]);
++        }
++
+     }
+     Instance->Shutdown();
+     UGameplayStatics::DeleteGameInSlot(TestSave,0);
+--- docs/work/wr-four-sessions-20261207/lane-4/before/IDController.cpp
++++ Source/IronDawn/IDController.cpp
+@@ -1,5 +1,6 @@
+ #include "IDController.h"
+ #include "IDHUD.h"
++#include "IDGameMode.h"
+ AIDController::AIDController(){ bEnableTouchEvents=true; bEnableClickEvents=true; bShowMouseCursor=false; }
+ void AIDController::ServerChooseRobot_Implementation(int32 Archetype){ if(Archetype>=0 && Archetype<3) SelectedArchetype=Archetype; }
+ 
+@@ -21,6 +22,13 @@
+ void AIDController::Tick(float DeltaSeconds)
+ {
+  Super::Tick(DeltaSeconds);
++ if(GetNetMode()==NM_Standalone && bHasDeployed){
++     const AIDGameState* GS=GetWorld()->GetGameState<AIDGameState>();
++     const AIDPlayerState* PS=GetPlayerState<AIDPlayerState>();
++     if(GS && PS && GS->bMatchEnded && !GS->bCustomMatch && GS->ResultSerial>0)
++         if(UIDProgression* P=GetGameInstance()->GetSubsystem<UIDProgression>()) P->AwardMatchOnce(GS->MatchId.ToString(),GS->WinningTeam==PS->TeamId,PS->Kills);
++ }
++
+  // A real viewport and a possessed pawn are required; commandlet tests and servers skip this.
+  if(!bHasDeployed && !bFrontEndOpen && GetNetMode()==NM_Standalone && IsLocalController() && GetPawn()
+     && GetWorld()->GetGameViewport()) OpenFrontEnd();
+@@ -76,8 +84,21 @@
+  if(!Progress || Progress->GetPilotName().IsEmpty()) return false;
+  AIDRobot* Robot=Cast<AIDRobot>(GetPawn());
+  if(!Robot || !Robot->IsAlive()) return false;
+- PreviewRobot(Progress->GetEquippedRobot(Progress->GetSelectedSlot()));
+- Robot->EquipWeapon(FrontEndWeapon);
++ FIDLoadoutSnapshot Build;
++ if(!Progress->GetCombatBuild(Progress->GetSelectedSlot(),Build)) return false;
++ AIDGameMode* Mode=GetWorld()->GetAuthGameMode<AIDGameMode>();
++ if(!Mode || !GetPlayerState<AIDPlayerState>()) return false;
++ TArray<FIDMatchRosterSlot> Roster;
++ for(int32 I=0;I<5;++I){
++     FIDLoadoutSnapshot B; if(!Progress->GetCombatBuild(I,B)) return false;
++     FIDMatchRosterSlot Slot; Slot.SlotId=I; Slot.InstanceId=B.RobotId; Slot.Chassis=B.Archetype; Roster.Add(Slot);
++ }
++ FIDMatchRosterSlot Titan; Titan.SlotId=5; Titan.InstanceId=FGuid::NewGuid(); Titan.Chassis=3; Roster.Add(Titan);
++ Mode->ResetRound();
++ if(!Mode->ConfigureMatch(FrontEndMode)) return false;
++ if(!Mode->RegisterRoster(this,Roster)) return false;
++ ServerRequestDeployment_Implementation(Progress->GetSelectedSlot(),-1);
++ Robot=Cast<AIDRobot>(GetPawn()); if(!Robot) return false;
+  if(APlayerState* State=PlayerState) State->SetPlayerName(Progress->GetPilotName());
+  if(FrontEnd.IsValid()){
+      if(UGameViewportClient* Viewport=GetWorld()->GetGameViewport()) Viewport->RemoveViewportWidgetContent(FrontEnd.ToSharedRef());
+@@ -102,3 +123,41 @@
+  if(HangarCamera){ HangarCamera->Destroy(); HangarCamera=nullptr; }
+  Super::EndPlay(EndPlayReason);
+ }
++
++void AIDController::AddYawInput(float Value)
++{
++ Super::AddYawInput(Value*FMath::Clamp(AimSensitivity,.25f,2.f));
++}
++void AIDController::AddPitchInput(float Value)
++{
++ Super::AddPitchInput(Value*FMath::Clamp(AimSensitivity,.25f,2.f)*(bInvertAim?-1.f:1.f));
++}
++void AIDController::SetAimSettings(float Sensitivity,bool Invert)
++{
++ if(!FMath::IsFinite(Sensitivity)) return;
++ AimSensitivity=FMath::Clamp(Sensitivity,.25f,2.f);
++ bInvertAim=Invert;
++ SaveConfig();
++}
++
++void AIDController::ServerRequestDeployment_Implementation(int32 SlotId,int32 BeaconIndex)
++{
++ AIDGameMode* Mode=GetWorld()->GetAuthGameMode<AIDGameMode>();
++ if(!Mode) return;
++ FIDLoadoutSnapshot Build;
++ const bool LocalBuild=GetNetMode()==NM_Standalone && SlotId>=0 && SlotId<5;
++ if(LocalBuild){
++     UIDProgression* P=GetGameInstance()->GetSubsystem<UIDProgression>();
++     const AIDPlayerState* PS=GetPlayerState<AIDPlayerState>();
++     if(!P || !PS || !P->GetCombatBuild(SlotId,Build)) return;
++     const auto* Slot=PS->Roster.FindByPredicate([SlotId](const FIDMatchRosterSlot& S){ return S.SlotId==SlotId; });
++     if(!Slot || Slot->InstanceId!=Build.RobotId || Slot->Chassis!=Build.Archetype) return;
++ }
++ if(!Mode->RequestDeployment(this,SlotId,BeaconIndex)) return;
++ if(LocalBuild) if(AIDRobot* R=Cast<AIDRobot>(GetPawn())){
++     if(!R->ApplyCombatLoadout(Build.Archetype,Build.WeaponIds) || !R->ApplySupportBuild(Build)){
++         UnPossess(); R->Destroy(); return;
++     }
++ }
++ SetInputMode(FInputModeGameOnly()); bShowMouseCursor=false;
++}
+--- docs/work/wr-four-sessions-20261207/lane-4/before/IDHUD.cpp
++++ Source/IronDawn/IDHUD.cpp
+@@ -18,13 +18,13 @@
+  if(const AIDController* PC=Cast<AIDController>(PlayerOwner)) if(PC->IsFrontEndOpen()) return;
+  Scale=FMath::Min(Canvas->SizeX/1280.f,Canvas->SizeY/720.f); if(Scale<=0) return;
+  AIDRobot* Robot=Cast<AIDRobot>(PlayerOwner->GetPawn()); AIDGameState* GS=GetWorld()->GetGameState<AIDGameState>(); AIDPlayerState* PS=PlayerOwner->GetPlayerState<AIDPlayerState>();
+- UIDProgression* Progress=GetGameInstance()->GetSubsystem<UIDProgression>();
+  if(PlayerOwner->WasInputKeyJustPressed(EKeys::H)) bHangar=!bHangar;
+- PlayerOwner->bShowMouseCursor=bHangar || (GS && GS->bMatchEnded);
++ PlayerOwner->bShowMouseCursor=!Robot || bHangar || (GS && GS->bMatchEnded);
+  TArray<FVector2D> Clicks; bool FireTouch=false; FVector2D Move=FVector2D::ZeroVector;
+  for(int32 I=0;I<10;++I){ float X=0,Y=0; bool Pressed=false; PlayerOwner->GetInputTouchState(static_cast<ETouchIndex::Type>(I),X,Y,Pressed); FVector2D P(X/Scale,Y/Scale);
+- if(Pressed && !PreviousTouch[I]) Clicks.Add(P);
+- if(Pressed && !bHangar && Robot && (!GS || !GS->bMatchEnded)){
++ if(Pressed && !PreviousTouch[I]){ Clicks.Add(P); TargetTouch[I]=!bHangar && Robot && (!GS || !GS->bMatchEnded) && P.X>=1000 && P.X<=1250 && P.Y>=306 && P.Y<=348; }
++ if(!Pressed) TargetTouch[I]=false;
++ if(Pressed && !TargetTouch[I] && !bHangar && Robot && (!GS || !GS->bMatchEnded)){
+  if(P.X<320 && P.Y>380){ Move=FVector2D(FMath::Clamp((P.X-165)/90.f,-1.f,1.f),FMath::Clamp((560-P.Y)/90.f,-1.f,1.f)); }
+  else if(P.X>1070 && P.Y>490 && P.Y<620) FireTouch=true;
+  else if(P.X>400 && P.Y>150 && P.Y<490 && PreviousTouch[I]) Robot->SetLookInput((P-PreviousPosition[I])*.15f);
+@@ -34,19 +34,19 @@
+  if(Robot){ Robot->SetMoveInput(Move); if(FireTouch && !bTouchFire) Robot->StartFire(); if(!FireTouch && bTouchFire) Robot->StopFire(); }
+  bTouchFire=FireTouch;
+  if(PlayerOwner->WasInputKeyJustPressed(EKeys::LeftMouseButton)){ float X,Y; if(PlayerOwner->GetMousePosition(X,Y)) Clicks.Add(FVector2D(X/Scale,Y/Scale)); }
+- Rect(0,0,1280,82,Panel); Label(TEXT("IRON / DAWN"),24,18,2.f,Cyan); Label(TEXT("DESERT RELAY / HOLD POINTS / 6 v 6"),24,51,.95f,Muted);
+- if(GS){ Label(FString::Printf(TEXT("%04d"),GS->BlueHoldSeconds),440,20,2.f,Cyan); Label(FString::Printf(TEXT("%02d:%02d"),GS->RemainingSeconds/60,GS->RemainingSeconds%60),600,22,1.7f); Label(FString::Printf(TEXT("%04d"),GS->RedHoldSeconds),760,20,2.f,Orange);
+- for(int32 I=0;I<GS->BeaconOwners.Num();++I){ FLinearColor C=GS->BeaconOwners[I]<0?Muted:(GS->BeaconOwners[I]==0?Cyan:Orange); Rect(508+I*52,94,42,32,Panel); Label(FString::Chr('A'+I),522+I*52,99,1.3f,C); if(GS->BeaconContested[I]) Label(TEXT("!"),540+I*52,99,1.3f,Orange); }
++ Rect(0,0,1280,82,Panel); Label(TEXT("IRON / DAWN"),24,18,2.f,Cyan); Label(TEXT("DESERT RELAY / SERVER MATCH / 6 v 6"),24,51,.95f,Muted);
++ if(GS){ Label(FString::Printf(TEXT("%04d"),GS->Mode==EIDMatchMode::TeamDeathmatch?GS->BlueKills:GS->Mode==EIDMatchMode::TimedHold?GS->BlueHoldSeconds:GS->BlueTickets),440,20,2.f,Cyan); Label(FString::Printf(TEXT("%02d:%02d"),GS->RemainingSeconds/60,GS->RemainingSeconds%60),600,22,1.7f); Label(FString::Printf(TEXT("%04d"),GS->Mode==EIDMatchMode::TeamDeathmatch?GS->RedKills:GS->Mode==EIDMatchMode::TimedHold?GS->RedHoldSeconds:GS->RedTickets),760,20,2.f,Orange);
++ if(GS->Mode!=EIDMatchMode::TeamDeathmatch) for(int32 I=0;I<GS->BeaconOwners.Num();++I){ FLinearColor C=GS->BeaconOwners[I]<0?Muted:(GS->BeaconOwners[I]==0?Cyan:Orange); Rect(508+I*52,94,42,32,Panel); Label(FString::Chr('A'+I),522+I*52,99,1.3f,C); if(GS->BeaconContested[I]) Label(TEXT("!"),540+I*52,99,1.3f,Orange); }
+  }
+  if(GS && Robot && !bHangar && !GS->bMatchEnded){
+- Label(TEXT("10 MIN / HOLD EACH BEACON: +1 POINT PER SECOND"),405,134,.9f,Muted);
+- for(int32 I=0;I<GS->BeaconOwners.Num();++I){
++ Label(GS->Mode==EIDMatchMode::TimedHold?TEXT("HOLD BEACONS / +1 POINT PER SECOND"):GS->Mode==EIDMatchMode::TeamDeathmatch?TEXT("TEAM DEATHMATCH / ENEMY ELIMINATIONS"):TEXT("HOLD BEACONS / DRAIN ENEMY TICKETS"),405,134,.9f,Muted);
++ if(GS->Mode!=EIDMatchMode::TeamDeathmatch) for(int32 I=0;I<GS->BeaconOwners.Num();++I){
+  if(FVector::DistSquared2D(Robot->GetActorLocation(),AIDGameMode::BeaconLocation(I))>=FMath::Square(650.f)) continue;
+  const float P=GS->BeaconProgress[I];
+  const FLinearColor CaptureColor=P<0.f?Cyan:Orange;
+  Rect(475,172,330,58,Panel);
+  const bool Owned=GS->BeaconOwners[I]==Robot->TeamId;
+- const FString Status=GS->BeaconContested[I]?TEXT("CONTESTED / SCORING PAUSED"):(Owned?TEXT("HELD / +1 POINT PER SECOND"):TEXT("CAPTURING"));
++ const FString Status=GS->BeaconContested[I]?TEXT("CONTESTED / SCORING PAUSED"):(Owned?TEXT("HELD"):TEXT("CAPTURING"));
+  Label(FString::Printf(TEXT("%c / %s"),'A'+I,*Status),487,180,1.f,GS->BeaconContested[I]?Orange:CaptureColor);
+  Rect(487,211,306,7,Muted*.3f);
+  Rect(640,211,FMath::Abs(P)*153,7,CaptureColor);
+@@ -61,7 +61,10 @@
+  InputPawn=Robot; bCombatBlocked=Blocked;
+  }
+  if(Robot && !bHangar && (!GS || !GS->bMatchEnded)){
+- if(Button(FString::Printf(TEXT("%s / %d"),*Robot->GetWeaponDefinition().Name,Robot->Ammo),850,150,400,42,Clicks)) Robot->CycleWeapon();
++ for(int32 Slot=0;Slot<Robot->WeaponSlots.Num();++Slot){
++ const auto& W=Robot->WeaponSlots[Slot];
++ Label(FString::Printf(TEXT("%d %s | %d | reload %.1fs"),Slot+1,*IDWeaponCatalog::Get(W.WeaponId).Name,W.Ammo,W.ReloadRemaining),850,150+Slot*16,.9f,Cyan);
++ }
+  if(Button(FString::Printf(TEXT("RELOAD %.1f [R]"),Robot->ReloadRemaining),1000,202,250,42,Clicks)) Robot->ReloadWeapon();
+  if(Button(FString::Printf(TEXT("MODULE %.0f [E]"),Robot->ModuleCooldown),1000,254,250,42,Clicks)) Robot->ActivateModule();
+  if(UIDTargetingComponent* Lock=Robot->FindComponentByClass<UIDTargetingComponent>()){
+@@ -80,48 +83,42 @@
+  }
+  }
+  if(GS && GS->bMatchEnded){
+- if(!bRewarded && Progress && PS){ Progress->AwardMatch(GS->WinningTeam==PS->TeamId,PS->Kills); bRewarded=true; }
+- Rect(300,230,680,220,Panel); Label(GS->WinningTeam<0?TEXT("DRAW"):(PS && GS->WinningTeam==PS->TeamId?TEXT("VICTORY"):TEXT("DEFEAT")),510,260,3.f,Cyan); Label(TEXT("Round complete. Open hangar to upgrade."),375,340,1.5f); if(Button(TEXT("NEXT ROUND"),510,385,250,48,Clicks)) if(AIDController* PC=Cast<AIDController>(PlayerOwner)) PC->ServerRestartRound();
++ 
++ Rect(300,230,680,220,Panel); Label(GS->WinningTeam<0?TEXT("DRAW"):(PS && GS->WinningTeam==PS->TeamId?TEXT("VICTORY"):TEXT("DEFEAT")),510,260,3.f,Cyan); Label(GetNetMode()==NM_Standalone?TEXT("Local result saved. Next round opens Hangar."):TEXT("Server result. No local economy rewards online."),375,340,1.2f); if(Button(TEXT("NEXT ROUND"),510,385,250,48,Clicks)) if(AIDController* PC=Cast<AIDController>(PlayerOwner)) PC->ServerRestartRound();
+  }else if(Robot){
+  Rect(24,630,330,65,Panel); Rect(38,646,300,10,FLinearColor(.15,.2,.25)); Rect(38,646,300*FMath::Clamp(Robot->Health/Robot->MaxHealth,0.f,1.f),10,Cyan); Rect(38,663,300*FMath::Clamp(Robot->Shield/FMath::Max(1.f,Robot->MaxShield),0.f,1.f),5,FLinearColor(.5,.6,1)); Label(FString::Printf(TEXT("HULL %d  /  SHIELD %d"),FMath::RoundToInt(Robot->Health),FMath::RoundToInt(Robot->Shield)),38,677,1.f);
+  Rect(632,354,16,2,Cyan); Rect(639,347,2,16,Cyan);
++ const TCHAR* EffectNames[]={TEXT("None"),TEXT("Burn"),TEXT("Freeze"),TEXT("Corrosion"),TEXT("EMP"),TEXT("Suppression"),TEXT("Root"),TEXT("ShieldBreak"),TEXT("Drain"),TEXT("Gravity"),TEXT("Disrupt")};
++ int32 StatusRow=0;
++ for(int32 I=1;I<Robot->CombatStatuses.Num() && I<11;++I){
++ const auto& S=Robot->CombatStatuses[I];
++ if(S.Buildup>0.f || S.ActiveRemaining>0.f || S.ImmunityRemaining>0.f)
++ Label(FString::Printf(TEXT("%s %.0f%% / active %.1f / immune %.1f"),EffectNames[I],S.Buildup,S.ActiveRemaining,S.ImmunityRemaining),24,390+StatusRow++*18,.9f,Orange);
++ }
+  Rect(92,487,145,145,FLinearColor(.04,.1,.14,.42)); Label(TEXT("MOVE"),137,549,1.3f,Muted);
+- if(Button(TEXT("FIRE"),1080,500,150,110,Clicks)){};
++ Rect(1080,500,150,110,Panel); Label(TEXT("HOLD FIRE"),1092,538,1.25f,Cyan);
+  if(Button(FString::Printf(TEXT("ABILITY %.0f [SPACE]"),Robot->AbilityCooldown),850,570,210,52,Clicks) && !bHangar) Robot->ActivateAbility();
+  if(Button(FString::Printf(TEXT("ORBITAL %.0f [Q]"),Robot->OrbitalCharge),850,635,210,52,Clicks) && !bHangar) Robot->ActivateOrbital();
+- if(Button(FString::Printf(TEXT("TITAN %.0f"),Robot->TitanCharge),1080,635,150,52,Clicks) && !bHangar) Robot->ActivateTitan();
++ Label(FString::Printf(TEXT("TITAN %.0f%%"),PS?PS->TitanCharge:0.f),1080,650,1.25f,Cyan);
+  Label(TEXT("WASD / drag left: move    Mouse / drag right: aim"),395,691,1.f,Muted);
+- }else Label(TEXT("REDEPLOYING IN A FEW SECONDS..."),440,350,1.8f,Cyan);
+- if(bHangar && Progress){
+- Rect(120,140,1040,470,FLinearColor(.015,.025,.04,.99)); Label(TEXT("HANGAR / FIELD OPERATIONS"),150,163,2.f,Cyan);
+- if(Button(bArsenal?TEXT("ROBOT BAYS"):TEXT("ARSENAL / 300"),900,155,230,40,Clicks)) bArsenal=!bArsenal;
+- if(bArsenal){
+- Label(TEXT("ORIGINAL ARSENAL / 30 FAMILIES / 5 MOUNTS"),150,210,1.2f,Muted);
+- const TCHAR* Mounts[]={TEXT("LIGHT"),TEXT("MEDIUM"),TEXT("HEAVY"),TEXT("BETA"),TEXT("ALPHA")};
+- for(int32 M=0;M<5;++M) if(Button(FString::Printf(TEXT("%s%s"),M==ArsenalMount?TEXT("> "):TEXT(""),Mounts[M]),150+M*140,242,130,35,Clicks)){ ArsenalMount=M; ArsenalPage=0; }
+- if(Button(bOverdrive?TEXT("OVERDRIVE"):TEXT("STANDARD"),870,242,260,35,Clicks)){ bOverdrive=!bOverdrive; }
+- for(int32 Row=0;Row<6;++Row){
+- const int32 Family=ArsenalPage*6+Row;
+- const FIDWeaponDefinition& W=IDWeaponCatalog::Get((bOverdrive?150:0)+ArsenalMount*30+Family);
+- const float Y=292+Row*42;
+- const bool Fits=Robot && IDWeaponCatalog::CanEquip(W.Id,Robot->bTitan);
+- Label(W.Name,150,Y+4,1.1f,Robot && Robot->WeaponIndex==W.Id?Cyan:FLinearColor::White);
+- Label(FString::Printf(TEXT("%.0f dmg x%d | %.0fm | %d rounds | %.1fs reload"),W.Damage,W.Pellets,W.Range/100.f,W.Magazine,W.Reload),500,Y+4,.95f,Muted);
+- if(Button(Robot && Robot->WeaponIndex==W.Id?TEXT("EQUIPPED"):Fits?TEXT("EQUIP"):TEXT("OTHER MOUNT"),950,Y,180,34,Clicks) && Fits) Robot->EquipWeapon(W.Id);
++ Label(FString::Printf(TEXT("REPAIRABLE %d / SUPPRESSED %.1fs"),FMath::RoundToInt(Robot->RepairableHealth),Robot->SuppressionRemaining),395,668,.9f,Muted);
+  }
+- if(Button(TEXT("< PREVIOUS"),150,553,180,36,Clicks)) ArsenalPage=(ArsenalPage+4)%5;
+- Label(FString::Printf(TEXT("PAGE %d / 5"),ArsenalPage+1),365,563,1.f,Muted);
+- if(Button(TEXT("NEXT >"),510,553,180,36,Clicks)) ArsenalPage=(ArsenalPage+1)%5;
+- Label(Robot && Robot->ReloadRemaining>0.f?TEXT("Weapon fitting... wait for reload."):TEXT("Equip applies to this deployment. Beta/Alpha require Titan."),710,565,.9f,Muted);
+- }else{
+- Label(FString::Printf(TEXT("Credits %d    Pilot level %d"),Progress->GetCredits(),Progress->GetLevel()),150,206,1.5f);
+- const TCHAR* Names[]={TEXT("ASSAULT"),TEXT("SCOUT"),TEXT("HEAVY")};
+- for(int32 I=0;I<5;++I){ float X=150+I*198; Rect(X,255,182,240,Panel); Label(FString::Printf(TEXT("BAY %d%s"),I+1,I==Progress->GetSelectedSlot()?TEXT(" / ACTIVE"):TEXT("")),X+12,270,1.3f,Cyan); int32 Type=Progress->GetEquippedRobot(I); Label(Names[FMath::Clamp(Type,0,2)],X+12,310,1.5f); Label(FString::Printf(TEXT("Level %d"),Progress->GetRobotLevel(I)),X+12,346,1.2f,Muted);
+- if(Button(TEXT("SELECT"),X+8,380,166,38,Clicks)){ Progress->SelectSlot(I); if(AIDController* PC=Cast<AIDController>(PlayerOwner)) PC->ServerChooseRobot(Type); }
+- if(Button(TEXT("CHANGE CLASS"),X+8,426,166,38,Clicks)){ Progress->EquipRobot(I,(Type+1)%3); if(I==Progress->GetSelectedSlot()) if(AIDController* PC=Cast<AIDController>(PlayerOwner)) PC->ServerChooseRobot(Progress->GetEquippedRobot(I)); }
+- if(Button(FString::Printf(TEXT("UPGRADE %d"),250*Progress->GetRobotLevel(I)),X+8,507,166,40,Clicks)) Progress->UpgradeRobot(I);
++ if((!Robot || bHangar) && PS && GS && !GS->bMatchEnded){
++ Rect(120,180,1040,420,Panel);
++ Label(TEXT("DEPLOYMENT / SERVER ROSTER"),150,200,2.f,Cyan);
++ Label(Robot?TEXT("Deploy after your current robot is destroyed. Builds edited next round."):TEXT("Choose an unused slot and spawn. Server validates cooldown and ownership."),150,240,1.f,Muted);
++ if(Button(TEXT("BASE"),150,275,150,38,Clicks)) SpawnBeacon=-1;
++ if(GS->Mode==EIDMatchMode::BeaconRush) for(int32 B=0;B<GS->BeaconOwners.Num();++B) if(GS->BeaconOwners[B]==PS->TeamId)
++ if(Button(FString::Printf(TEXT("BEACON %c"),'A'+B),320+B*155,275,145,38,Clicks)) SpawnBeacon=B;
++ Label(FString::Printf(TEXT("SPAWN %s / TITAN %.0f%% / WAIT %.0fs"),SpawnBeacon<0?TEXT("BASE"):*FString::Chr('A'+SpawnBeacon),PS->TitanCharge,FMath::Max(0.f,PS->DeployReadyTime-GetWorld()->GetTimeSeconds())),150,330,1.2f,Cyan);
++ for(int32 I=0;I<PS->Roster.Num();++I){
++ const auto& Slot=PS->Roster[I];
++ const bool Ready=!Robot && !Slot.bSpent && (Slot.SlotId!=5 || (PS->TitanCharge>=100.f && !PS->bTitanDeployed));
++ const FString Caption=FString::Printf(TEXT("%s %d / %s"),Slot.SlotId==5?TEXT("TITAN"):TEXT("BAY"),Slot.SlotId+1,Slot.bSpent?TEXT("USED"):Ready?TEXT("DEPLOY"):TEXT("WAIT"));
++ if(Button(Caption,150+(I%3)*320,375+(I/3)*70,305,55,Clicks) && Ready){
++ if(AIDController* PC=Cast<AIDController>(PlayerOwner)) PC->ServerRequestDeployment(Slot.SlotId,SpawnBeacon);
++ bHangar=false;
+  }
+- Label(TEXT("Class selection applies on redeploy. Local upgrade records; online combat uses equal base stats."),150,571,1.1f,Muted);
+  }
+  }
+ }
+--- docs/work/wr-four-sessions-20261207/lane-4/before/IDIntegrationTests.cpp
++++ Source/IronDawn/IDIntegrationTests.cpp
+@@ -151,7 +151,7 @@
+             if (UPoseableMeshComponent* Walking = Cast<UPoseableMeshComponent>(Component)) Asset = Walking->GetSkinnedAsset();
+             if (!Asset) continue;
+             // The original arsenal is a separate visible attachment on imported robots.
+-            if (Component->GetName() == TEXT("Cannon"))
++            if (Component->ComponentHasTag(TEXT("WeaponHardpoint")))
+             {
+                 TestTrue(TEXT("Mounted weapon uses original arsenal asset"), Asset->GetPathName().StartsWith(TEXT("/Game/Weapons/Original/")));
+                 TestEqual(TEXT("Mounted weapon has no gameplay collision"), Component->GetCollisionEnabled(), ECollisionEnabled::NoCollision);
+@@ -175,7 +175,8 @@
+     CheckAppearance(TEXT("fenrir"), 260.f);
+     Robot->TitanCharge = 100.f;
+     Robot->ActivateTitan();
+-    TestTrue(TEXT("Titan activated"), Robot->bTitan);
++    TestFalse(TEXT("Legacy Titan activation cannot transform living robot"), Robot->bTitan);
++    TestTrue(TEXT("Authority initializes separate unpossessed Titan"),Robot->InitializeTitan());
+     CheckAppearance(TEXT("titans_kid"), 330.f);
+     Robot->Destroy();
+     return true;
+--- docs/work/wr-four-sessions-20261207/lane-4/before/README.md
++++ README.md
+@@ -18,13 +18,13 @@
+ 
+ Chạy `bash Scripts/play.sh` hoặc Play trong Editor ở chế độ Standalone: **Vào game → đặt tên phi công → Hangar → Ra trận**. Nếu đã có tên lưu, bỏ qua bước đặt tên. Giao diện tiếng Việt, dùng model robot thật trong map Arena làm nền sảnh.
+ 
+-Trong Hangar có 5 bay, chọn Scorpion/Hawk/Fenrir, đổi vũ khí thường và Overdrive tương thích robot, nâng cấp hồ sơ, đổi tên và cài chất lượng đồ họa. Nâng cấp hiện lưu cấp hồ sơ, chưa tăng chỉ số chiến đấu. Vũ khí lựa chọn được lắp khi Ra trận và tuân theo thời gian nạp đạn hiện có. Trận và bot tạm dừng trong màn hình mở đầu; camera và điều khiển chiến đấu được khôi phục khi Ra trận. Khi đang chiến đấu, H vẫn mở Hangar trên HUD như trước. Escape quay lại trong các màn hình đầu vào.
++Trong Hangar có 5 bay, chọn Scorpion/Hawk/Fenrir, lắp súng sở hữu theo từng hardpoint, nâng cấp robot/súng/hỗ trợ, huấn luyện pilot, chọn specialization và sản xuất/chế tạo súng bằng credits/components local. Build được lưu và áp dụng chỉ số khi ra trận standalone. Chọn Timed Hold, Domination, Beacon Rush hoặc Team Deathmatch trước khi Ra trận. Trận và bot tạm dừng trong màn hình mở đầu. Cài đặt có chất lượng đồ họa, độ nhạy chuột/cảm ứng và đảo trục dọc. Escape quay lại trong các màn hình đầu vào.
+ 
+ Tên phi công được lưu cục bộ cùng progression; đây chưa phải đăng nhập/đăng ký tài khoản online. Phiên client/listen/dedicated server bỏ qua giao diện đầu vào để giữ luồng multiplayer hiện có. Sau khi cập nhật C++, cần đóng và mở lại Unreal Editor để nạp module mới.
+ 
+ ## Điều khiển
+ 
+-WASD di chuyển; chuột ngắm; chuột trái bắn; Tab đổi vũ khí; R nạp đạn; Space kỹ năng; E module; Q orbital; H mở/đóng hangar. Titan kích hoạt bằng nút trên HUD khi đủ charge. Trên cảm ứng: kéo vùng MOVE bên trái, kéo vùng nhìn bên phải, giữ FIRE và chạm các nút kỹ năng. Chọn robot trong hangar áp dụng khi hồi sinh. NEXT ROUND xuất hiện khi kết thúc trận.
++WASD di chuyển; chuột ngắm; chuột trái bắn tất cả hardpoint; R nạp đạn; Space kỹ năng; E module; Q orbital; T đổi mục tiêu; H mở/đóng bảng triển khai. Khi robot chết, chọn bay chưa dùng hoặc Titan khi charge server đủ 100%; mỗi bay và Titan chỉ ra trận một lần. Beacon Rush cho chọn base hoặc beacon đội đang sở hữu, server kiểm tra lại khi nhận yêu cầu. Cảm ứng: kéo MOVE bên trái, kéo vùng nhìn bên phải, giữ FIRE và chạm nút kỹ năng. NEXT ROUND xuất hiện khi kết thúc trận. Build local không dùng làm nguồn kinh tế/stat cho client mạng.
+ 
+ ## Kiểm thử
+ 
+@@ -38,16 +38,16 @@
+ 
+ | Nhóm | Đã có trong source | Giới hạn |
+ | --- | --- | --- |
+-| Trận đấu | Bot điền đủ 6v6, năm cứ điểm, điểm giữ theo thời gian, trận 10 phút, tử trận/hồi sinh, kết quả, vòng tiếp theo | Một chế độ Timed Hold, map sa mạc Desert Relay; bot tránh vật cản đơn giản |
+-| Robot | Assault, scout, heavy, khiên, ba kỹ năng theo lớp, Titan tích charge | Hình khối; chưa có model/animation/audio hoàn chỉnh hay sát thương từng bộ phận |
+-| Vũ khí | Cannon, laser gây suppression, scattergun, đạn/nạp đạn, orbital, module hồi khiên | Hitscan; chưa có kho trang bị, rocket dẫn đường hay khóa mục tiêu |
+-| Hangar | Năm slot, chọn lớp, nâng cấp, credits/XP và save local | Cấp nâng cấp được lưu nhưng chưa đổi chỉ số chiến đấu; không có backend kinh tế |
+-| Pilot/drone | Bonus di chuyển/sát thương cố định; hồi máu thụ động | Chưa có inventory, lựa chọn pilot/drone hoặc cây kỹ năng |
+-| Mothership | Đòn orbital tích charge | Chưa có hệ thống tàu, turret và nâng cấp |
+-| Multiplayer | Replication và RPC server cho gameplay | Chưa xác nhận nhiều client, matchmaking, tài khoản, reconnect, dedicated server hoặc anti-cheat |
+-| Mobile | HUD touch, cấu hình Android/iOS, renderer mobile | Chưa build APK/IPA, kiểm tra thiết bị thật, hiệu năng hoặc ký ứng dụng |
++| Trận đấu | Timed Hold, Domination, Beacon Rush, TDM; roster 5 robot + Titan; kết quả server | Một map Desert Relay; tuning gốc IronDawn, chưa xác nhận parity WR |
++| Robot/combat | Hardpoint độc lập, shield/status, kỹ năng, Titan triển khai riêng | Cần playtest render/latency/thiết bị; không đủ mọi robot WR |
++| Hangar/build | Inventory GUID, mount validation, upgrades, pilot/drone/mothership/turret, specialization | Local save; online dùng roster server, chưa có backend build |
++| Economy | Credits/XP, workshop/components và task/reward local | Không shop/payment/live event hoặc kinh tế online |
++| Multiplayer | Replication, RPC, server kiểm tra deploy/slot/spawn | Đã smoke dedicated + 2 client cục bộ (NullRHI); chưa playtest tương tác/reconnect/latency; không matchmaking/account/anti-cheat |
++| Mobile | HUD touch và cài ngắm | Chưa build APK/IPA hoặc đo thiết bị thật |
+ 
+-Các phần chưa triển khai khác: nhiều chế độ/map, tổ đội/clan, leagues/ranked, nhiệm vụ/sự kiện, workshop, cửa hàng và thanh toán. Không có dịch vụ online hay mua bán thật được kết nối.
++FFA, Push, Extermination, thêm map, squad/clan, leagues/ranked, live operations, shop/data pads/payment và dịch vụ tài khoản vẫn còn thiếu. Chưa kết nối dịch vụ online hay mua bán thật.
++
++Kiểm chứng tích hợp phiên 4: build + 19 automation test đạt; dedicated server với hai client cục bộ kết nối thành công trong smoke test NullRHI. Có cảnh báo network tham chiếu InstancedStaticMeshComponent của cảnh quan. Thử render Xvfb/Vulkan bị assertion descriptor/pipeline trước khi hiện UI; hình ảnh và thao tác UI thực chưa được nghiệm thu. Chi tiết: `docs/work/wr-four-sessions-20261207/lane-4/result.md`.
+ 
+ Android cần bộ SDK/NDK/JDK tương thích với UE5.4.4 và kiểm tra lại yêu cầu phát hành hiện hành. iOS cần macOS/Xcode, chứng chỉ và provisioning của chủ ứng dụng. Không có APK/IPA đã ký trong đợt này.
+ 
+@@ -59,7 +59,7 @@
+ 
+ Map sa mạc dùng đường vào `/Game/Maps/Arena`, dựng cảnh khi Play. Bản cảnh quan có nhà công nghiệp nhiều tầng với cửa sổ, mái và thiết bị kỹ thuật; hai đại lộ nhựa giao đường trung tâm, lề đường/vạch sơn/vạch qua đường; cây cọ, bụi cây, vách đá bất quy tắc, container và bồn chứa. Nắng xiên ấm, ánh sáng trời xanh và sương xa tạo chiều sâu. Cây cọ có thân va chạm; tán lá và chi tiết mặt tiền không chặn robot/đạn. Vùng chiếm điểm và khu hồi sinh giữ thông thoáng. Các chi tiết lặp được gom bằng instanced meshes.
+ 
+-Tài nguyên cảnh quan gốc nằm trong `Assets/Environment/Desert`, tài nguyên Unreal trong `/Game/Environment/Desert` và được thêm vào danh sách cook. Đây là tài nguyên tự tạo cho IronDawn, không phải model/texture trích từ War Robots. Tái tạo bằng `python3 Scripts/Environment/generate.py` (cần Pillow), rồi chạy `Scripts/Environment/import_assets.py` bằng Unreal Python commandlet để nhập bảy texture, chín material và bốn mesh. Có sky dome dùng được khi mobile tắt HDR. Không sửa material chung của robot.
++Tài nguyên cảnh quan gốc nằm trong `Assets/Environment/Desert`, tài nguyên Unreal trong `/Game/Environment/Desert` và được thêm vào danh sách cook. Đây là tài nguyên tự tạo cho IronDawn, không phải model/texture trích từ War Robots. Tái tạo bằng `python3 Scripts/Environment/generate.py` (cần Pillow), rồi chạy `Scripts/Environment/import_assets.py` bằng Unreal Python commandlet để nhập 21 texture 512px (màu, normal và AO/roughness/metallic gộp), chín material và bốn mesh. Vật liệu môi trường dùng ba lần lấy mẫu texture; mobile bật HDR/FXAA, tắt bloom và dùng hai tầng bóng CSM. Xem trước ES3.1 bằng `Scripts/preview_mobile.sh`; cần khởi động lại editor sau khi đổi HDR. Chưa đo FPS trên điện thoại thật. Không sửa material chung của robot.
+ 
+ Trận 6v6 kéo dài 10 phút. Một đội đứng trong vùng bán kính 6,5 m để chiếm: điểm trung lập cần 5 giây; điểm của địch cần 5 giây trung lập hóa và 5 giây chiếm lại. Nhiều robot cùng đội không tăng tốc. Có cả hai đội trong vùng thì dừng chiếm và dừng tính điểm tại cứ điểm đó. Mỗi cứ điểm đã giữ và không tranh chấp cộng 1 điểm mỗi giây (điểm-giây), kể cả khi rời vùng; hạ robot không cộng/trừ điểm giữ. Hết giờ đội nhiều điểm hơn thắng, bằng điểm thì hòa; không kết thúc sớm theo ticket. Đồng hồ, điểm, chủ cứ điểm và tranh chấp do server quản lý/replicate. HUD hiện A–E, dấu tranh chấp và tiến độ khi đứng trong vùng.
+ 
+--- docs/work/wr-four-sessions-20261207/lane-4/before/IDFrontEnd.cpp
++++ Source/IronDawn/IDFrontEnd.cpp
+@@ -1,7 +1,9 @@
+ #include "IDFrontEnd.h"
+ #include "IDController.h"
+ #include "IDProgression.h"
++#include "IDInventoryCatalog.h"
+ #include "IDRobot.h"
++#include "IDGameState.h"
+ #include "IDWeaponCatalog.h"
+ #include "Engine/GameInstance.h"
+ #include "GameFramework/GameUserSettings.h"
+@@ -215,52 +217,63 @@
+  const int32 Bay=P->GetSelectedSlot(), Type=FMath::Clamp(P->GetEquippedRobot(Bay),0,2);
+  AIDRobot* Robot=Owner.IsValid()?Cast<AIDRobot>(Owner->GetPawn()):nullptr;
+  const FIDRobotStats Stats=AIDRobot::GetStats(Type);
++ FIDLoadoutSnapshot Preview; const bool ValidBuild=P->GetCombatBuild(Bay,Preview);
+  TSharedRef<SVerticalBox> Left=SNew(SVerticalBox);
+  Left->AddSlot().AutoHeight()[Text(TEXT("Robot của bạn"),13,FrontEndCyan)];
+  Left->AddSlot().AutoHeight().Padding(0,12)[Text(FrontEndNames[Type],34)];
+  Left->AddSlot().AutoHeight()[Text(Roles[Type],14,FrontEndOrange)];
+- Left->AddSlot().AutoHeight().Padding(0,22)[Text(FString::Printf(TEXT("GIÁP     %.0f\nKHIÊN    %.0f\nTỐC ĐỘ   %.0f"),Stats.Health,Stats.Shield,Stats.Speed),17,FrontEndMuted)];
++ Left->AddSlot().AutoHeight().Padding(0,22)[Text(FString::Printf(TEXT("GIÁP     %.0f\nKHIÊN    %.0f\nTỐC ĐỘ   %.0f"),Stats.Health*(ValidBuild?Preview.HealthScale:1.f),Stats.Shield,Stats.Speed*(ValidBuild?Preview.SpeedScale:1.f)),17,FrontEndMuted)];
+  for(int32 I=0;I<3;++I) Left->AddSlot().AutoHeight().Padding(0,4)
+      [Action(FString(I==Type?TEXT("●  "):TEXT("○  "))+FrontEndNames[I],[this,I](){ SelectClass(I); })];
+- Left->AddSlot().AutoHeight().Padding(0,20,0,0)[Text(TEXT("Chọn khung robot phù hợp với lối chơi."),13,FrontEndMuted)];
++ Left->AddSlot().AutoHeight().Padding(0,20,0,0)[Text(TEXT("Chọn khung / chế độ trận."),13,FrontEndMuted)];
+ 
+  TSharedRef<SVerticalBox> Right=SNew(SVerticalBox);
+  Right->AddSlot().AutoHeight()[Text(bArsenal?TEXT("Kho vũ khí"):TEXT("Trang bị"),13,FrontEndCyan)];
+- const FIDWeaponDefinition& SelectedWeapon=IDWeaponCatalog::Get(Owner.IsValid()?Owner->GetFrontEndWeapon():30);
+- Right->AddSlot().AutoHeight().Padding(0,12)[Text(Robot?SelectedWeapon.Name:TEXT("CHƯA CÓ ROBOT"),22)];
+- if(Robot){
+-     const auto& W=SelectedWeapon;
+-     Right->AddSlot().AutoHeight()[Text(FString::Printf(TEXT("%.0f sát thương × %d\nTầm %.0f m · %d đạn / băng"),W.Damage,W.Pellets,W.Range/100,W.Magazine),14,FrontEndMuted)];
+- }
+- Right->AddSlot().AutoHeight().Padding(0,14)[Action(bArsenal?TEXT("Đóng kho vũ khí"):TEXT("Đổi vũ khí"),[this](){ bArsenal=!bArsenal; Refresh(); })];
++ FIDLoadoutRecord Build;
++ P->GetLoadout(Bay,Build);
++ Hardpoint=FMath::Clamp(Hardpoint,0,FMath::Max(0,Build.Weapons.Num()-1));
++ for(int32 H=0;H<Build.Weapons.Num();++H){
++     FString Name=TEXT("Trống");
++     for(const auto& Item:P->GetInventory()) if(Item.InstanceId==Build.Weapons[H]) Name=IDWeaponCatalog::Get(Item.DefinitionId).Name+FString::Printf(TEXT(" Lv%d"),Item.Level);
++     Right->AddSlot().AutoHeight().Padding(0,3)[Action(FString::Printf(TEXT("%s%d: %s"),H==Hardpoint?TEXT("● "):TEXT(""),H+1,*Name),[this,H](){ Hardpoint=H; bArsenal=true; Refresh(); })];
++ }
++ Right->AddSlot().AutoHeight().Padding(0,8)[Action(bArsenal?TEXT("Hỗ trợ / nâng cấp"):TEXT("Kho vũ khí sở hữu"),[this](){ bArsenal=!bArsenal; Refresh(); })];
+  if(bArsenal){
+-     // Standard and Overdrive across Light/Medium/Heavy; Titan mounts remain in the combat hangar.
+-     for(int32 Row=0;Row<4;++Row){
+-         const int32 Index=WeaponPage*4+Row;
+-         if(Index>=180) break;
+-         const int32 Id=Index<90?Index:Index+60;
+-         const auto& W=IDWeaponCatalog::Get(Id);
+-         Right->AddSlot().AutoHeight().Padding(0,3)[Action((SelectedWeapon.Id==Id?FString(TEXT("●  ")):FString())+W.Name,[this,Id](){
+-             if(Owner.IsValid()){ Owner->SelectFrontEndWeapon(Id); Message=TEXT("Vũ khí sẽ được trang bị khi ra trận."); Refresh(); }
++     for(const auto& Item:P->GetInventory()) if(Item.Kind==EIDInventoryKind::Weapon){
++         const FGuid Id=Item.InstanceId;
++         Right->AddSlot().AutoHeight().Padding(0,3)[Action(IDWeaponCatalog::Get(Item.DefinitionId).Name+FString::Printf(TEXT(" Lv%d"),Item.Level),[this,Bay,Id](){
++             Message=Progress()->EquipWeapon(Bay,Hardpoint,Id)?TEXT("Đã lưu trang bị."):TEXT("Sai mount hoặc vũ khí đang dùng ở slot khác."); Refresh();
+          })];
+      }
+-     Right->AddSlot().AutoHeight().Padding(0,6)
+-     [SNew(SHorizontalBox)
+-         +SHorizontalBox::Slot().FillWidth(1)[Action(TEXT("←"),[this](){ WeaponPage=(WeaponPage+44)%45; Refresh(); })]
+-         +SHorizontalBox::Slot().FillWidth(1)[Text(FString::Printf(TEXT(" %d / 45"),WeaponPage+1),14,FrontEndMuted)]
+-         +SHorizontalBox::Slot().FillWidth(1)[Action(TEXT("→"),[this](){ WeaponPage=(WeaponPage+1)%45; Refresh(); })]];
+  }else{
+-     Right->AddSlot().AutoHeight().Padding(0,12)[Text(TEXT("Kỹ năng"),13,FrontEndCyan)];
+-     const TCHAR* Abilities[]={TEXT("Hồi phục giáp"),TEXT("Lướt nhanh"),TEXT("Tăng cường khiên")};
+-     Right->AddSlot().AutoHeight().Padding(0,8)[Text(Abilities[Type],20)];
+-     Right->AddSlot().AutoHeight().Padding(0,12)[Text(TEXT("Titan Kid được kích hoạt trong trận khi đủ năng lượng."),14,FrontEndMuted)];
+-     const int32 Level=P->GetRobotLevel(Bay);
+-     Right->AddSlot().AutoHeight().Padding(0,12)[Action(Level>=12?TEXT("ĐẠT CẤP TỐI ĐA"):FString::Printf(TEXT("NÂNG CẤP / %d CR"),250*Level),[this,Bay](){
+-         if(Progress()) Message=Progress()->UpgradeRobot(Bay)?TEXT("Đã nâng cấp hồ sơ robot."):TEXT("Không đủ credits hoặc đã đạt cấp tối đa.");
+-         Refresh();
+-     })];
+-     Right->AddSlot().AutoHeight()[Text(TEXT("Cấp hồ sơ được lưu; chỉ số chiến đấu hiện dùng mức cơ bản."),11,FrontEndMuted)];
+- }
++     Right->AddSlot().AutoHeight().Padding(0,6)[Action(TEXT("Nâng cấp súng đang chọn"),[this,Build](){ Message=Build.Weapons.IsValidIndex(Hardpoint) && Progress()->UpgradeWeapon(Build.Weapons[Hardpoint])?TEXT("Đã nâng cấp súng."):TEXT("Không đủ credits / cấp tối đa."); Refresh(); })];
++     for(const auto& Item:P->GetInventory()) if(Item.Kind!=EIDInventoryKind::Weapon){
++         const FGuid Id=Item.InstanceId; const auto Kind=Item.Kind;
++         const TCHAR* Names[]={TEXT("Súng"),TEXT("Pilot"),TEXT("Drone"),TEXT("Mothership"),TEXT("Turret")};
++         const bool Equipped=Build.Pilot==Id || Build.Drone==Id || Build.Mothership==Id || Build.Turret==Id;
++         Right->AddSlot().AutoHeight().Padding(0,3)[Action(FString::Printf(TEXT("%s%s %d Lv%d"),Equipped?TEXT("● "):TEXT(""),Names[static_cast<int32>(Kind)],Item.DefinitionId,Item.Level),[this,Bay,Kind,Id](){ Message=Progress()->EquipSupport(Bay,Kind,Id)?TEXT("Đã lưu hỗ trợ."):TEXT("Không thể trang bị."); Refresh(); })];
++         Right->AddSlot().AutoHeight()[Action(TEXT("Nâng cấp hỗ trợ"),[this,Id](){ Message=Progress()->UpgradeSupport(Id)?TEXT("Đã nâng cấp."):TEXT("Không đủ credits / cấp tối đa."); Refresh(); })];
++         if(Kind==EIDInventoryKind::Pilot) for(int32 Skill=1;Skill<=3;++Skill) Right->AddSlot().AutoHeight()[Action(FString::Printf(TEXT("Huấn luyện: %s"),Skill==1?TEXT("Damage"):Skill==2?TEXT("Hull"):TEXT("Speed")),[this,Id,Skill](){ Message=Progress()->TrainPilotSkill(Id,Skill)?TEXT("Đã huấn luyện."):TEXT("Không thể huấn luyện."); Refresh(); })];
++     }
++     for(int32 Branch=0;Branch<=2;++Branch){
++         Right->AddSlot().AutoHeight().Padding(0,4)[Action(Branch==0?TEXT("Specialization cơ bản"):Branch==1?TEXT("Chọn specialization Attack"):TEXT("Chọn specialization Defense"),[this,Bay,Branch](){ Message=Progress()->SelectSpecialization(Bay,Branch)?TEXT("Đã chọn nhánh."):TEXT("Không thể chọn."); Refresh(); })];
++         Right->AddSlot().AutoHeight()[Action(TEXT("Nâng cấp cell nhánh"),[this,Bay,Branch](){ Message=Progress()->UpgradeSpecialization(Bay,Branch)?TEXT("Đã nâng cấp cell."):TEXT("Không đủ credits / cell tối đa."); Refresh(); })];
++     }
++     for(int32 Module=0;Module<2;++Module) Right->AddSlot().AutoHeight()[Action(Module==0?TEXT("Module: Repair"):TEXT("Module: Damage boost"),[this,Bay,Build,Module](){ Message=Progress()->SelectSpecialization(Bay,Build.Specialization,Module)?TEXT("Đã chọn module."):TEXT("Cần hoàn thành cell cơ bản."); Refresh(); })];
++     for(const auto& Support:IDInventoryCatalog::Supports()){
++         const auto Kind=Support.Kind; const int32 Id=Support.Id;
++         Right->AddSlot().AutoHeight().Padding(0,3)[Action(FString::Printf(TEXT("Tuyển %s / 500 CR"),Support.Name),[this,Kind,Id](){ Message=Progress()->RecruitSupport(Kind,Id)?TEXT("Đã thêm vào kho."):TEXT("Không đủ credits."); Refresh(); })];
++     }
++     Right->AddSlot().AutoHeight().Padding(0,6)[Action(FString::Printf(TEXT("Nâng cấp robot / %d CR"),250*P->GetRobotLevel(Bay)),[this,Bay](){ Message=Progress()->UpgradeRobot(Bay)?TEXT("Đã nâng cấp robot."):TEXT("Không đủ credits / cấp tối đa."); Refresh(); })];
++     Right->AddSlot().AutoHeight()[Text(TEXT("Build và hỗ trợ lưu cục bộ. Online dùng roster do server cấp."),11,FrontEndMuted)];
++ }
++ const int32 WorkshopWeapon=Type==0?30:Type==1?0:60;
++ Right->AddSlot().AutoHeight().Padding(0,8)[Text(FString::Printf(TEXT("Workshop / %s / %d components"),*IDWeaponCatalog::Get(WorkshopWeapon).Name,P->GetComponents(WorkshopWeapon)),13,FrontEndCyan)];
++ Right->AddSlot().AutoHeight()[Action(TEXT("+10 components / 100 CR"),[this,WorkshopWeapon](){ Message=Progress()->ProduceComponents(WorkshopWeapon)?TEXT("Đã sản xuất."):TEXT("Không đủ credits / đã đủ components."); Refresh(); })];
++ Right->AddSlot().AutoHeight()[Action(TEXT("Chế tạo / 100 components"),[this,WorkshopWeapon](){ Message=Progress()->CraftWeapon(WorkshopWeapon)?TEXT("Đã thêm súng vào kho."):TEXT("Chưa đủ components."); Refresh(); })];
++ Right->AddSlot().AutoHeight()[Action(TEXT("Thưởng 3 trận local / 300 CR"),[this](){ Message=Progress()->ClaimLocalTask()?TEXT("Đã nhận thưởng."):TEXT("Chưa hoàn thành hoặc đã nhận."); Refresh(); })];
++ const TCHAR* ModeNames[]={TEXT("Timed Hold"),TEXT("Domination"),TEXT("Beacon Rush"),TEXT("Team Deathmatch")};
++ for(int32 M=0;M<4;++M) Left->AddSlot().AutoHeight().Padding(0,3)[Action(FString(Owner.IsValid() && static_cast<int32>(Owner->FrontEndMode)==M?TEXT("● "):TEXT(""))+ModeNames[M],[this,M](){ if(Owner.IsValid()) Owner->FrontEndMode=static_cast<EIDMatchMode>(M); Refresh(); })];
+  TSharedRef<SHorizontalBox> Bays=SNew(SHorizontalBox);
+  for(int32 I=0;I<5;++I){
+      const int32 BayType=FMath::Clamp(P->GetEquippedRobot(I),0,2);
+@@ -279,7 +292,7 @@
+  +SVerticalBox::Slot().FillHeight(1).Padding(24,20)
+  [SNew(SHorizontalBox)
+      +SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(246)
+-         [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FrontEndPanel).Padding(20)[Left]]]
++         [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(FrontEndPanel).Padding(20)[SNew(SScrollBox)+SScrollBox::Slot()[Left]]]]
+      +SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Bottom).HAlign(HAlign_Center)
+          [Text(TEXT("Sẵn sàng triển khai"),12,FrontEndCyan)]
+      +SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(282)
+@@ -291,7 +304,7 @@
+      [SNew(SHorizontalBox)
+          +SHorizontalBox::Slot().FillWidth(1)
+          [SNew(SVerticalBox)
+-             +SVerticalBox::Slot().AutoHeight()[Text(TEXT("Desert Relay   /   Chiếm cứ điểm   /   6 đấu 6"),16)]
++             +SVerticalBox::Slot().AutoHeight()[Text(FString::Printf(TEXT("Desert Relay / %s / 6 v 6"),ModeNames[Owner.IsValid()?static_cast<int32>(Owner->FrontEndMode):0]),16)]
+              +SVerticalBox::Slot().AutoHeight().Padding(0,5)[Text(Message.IsEmpty()?TEXT("Chơi đơn với bot · Trận đấu bắt đầu khi bạn sẵn sàng."):Message,13,Message.IsEmpty()?FrontEndMuted:FrontEndOrange)]]
+          +SHorizontalBox::Slot().AutoWidth().Padding(12,0)[Action(TEXT("Đổi tên"),[this](){ Navigate(EScreen::Profile); })]
+          +SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(230)[Action(TEXT("Ra trận"),[this](){
+@@ -313,11 +326,18 @@
+          Refresh();
+      })];
+  }
++ if(Owner.IsValid()){
++     Options->AddSlot().AutoHeight().Padding(0,12)[Text(FString::Printf(TEXT("Độ nhạy chuột / cảm ứng: %.2f"),Owner->GetAimSensitivity()),14,FrontEndCyan)];
++     for(float Sensitivity:{.5f,1.f,1.5f,2.f}) Options->AddSlot().AutoHeight().Padding(0,2)
++         [Action(FString::Printf(TEXT("Độ nhạy %.1f"),Sensitivity),[this,Sensitivity](){ if(Owner.IsValid()) Owner->SetAimSettings(Sensitivity,Owner->IsAimInverted()); Refresh(); })];
++     Options->AddSlot().AutoHeight().Padding(0,4)[Action(Owner->IsAimInverted()?TEXT("Đảo trục dọc: Bật"):TEXT("Đảo trục dọc: Tắt"),[this](){ if(Owner.IsValid()) Owner->SetAimSettings(Owner->GetAimSensitivity(),!Owner->IsAimInverted()); Refresh(); })];
++ }
++ Options->AddSlot().AutoHeight().Padding(0,8)[Text(TEXT("WASD / kéo trái: di chuyển · Chuột / kéo phải: ngắm\nGiữ vùng FIRE: bắn · Space: kỹ năng · R: nạp · E: hỗ trợ · Q: orbital"),12,FrontEndMuted)];
+  Options->AddSlot().AutoHeight().Padding(0,20)[Text(TEXT("Thiết lập được lưu cho lần mở game tiếp theo."),14,FrontEndMuted)];
+  Options->AddSlot().AutoHeight()[Action(TEXT("Quay lại"),[this](){ Navigate(ReturnScreen); },true)];
+  return SNew(SBox).HAlign(HAlign_Center).VAlign(VAlign_Center)
+      [SNew(SBox).WidthOverride(500)
+-         [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(Ink).Padding(36)[Options]]];
++         [SNew(SBorder).BorderImage(FCoreStyle::Get().GetBrush("WhiteBrush")).BorderBackgroundColor(Ink).Padding(36)[SNew(SScrollBox)+SScrollBox::Slot()[Options]]]];
+ }
+ 
+ FReply SIDFrontEnd::OnKeyDown(const FGeometry& Geometry,const FKeyEvent& Event)
+--- docs/work/wr-four-sessions-20261207/lane-4/before-integration/IDRobot.cpp
++++ Source/IronDawn/IDRobot.cpp
+@@ -365,6 +365,9 @@
+ void AIDRobot::EquipWeapon(int32 Id) { ServerEquipWeapon(Id); }
+ void AIDRobot::ServerEquipWeapon_Implementation(int32 Id)
+ {
++    // Deployed match weapons come only from the trusted build adapter.
++    if (Controller) if (const AIDPlayerState* PS = Controller->GetPlayerState<AIDPlayerState>())
++        if (!PS->Roster.IsEmpty()) return;
+     if (!CanAct() || WeaponSlots.IsEmpty() || WeaponSlots[0].ReloadRemaining > 0.f || !IDWeaponCatalog::IsValid(Id)) return;
+     TArray<int32> Ids;
+     for (const auto& Slot : WeaponSlots) Ids.Add(Slot.WeaponId);
+--- docs/work/wr-four-sessions-20261207/lane-4/before-integration/IDGameMode.cpp
++++ Source/IronDawn/IDGameMode.cpp
+@@ -104,7 +104,7 @@
+  }
+  Dead->UnPossess(); Victim->SetLifeSpan(4.f);
+  TWeakObjectPtr<AController> Weak(Dead); const FGuid RoundId=GS->MatchId; FTimerHandle H;
+- GetWorldTimerManager().SetTimer(H,FTimerDelegate::CreateWeakLambda(this,[this,Weak,RoundId](){ if(GetGameState<AIDGameState>()->MatchId!=RoundId) return; if(Weak.IsValid()){ if(AIDPlayerState* PS=Weak->GetPlayerState<AIDPlayerState>()) PS->DeployReadyTime=GetWorld()->GetTimeSeconds(); RestartPlayer(Weak.Get()); } }),5.f,false);
++ GetWorldTimerManager().SetTimer(H,FTimerDelegate::CreateWeakLambda(this,[this,Weak,RoundId](){ if(GetGameState<AIDGameState>()->MatchId!=RoundId) return; if(Weak.IsValid()){ if(AIDPlayerState* PS=Weak->GetPlayerState<AIDPlayerState>()) PS->DeployReadyTime=GetWorld()->GetTimeSeconds(); if(Cast<AIDBotController>(Weak.Get())) RestartPlayer(Weak.Get()); } }),5.f,false);
+ }
+ void AIDGameMode::RoundTick(){
+  AIDGameState* GS=GetGameState<AIDGameState>(); if(!GS || GS->bMatchEnded) return;

@@ -1,0 +1,29 @@
+Bạn là phiên 11/11 (lane 11) trong đợt làm sảnh Hangar mobile của IronDawn, dự án /home/hiepcao/IronDawn (UE 5.4.4). 10 phiên Codex khác đang sửa cùng codebase song song.
+
+BẮT BUỘC đọc trước, theo thứ tự, rồi chỉ đọc thêm source trong phạm vi được giao (không quét cả repo):
+1. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/context.md  (ràng buộc, phân công file, khóa build, hợp đồng API)
+2. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lobby-inventory.md  (chỉ các mục: toàn bộ (để tích hợp))
+3. api.md của lane bạn phụ thuộc (nếu có): api.md của tất cả lane 1–10 (đọc lại định kỳ)
+
+Ranh giới cứng (chi tiết trong context.md):
+- Chỉ sửa/tạo: IronDawn.Build.cs, IronDawn.uproject, README.md, IDHUD.*; SAU KHI lane 1 ghi READY: thêm IDFrontEnd.h/.cpp, IDController.h/.cpp, IDFrontEndTests.cpp. Cần đổi file lane khác → ghi yêu cầu vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-11/api.md, không tự sửa. Không hoàn tác thay đổi của phiên khác.
+- Không commit/push, không đọc secret, không tắt Unreal Editor của user.
+- Ghi sha256sum file có sẵn trước khi sửa vào lane-11/result.md.
+- Source luôn build được; build/test chỉ qua: flock /tmp/irondawn-lobby-parity.lock ...  (xem context.md).
+- Không sao chép nhận diện War Robots (tên tiền/robot/sự kiện, icon, art, âm thanh, màu). Dùng bảng màu và tên IronDawn trong context.md.
+- World bị pause ở sảnh: thứ gì chuyển động phải tick khi pause.
+- TDD: automation test trước (tên IronDawn.FrontEnd / Integration.*), thấy fail rồi mới code.
+
+VIỆC CỦA BẠN
+Giai đoạn 1 (ngay): lập lane-11/integration-plan.md: nút nào trên sảnh nối tới màn/API nào, vị trí theo lobby-inventory.md, badge/đếm ngược lấy số liệu từ đâu. Xử lý yêu cầu sửa IronDawn.Build.cs/uproject từ các lane (module mới như Niagara) — chỉ thêm khi thật cần, build kiểm chứng. Đọc api.md các lane, ghi mâu thuẫn chữ ký vào questions.md cho agent chính.
+Giai đoạn 2 (sau lane 1 READY và từng lane READY): nối từng màn/widget vào sảnh trong IDFrontEnd: thanh trên (vòng XP, CR/Core/Token có "+", cài đặt), cột trái (sự kiện, chiến dịch, hòm, ưu đãi, xưởng, kho súng, thông báo tuổi), cột phải (RA TRẬN + chế độ, nhiệm vụ, xếp hạng, hộp thư, cửa hàng góc dưới, chi tiết robot), bệ trống "+", banner mua robot, SIDUIButton/âm thanh, hiệu ứng bệ nâng khi đổi robot. Mỗi lần nối một lane: build + toàn bộ test.
+Giai đoạn 3: cập nhật README (mục Giao diện mở game), kiểm tra không còn tham chiếu nhận diện WR, nghiệm thu theo context.md.
+
+TIÊU CHÍ HOÀN THÀNH
+Mọi nút sảnh mở đúng màn; Scripts/test.sh pass toàn bộ; README cập nhật; danh sách phần cần user xác nhận bằng mắt.
+
+KẾT QUẢ (ghi file, không trả nội dung dài trong chat)
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-11/api.md — trạng thái tích hợp từng lane, quyết định đã chốt.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-11/result.md — thay đổi, danh sách file + sha256 trước khi sửa, lệnh test đã chạy + kết quả, vấn đề còn lại.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-11/questions.md — nếu bị chặn/cần quyết định (rồi báo user).
+- Xong: ghi DONE vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-11/READY. Trả user 3–5 dòng tóm tắt + đường dẫn tuyệt đối.

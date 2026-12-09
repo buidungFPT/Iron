@@ -1,0 +1,40 @@
+{
+  "models": [
+    {
+      "name": "Catfish Mech",
+      "type": "SkeletalMesh",
+      "slots": 7,
+      "textures": 24,
+      "largest_texture": [
+        4096,
+        4096
+      ],
+      "animation_imported": false
+    },
+    {
+      "name": "Le Pink Mech",
+      "type": "StaticMesh",
+      "slots": 1,
+      "textures": 5,
+      "largest_texture": [
+        4096,
+        4096
+      ],
+      "animation_imported": false
+    },
+    {
+      "name": "Yellow Heavy Robot",
+      "type": "StaticMesh",
+      "slots": 3,
+      "textures": 17,
+      "largest_texture": [
+        8192,
+        8192
+      ],
+      "animation_imported": false
+    }
+  ],
+  "errors": [],
+  "cameras": 9,
+  "map": "/Game/Maps/NewRobotReview"
+}

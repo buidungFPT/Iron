@@ -1,0 +1,91 @@
+--- IDHUD.cpp before
+
++++ IDHUD.cpp after
+
+@@ -2,6 +2,7 @@
+
+ #include "IDRobot.h"
+ #include "IDController.h"
+ #include "IDGameState.h"
++#include "IDGameMode.h"
+ #include "IDProgression.h"
+ #include "Engine/Canvas.h"
+ #include "Engine/Engine.h"
+@@ -31,9 +32,24 @@
+
+  if(Robot){ Robot->SetMoveInput(Move); if(FireTouch && !bTouchFire) Robot->StartFire(); if(!FireTouch && bTouchFire) Robot->StopFire(); }
+  bTouchFire=FireTouch;
+  if(PlayerOwner->WasInputKeyJustPressed(EKeys::LeftMouseButton)){ float X,Y; if(PlayerOwner->GetMousePosition(X,Y)) Clicks.Add(FVector2D(X/Scale,Y/Scale)); }
+- Rect(0,0,1280,82,Panel); Label(TEXT("IRON / DAWN"),24,18,2.f,Cyan); Label(TEXT("BEACON CONTROL  /  6 v 6"),24,51,.95f,Muted);
+- if(GS){ Label(FString::Printf(TEXT("%04d"),GS->BlueTickets),440,20,2.f,Cyan); Label(FString::Printf(TEXT("%02d:%02d"),GS->RemainingSeconds/60,GS->RemainingSeconds%60),600,22,1.7f); Label(FString::Printf(TEXT("%04d"),GS->RedTickets),760,20,2.f,Orange);
+- for(int32 I=0;I<GS->BeaconOwners.Num();++I){ FLinearColor C=GS->BeaconOwners[I]<0?Muted:(GS->BeaconOwners[I]==0?Cyan:Orange); Rect(508+I*52,94,42,32,Panel); Label(FString::Chr('A'+I),522+I*52,99,1.3f,C); }
++ Rect(0,0,1280,82,Panel); Label(TEXT("IRON / DAWN"),24,18,2.f,Cyan); Label(TEXT("DESERT RELAY / HOLD POINTS / 6 v 6"),24,51,.95f,Muted);
++ if(GS){ Label(FString::Printf(TEXT("%04d"),GS->BlueHoldSeconds),440,20,2.f,Cyan); Label(FString::Printf(TEXT("%02d:%02d"),GS->RemainingSeconds/60,GS->RemainingSeconds%60),600,22,1.7f); Label(FString::Printf(TEXT("%04d"),GS->RedHoldSeconds),760,20,2.f,Orange);
++ for(int32 I=0;I<GS->BeaconOwners.Num();++I){ FLinearColor C=GS->BeaconOwners[I]<0?Muted:(GS->BeaconOwners[I]==0?Cyan:Orange); Rect(508+I*52,94,42,32,Panel); Label(FString::Chr('A'+I),522+I*52,99,1.3f,C); if(GS->BeaconContested[I]) Label(TEXT("!"),540+I*52,99,1.3f,Orange); }
++ }
++ if(GS && Robot && !bHangar && !GS->bMatchEnded){
++ Label(TEXT("10 MIN / HOLD EACH BEACON: +1 POINT PER SECOND"),405,134,.9f,Muted);
++ for(int32 I=0;I<GS->BeaconOwners.Num();++I){
++ if(FVector::DistSquared2D(Robot->GetActorLocation(),AIDGameMode::BeaconLocation(I))>=FMath::Square(650.f)) continue;
++ const float P=GS->BeaconProgress[I];
++ const FLinearColor CaptureColor=P<0.f?Cyan:Orange;
++ Rect(475,172,330,58,Panel);
++ const bool Owned=GS->BeaconOwners[I]==Robot->TeamId;
++ const FString Status=GS->BeaconContested[I]?TEXT("CONTESTED / SCORING PAUSED"):(Owned?TEXT("HELD / +1 POINT PER SECOND"):TEXT("CAPTURING"));
++ Label(FString::Printf(TEXT("%c / %s"),'A'+I,*Status),487,180,1.f,GS->BeaconContested[I]?Orange:CaptureColor);
++ Rect(487,211,306,7,Muted*.3f);
++ Rect(640,211,FMath::Abs(P)*153,7,CaptureColor);
++ if(P<0.f){ Rect(640,211,FMath::Abs(P)*153,7,Muted*.3f); Rect(640-FMath::Abs(P)*153,211,FMath::Abs(P)*153,7,CaptureColor); }
++ }
+  }
+  if(Button(TEXT("HANGAR [H]"),1080,18,175,45,Clicks)){ bHangar=!bHangar; if(Robot) Robot->StopFire(); }
+  const bool Blocked=bHangar || (GS && GS->bMatchEnded);
+@@ -43,8 +59,7 @@
+
+  InputPawn=Robot; bCombatBlocked=Blocked;
+  }
+  if(Robot && !bHangar && (!GS || !GS->bMatchEnded)){
+- const TCHAR* Guns[]={TEXT("CANNON"),TEXT("LASER"),TEXT("SCATTER")};
+- if(Button(FString::Printf(TEXT("%s / %d"),Guns[FMath::Clamp(Robot->WeaponIndex,0,2)],Robot->Ammo),1000,150,250,42,Clicks)) Robot->CycleWeapon();
++ if(Button(FString::Printf(TEXT("%s / %d"),*Robot->GetWeaponDefinition().Name,Robot->Ammo),850,150,400,42,Clicks)) Robot->CycleWeapon();
+  if(Button(FString::Printf(TEXT("RELOAD %.1f [R]"),Robot->ReloadRemaining),1000,202,250,42,Clicks)) Robot->ReloadWeapon();
+  if(Button(FString::Printf(TEXT("MODULE %.0f [E]"),Robot->ModuleCooldown),1000,254,250,42,Clicks)) Robot->ActivateModule();
+  }
+@@ -62,7 +77,28 @@
+
+  Label(TEXT("WASD / drag left: move    Mouse / drag right: aim"),395,691,1.f,Muted);
+  }else Label(TEXT("REDEPLOYING IN A FEW SECONDS..."),440,350,1.8f,Cyan);
+  if(bHangar && Progress){
+- Rect(120,140,1040,470,FLinearColor(.015,.025,.04,.99)); Label(TEXT("HANGAR / FIELD OPERATIONS"),150,163,2.f,Cyan); Label(FString::Printf(TEXT("Credits %d    Pilot level %d"),Progress->GetCredits(),Progress->GetLevel()),150,206,1.5f);
++ Rect(120,140,1040,470,FLinearColor(.015,.025,.04,.99)); Label(TEXT("HANGAR / FIELD OPERATIONS"),150,163,2.f,Cyan);
++ if(Button(bArsenal?TEXT("ROBOT BAYS"):TEXT("ARSENAL / 300"),900,155,230,40,Clicks)) bArsenal=!bArsenal;
++ if(bArsenal){
++ Label(TEXT("ORIGINAL ARSENAL / 30 FAMILIES / 5 MOUNTS"),150,210,1.2f,Muted);
++ const TCHAR* Mounts[]={TEXT("LIGHT"),TEXT("MEDIUM"),TEXT("HEAVY"),TEXT("BETA"),TEXT("ALPHA")};
++ for(int32 M=0;M<5;++M) if(Button(FString::Printf(TEXT("%s%s"),M==ArsenalMount?TEXT("> "):TEXT(""),Mounts[M]),150+M*140,242,130,35,Clicks)){ ArsenalMount=M; ArsenalPage=0; }
++ if(Button(bOverdrive?TEXT("OVERDRIVE"):TEXT("STANDARD"),870,242,260,35,Clicks)){ bOverdrive=!bOverdrive; }
++ for(int32 Row=0;Row<6;++Row){
++ const int32 Family=ArsenalPage*6+Row;
++ const FIDWeaponDefinition& W=IDWeaponCatalog::Get((bOverdrive?150:0)+ArsenalMount*30+Family);
++ const float Y=292+Row*42;
++ const bool Fits=Robot && IDWeaponCatalog::CanEquip(W.Id,Robot->bTitan);
++ Label(W.Name,150,Y+4,1.1f,Robot && Robot->WeaponIndex==W.Id?Cyan:FLinearColor::White);
++ Label(FString::Printf(TEXT("%.0f dmg x%d | %.0fm | %d rounds | %.1fs reload"),W.Damage,W.Pellets,W.Range/100.f,W.Magazine,W.Reload),500,Y+4,.95f,Muted);
++ if(Button(Robot && Robot->WeaponIndex==W.Id?TEXT("EQUIPPED"):Fits?TEXT("EQUIP"):TEXT("OTHER MOUNT"),950,Y,180,34,Clicks) && Fits) Robot->EquipWeapon(W.Id);
++ }
++ if(Button(TEXT("< PREVIOUS"),150,553,180,36,Clicks)) ArsenalPage=(ArsenalPage+4)%5;
++ Label(FString::Printf(TEXT("PAGE %d / 5"),ArsenalPage+1),365,563,1.f,Muted);
++ if(Button(TEXT("NEXT >"),510,553,180,36,Clicks)) ArsenalPage=(ArsenalPage+1)%5;
++ Label(Robot && Robot->ReloadRemaining>0.f?TEXT("Weapon fitting... wait for reload."):TEXT("Equip applies to this deployment. Beta/Alpha require Titan."),710,565,.9f,Muted);
++ }else{
++ Label(FString::Printf(TEXT("Credits %d    Pilot level %d"),Progress->GetCredits(),Progress->GetLevel()),150,206,1.5f);
+  const TCHAR* Names[]={TEXT("ASSAULT"),TEXT("SCOUT"),TEXT("HEAVY")};
+  for(int32 I=0;I<5;++I){ float X=150+I*198; Rect(X,255,182,240,Panel); Label(FString::Printf(TEXT("BAY %d%s"),I+1,I==Progress->GetSelectedSlot()?TEXT(" / ACTIVE"):TEXT("")),X+12,270,1.3f,Cyan); int32 Type=Progress->GetEquippedRobot(I); Label(Names[FMath::Clamp(Type,0,2)],X+12,310,1.5f); Label(FString::Printf(TEXT("Level %d"),Progress->GetRobotLevel(I)),X+12,346,1.2f,Muted);
+  if(Button(TEXT("SELECT"),X+8,380,166,38,Clicks)){ Progress->SelectSlot(I); if(AIDController* PC=Cast<AIDController>(PlayerOwner)) PC->ServerChooseRobot(Type); }
+@@ -71,4 +107,5 @@
+
+  }
+  Label(TEXT("Class selection applies on redeploy. Local upgrade records; online combat uses equal base stats."),150,571,1.1f,Muted);
+  }
++ }
+ }

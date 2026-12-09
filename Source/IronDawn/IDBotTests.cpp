@@ -1,0 +1,6 @@
+#include "Misc/AutomationTest.h"
+#include "IDBotController.h"
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FBotScoreTest,"IronDawn.Bot.TargetScore",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter) bool FBotScoreTest::RunTest(const FString&){TestTrue(TEXT("utility"),AIDBotController::ScoreTarget(100,1000,.5,true,true)>AIDBotController::ScoreTarget(500,1000,.5,false,false));return true;}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FBotHysteresisTest,"IronDawn.Bot.Hysteresis",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter) bool FBotHysteresisTest::RunTest(const FString&){TestFalse(TEXT("hold"),AIDBotController::ShouldSwitchTarget(.5,.55,.18));return true;}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FBotAimErrorTest,"IronDawn.Bot.AimError",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter) bool FBotAimErrorTest::RunTest(const FString&){TestTrue(TEXT("recover"),AIDBotController::AimErrorAfter(3,1,2)<3);return true;}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FBotBeaconTest,"IronDawn.Bot.BeaconAssignment",EAutomationTestFlags::EditorContext|EAutomationTestFlags::EngineFilter) bool FBotBeaconTest::RunTest(const FString&){TSet<int32>S;for(int32 I=0;I<4;++I)S.Add(AIDBotController::AssignBeacon(I,4));TestEqual(TEXT("unique"),S.Num(),4);return true;}

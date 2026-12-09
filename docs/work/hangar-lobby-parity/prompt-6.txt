@@ -1,0 +1,32 @@
+Bạn là phiên 6/11 (lane 6) trong đợt làm sảnh Hangar mobile của IronDawn, dự án /home/hiepcao/IronDawn (UE 5.4.4). 10 phiên Codex khác đang sửa cùng codebase song song.
+
+BẮT BUỘC đọc trước, theo thứ tự, rồi chỉ đọc thêm source trong phạm vi được giao (không quét cả repo):
+1. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/context.md  (ràng buộc, phân công file, khóa build, hợp đồng API)
+2. /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lobby-inventory.md  (chỉ các mục: T2, T3, T4 + dữ liệu cho C3)
+3. api.md của lane bạn phụ thuộc (nếu có): (không)
+
+Ranh giới cứng (chi tiết trong context.md):
+- Chỉ sửa/tạo: Source/IronDawn/IDProgression.h/.cpp, IDProgressionInventory.cpp, IDProgressionTests.cpp, IDInventoryTypes.h, IDInventoryCatalog.h; mới IDWallet*. Cần đổi file lane khác → ghi yêu cầu vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-6/api.md, không tự sửa. Không hoàn tác thay đổi của phiên khác.
+- Không commit/push, không đọc secret, không tắt Unreal Editor của user.
+- Ghi sha256sum file có sẵn trước khi sửa vào lane-6/result.md.
+- Source luôn build được; build/test chỉ qua: flock /tmp/irondawn-lobby-parity.lock ...  (xem context.md).
+- Không sao chép nhận diện War Robots (tên tiền/robot/sự kiện, icon, art, âm thanh, màu). Dùng bảng màu và tên IronDawn trong context.md.
+- World bị pause ở sảnh: thứ gì chuyển động phải tick khi pause.
+- TDD: automation test trước (tên IronDawn.Wallet / IronDawn.Progression.*), thấy fail rồi mới code.
+
+VIỆC CỦA BẠN
+Bạn là chủ dữ liệu lưu. Viết lane-6/api.md TRƯỚC KHI code (lane 7–10 chờ):
+- EIDCurrency {Credits, Core, Token}; GetBalance, CanAfford, Spend (false nếu thiếu, không âm), Grant; Token khóa tới cấp X (đề xuất 10, ghi giá trị); OnWalletChanged.
+- Sở hữu robot: OwnsRobot(Archetype), GrantRobot; bay có thể trống (INDEX_NONE) + EquipRobot chỉ với robot sở hữu; GetCombatBuild bay trống trả false; deploy/roster phải bỏ qua bay trống — kiểm tra nơi gọi (IDController/IDGameMode) và gửi yêu cầu lane 1/11 nếu cần.
+- Delegate OnMatchAwarded(bool bWon, int32 Kills) phát trong AwardMatchOnce (cho nhiệm vụ/xếp hạng).
+- XP tiến độ cấp: GetXPProgress() 0–1 cho vòng XP (lane 10).
+Giữ tương thích save cũ: credits cũ = Credits; robot đang trang bị trong save cũ = đã sở hữu; save mới mặc định sở hữu 3 khung hiện có (ghi quyết định).
+
+TIÊU CHÍ HOÀN THÀNH
+Test: migrate save cũ, chi/nhận không âm, khóa Token, sở hữu robot, bay trống không deploy, delegate phát đúng 1 lần/trận; test Progression/FrontEnd cũ pass; build + test pass.
+
+KẾT QUẢ (ghi file, không trả nội dung dài trong chat)
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-6/api.md — API ví/sở hữu robot/delegate cho lane 7–10, 2, 11.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-6/result.md — thay đổi, danh sách file + sha256 trước khi sửa, lệnh test đã chạy + kết quả, vấn đề còn lại.
+- /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-6/questions.md — nếu bị chặn/cần quyết định (rồi báo user).
+- Xong: ghi DONE vào /home/hiepcao/IronDawn/docs/work/hangar-lobby-parity/lane-6/READY. Trả user 3–5 dòng tóm tắt + đường dẫn tuyệt đối.

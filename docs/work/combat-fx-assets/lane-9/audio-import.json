@@ -1,0 +1,14 @@
+{
+  "root": "/Game/CombatFX/Audio",
+  "source": "Scripts/CombatFX/Generated/Audio",
+  "assets": 23,
+  "attenuation": {
+    "ATT_Combat": "spatialized, approximately 300-5700cm falloff",
+    "ATT_CombatLarge": "spatialized, approximately 300-6000cm falloff"
+  },
+  "concurrency": {
+    "SC_CombatShot": {"max_count": 6, "rule": "StopFarthestThenOldest"},
+    "SC_CombatImpact": {"max_count": 8}
+  },
+  "status": "prepared; Unreal Editor import not run"
+}

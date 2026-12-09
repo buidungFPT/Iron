@@ -1,0 +1,90 @@
+{
+  "uv_layers": [
+    "Atlas"
+  ],
+  "checks": {
+    "single_uv_atlas": true,
+    "single_mesh": true,
+    "triangle_budget": true,
+    "dimensions": true,
+    "min_x": true,
+    "origin": true,
+    "socket": true,
+    "slots": true,
+    "shader": true,
+    "orm_channels": true,
+    "atlas_2048": true,
+    "source_geometry": true,
+    "orm_channel_validation": true,
+    "orm_png_channels": true
+  },
+  "bbox": {
+    "min": [
+      -6.42557429486601e-09,
+      -0.1997946798801422,
+      -0.15000000596046448
+    ],
+    "max": [
+      1.5199999809265137,
+      0.19979462027549744,
+      0.21747557818889618
+    ],
+    "size_m": [
+      1.519999987352088,
+      0.39958930015563965,
+      0.36747558414936066
+    ]
+  },
+  "triangles": 16514,
+  "slots": 1,
+  "texture_connected": {
+    "Base Color": true,
+    "Normal": true,
+    "Roughness": true,
+    "Metallic": true,
+    "Emission Color": true
+  },
+  "texture_sizes": {
+    "T_W_Sunthread_BaseColor.png": [
+      2048,
+      2048
+    ],
+    "T_W_Sunthread_Normal.png": [
+      2048,
+      2048
+    ],
+    "T_W_Sunthread_ORM": [
+      2048,
+      2048
+    ],
+    "T_W_Sunthread_Emissive": [
+      2048,
+      2048
+    ]
+  },
+  "normal_opengl": true,
+  "orm_channels": {
+    "Roughness": "Green",
+    "Metallic": "Blue"
+  },
+  "socket_to_max_x": 0.0024999380111694336,
+  "socket_parent": "SM_W_Sunthread",
+  "source": {
+    "source_faces": {
+      "Rear": 98,
+      "Mid": 2990,
+      "Front": 3660
+    },
+    "orm_channel_max_error": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "blender": "4.5.15 LTS"
+  },
+  "orm_png_channel_max_error": [
+    0.0,
+    0.0,
+    0.0
+  ]
+}

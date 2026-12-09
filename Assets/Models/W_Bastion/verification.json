@@ -1,0 +1,70 @@
+{
+  "blender_version": "4.5.15 LTS",
+  "bbox": {
+    "min": [
+      -1.1709843761309457e-08,
+      -0.267890065908432,
+      -0.14499999582767487
+    ],
+    "max": [
+      1.5920010805130005,
+      0.13796363770961761,
+      0.16500000655651093
+    ],
+    "dimensions_m": [
+      1.5920010922228442,
+      0.4058537036180496,
+      0.3100000023841858
+    ]
+  },
+  "triangles": 18500,
+  "slots": 1,
+  "textures_connected_in_blend": {
+    "T_W_Bastion_BaseColor": {
+      "connected": true,
+      "size": [
+        2048,
+        2048
+      ],
+      "exists": true
+    },
+    "T_W_Bastion_ORM": {
+      "connected": true,
+      "size": [
+        2048,
+        2048
+      ],
+      "exists": true
+    },
+    "T_W_Bastion_Emissive": {
+      "connected": true,
+      "size": [
+        2048,
+        2048
+      ],
+      "exists": true
+    },
+    "T_W_Bastion_Normal": {
+      "connected": true,
+      "size": [
+        2048,
+        2048
+      ],
+      "exists": true
+    }
+  },
+  "socket_distance_to_max_x_m": 1.0728836059570312e-06,
+  "checks": {
+    "single_mesh": true,
+    "name": true,
+    "bbox": true,
+    "min_x": true,
+    "triangles": true,
+    "slots": true,
+    "textures": true,
+    "socket": true,
+    "uv": true
+  },
+  "passed": true,
+  "note": "FBX exporter does not encode packed ORM shader wiring; authoritative shader wiring checked in saved blend."
+}

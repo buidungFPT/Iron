@@ -1,0 +1,384 @@
+[
+  {
+    "package": "cryptic-fenrir-rig",
+    "meshes": [
+      {
+        "path": "/Game/Models/cryptic_fenrir_rig/Robot_cryptic_fenrir_rig.Robot_cryptic_fenrir_rig",
+        "type": "SkeletalMesh",
+        "slots": 2
+      }
+    ],
+    "textures": [
+      "/Game/Models/cryptic_fenrir_rig/Textures/T_cryptic_fenrir_D.T_cryptic_fenrir_D",
+      "/Game/Models/cryptic_fenrir_rig/Textures/T_cryptic_fenrir_E.T_cryptic_fenrir_E",
+      "/Game/Models/cryptic_fenrir_rig/Textures/T_cryptic_fenrir_N.T_cryptic_fenrir_N",
+      "/Game/Models/cryptic_fenrir_rig/Textures/T_cryptic_fenrir_S.T_cryptic_fenrir_S"
+    ],
+    "materials": [
+      "/Game/Models/cryptic_fenrir_rig/Materials/M_cryptic_fenrir.M_cryptic_fenrir",
+      "/Game/Models/cryptic_fenrir_rig/Materials/M_Source_Cryptic_Green.M_Source_Cryptic_Green",
+      "/Game/Models/cryptic_fenrir_rig/Materials/M_Source_CrypticFenrir.M_Source_CrypticFenrir",
+      "/Game/Models/cryptic_fenrir_rig/Materials/M_Source_Dots_Stroke.M_Source_Dots_Stroke"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "eldritch-khepri-scene",
+    "meshes": [
+      {
+        "path": "/Game/Models/eldritch_khepri_scene/Robot_eldritch_khepri_scene.Robot_eldritch_khepri_scene",
+        "type": "StaticMesh",
+        "slots": 6
+      }
+    ],
+    "textures": [
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Cups_MNAO_1_channels_B.T_Cups_MNAO_1_channels_B",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Cups_MNAO_1_channels_G.T_Cups_MNAO_1_channels_G",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Cups_MNAO.T_Cups_MNAO",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Eldritch_Khepri_D.T_Eldritch_Khepri_D",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Eldritch_Khepri_E.T_Eldritch_Khepri_E",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Eldritch_Khepri_MNAO_1_channels_B.T_Eldritch_Khepri_MNAO_1_channels_B",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Eldritch_Khepri_MNAO_1_channels_G.T_Eldritch_Khepri_MNAO_1_channels_G",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Eldritch_Khepri_MNAO.T_Eldritch_Khepri_MNAO",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Toxin_D.T_Toxin_D",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Toxin_E.T_Toxin_E",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Toxin_MNAO_1_channels_B.T_Toxin_MNAO_1_channels_B",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Toxin_MNAO_1_channels_G.T_Toxin_MNAO_1_channels_G",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_Toxin_MNAO.T_Toxin_MNAO",
+      "/Game/Models/eldritch_khepri_scene/Textures/T_cups_D.T_cups_D"
+    ],
+    "materials": [
+      "/Game/Models/eldritch_khepri_scene/Materials/M_eldritch_khepri.M_eldritch_khepri",
+      "/Game/Models/eldritch_khepri_scene/Materials/M_toxin.M_toxin",
+      "/Game/Models/eldritch_khepri_scene/Materials/M_cups.M_cups",
+      "/Game/Models/eldritch_khepri_scene/Materials/M_Source_Cups.M_Source_Cups",
+      "/Game/Models/eldritch_khepri_scene/Materials/M_Source_Dots_Stroke.M_Source_Dots_Stroke",
+      "/Game/Models/eldritch_khepri_scene/Materials/M_Source_EldritchKhepri.M_Source_EldritchKhepri",
+      "/Game/Models/eldritch_khepri_scene/Materials/M_Source_EldritchKhepriWireframe.M_Source_EldritchKhepriWireframe",
+      "/Game/Models/eldritch_khepri_scene/Materials/M_Source_Fog.M_Source_Fog",
+      "/Game/Models/eldritch_khepri_scene/Materials/M_Source_Toxin.M_Source_Toxin",
+      "/Game/Models/eldritch_khepri_scene/Materials/M_Source_Toxin_w.M_Source_Toxin_w"
+    ],
+    "warnings": [
+      "Packed normal map retained without shader decoding: Cups_MNAO.png",
+      "Packed normal map retained without shader decoding: Eldritch_Khepri_MNAO.png",
+      "Packed normal map retained without shader decoding: Eldritch_Khepri_MNAO.png",
+      "Packed normal map retained without shader decoding: Toxin_MNAO.png",
+      "Packed normal map retained without shader decoding: Toxin_MNAO.png"
+    ]
+  },
+  {
+    "package": "fujin-rig",
+    "meshes": [
+      {
+        "path": "/Game/Models/fujin_rig/Robot_fujin_rig.Robot_fujin_rig",
+        "type": "SkeletalMesh",
+        "slots": 2
+      }
+    ],
+    "textures": [
+      "/Game/Models/fujin_rig/Textures/T_standard17_D.T_standard17_D",
+      "/Game/Models/fujin_rig/Textures/T_standard17_N.T_standard17_N",
+      "/Game/Models/fujin_rig/Textures/T_standard17_S.T_standard17_S",
+      "/Game/Models/fujin_rig/Textures/T_standard17_S_channels_B.T_standard17_S_channels_B",
+      "/Game/Models/fujin_rig/Textures/T_standard17_S_channels_G.T_standard17_S_channels_G"
+    ],
+    "materials": [
+      "/Game/Models/fujin_rig/Materials/M_standard17.M_standard17",
+      "/Game/Models/fujin_rig/Materials/M_Source_Default_OBJ.M_Source_Default_OBJ",
+      "/Game/Models/fujin_rig/Materials/M_Source_Dots_Stroke.M_Source_Dots_Stroke",
+      "/Game/Models/fujin_rig/Materials/M_Source_FujinShield.M_Source_FujinShield"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "kid-war-robots",
+    "meshes": [
+      {
+        "path": "/Game/Models/kid_war_robots/Robot_kid_war_robots.Robot_kid_war_robots",
+        "type": "StaticMesh",
+        "slots": 3
+      }
+    ],
+    "textures": [
+      "/Game/Models/kid_war_robots/Textures/T_gltf_embedded_0.T_gltf_embedded_0",
+      "/Game/Models/kid_war_robots/Textures/T_gltf_embedded_1_channels_B.T_gltf_embedded_1_channels_B",
+      "/Game/Models/kid_war_robots/Textures/T_gltf_embedded_1_channels_G.T_gltf_embedded_1_channels_G",
+      "/Game/Models/kid_war_robots/Textures/T_gltf_embedded_2.T_gltf_embedded_2",
+      "/Game/Models/kid_war_robots/Textures/T_gltf_embedded_3.T_gltf_embedded_3",
+      "/Game/Models/kid_war_robots/Textures/T_Image_0.T_Image_0",
+      "/Game/Models/kid_war_robots/Textures/T_Image_2.T_Image_2",
+      "/Game/Models/kid_war_robots/Textures/T_Image_3.T_Image_3"
+    ],
+    "materials": [
+      "/Game/Models/kid_war_robots/Materials/M_Source_Material_0.M_Source_Material_0",
+      "/Game/Models/kid_war_robots/Materials/M_Source_Material_1.M_Source_Material_1",
+      "/Game/Models/kid_war_robots/Materials/M_Source_Material_2.M_Source_Material_2"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "kitsune-harpy-rig",
+    "meshes": [
+      {
+        "path": "/Game/Models/kitsune_harpy_rig/Robot_kitsune_harpy_rig.Robot_kitsune_harpy_rig",
+        "type": "SkeletalMesh",
+        "slots": 4
+      }
+    ],
+    "textures": [
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Cups_D.T_Cups_D",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Cups_MNAO_1_channels_B.T_Cups_MNAO_1_channels_B",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Cups_MNAO_1_channels_G.T_Cups_MNAO_1_channels_G",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Cups_MNAO.T_Cups_MNAO",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Kitsune_Harpy_D.T_Kitsune_Harpy_D",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Kitsune_Harpy_E.T_Kitsune_Harpy_E",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Kitsune_Harpy_MNAO_1_channels_B.T_Kitsune_Harpy_MNAO_1_channels_B",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Kitsune_Harpy_MNAO_1_channels_G.T_Kitsune_Harpy_MNAO_1_channels_G",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Kitsune_Harpy_MNAO.T_Kitsune_Harpy_MNAO",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Razdor_D.T_Razdor_D",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Razdor_E.T_Razdor_E",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Razdor_MNAO_1_channels_B.T_Razdor_MNAO_1_channels_B",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Razdor_MNAO_1_channels_G.T_Razdor_MNAO_1_channels_G",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Razdor_MNAO.T_Razdor_MNAO",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Smuta_D.T_Smuta_D",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Smuta_E.T_Smuta_E",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Smuta_MNAO_1_channels_B.T_Smuta_MNAO_1_channels_B",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Smuta_MNAO_1_channels_G.T_Smuta_MNAO_1_channels_G",
+      "/Game/Models/kitsune_harpy_rig/Textures/T_Smuta_MNAO.T_Smuta_MNAO"
+    ],
+    "materials": [
+      "/Game/Models/kitsune_harpy_rig/Materials/M_cups.M_cups",
+      "/Game/Models/kitsune_harpy_rig/Materials/M_kitsune_harpy.M_kitsune_harpy",
+      "/Game/Models/kitsune_harpy_rig/Materials/M_razdor.M_razdor",
+      "/Game/Models/kitsune_harpy_rig/Materials/M_smuta.M_smuta",
+      "/Game/Models/kitsune_harpy_rig/Materials/M_Source_Cups.M_Source_Cups",
+      "/Game/Models/kitsune_harpy_rig/Materials/M_Source_Dots_Stroke.M_Source_Dots_Stroke",
+      "/Game/Models/kitsune_harpy_rig/Materials/M_Source_Fog.M_Source_Fog",
+      "/Game/Models/kitsune_harpy_rig/Materials/M_Source_KitsuneHarpy.M_Source_KitsuneHarpy",
+      "/Game/Models/kitsune_harpy_rig/Materials/M_Source_Razdor.M_Source_Razdor",
+      "/Game/Models/kitsune_harpy_rig/Materials/M_Source_Smuta.M_Source_Smuta"
+    ],
+    "warnings": [
+      "Packed normal map retained without shader decoding: Cups_MNAO.png",
+      "Packed normal map retained without shader decoding: Kitsune_Harpy_MNAO.png",
+      "Packed normal map retained without shader decoding: Razdor_MNAO.png",
+      "Packed normal map retained without shader decoding: Smuta_MNAO.png"
+    ]
+  },
+  {
+    "package": "wr-ao-jun",
+    "meshes": [
+      {
+        "path": "/Game/Models/wr_ao_jun/Robot_wr_ao_jun.Robot_wr_ao_jun",
+        "type": "StaticMesh",
+        "slots": 1
+      }
+    ],
+    "textures": [
+      "/Game/Models/wr_ao_jun/Textures/T_ajn_standard_D.T_ajn_standard_D",
+      "/Game/Models/wr_ao_jun/Textures/T_ajn_standard_E.T_ajn_standard_E",
+      "/Game/Models/wr_ao_jun/Textures/T_ajn_standard_N.T_ajn_standard_N",
+      "/Game/Models/wr_ao_jun/Textures/T_ajn_standard_S.T_ajn_standard_S"
+    ],
+    "materials": [
+      "/Game/Models/wr_ao_jun/Materials/M_ajn_standard.M_ajn_standard"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "wr-boa",
+    "meshes": [
+      {
+        "path": "/Game/Models/wr_boa/Robot_wr_boa.Robot_wr_boa",
+        "type": "StaticMesh",
+        "slots": 1
+      }
+    ],
+    "textures": [
+      "/Game/Models/wr_boa/Textures/T_standard8_D.T_standard8_D",
+      "/Game/Models/wr_boa/Textures/T_standard8_N.T_standard8_N",
+      "/Game/Models/wr_boa/Textures/T_standard8_S.T_standard8_S"
+    ],
+    "materials": [
+      "/Game/Models/wr_boa/Materials/M_standard8.M_standard8"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "wr-cerberus",
+    "meshes": [
+      {
+        "path": "/Game/Models/wr_cerberus/Robot_wr_cerberus.Robot_wr_cerberus",
+        "type": "SkeletalMesh",
+        "slots": 1
+      }
+    ],
+    "textures": [
+      "/Game/Models/wr_cerberus/Textures/T_standard56_D.T_standard56_D",
+      "/Game/Models/wr_cerberus/Textures/T_standard56_E.T_standard56_E",
+      "/Game/Models/wr_cerberus/Textures/T_standard56_N.T_standard56_N",
+      "/Game/Models/wr_cerberus/Textures/T_standard56_S.T_standard56_S"
+    ],
+    "materials": [
+      "/Game/Models/wr_cerberus/Materials/M_standard56.M_standard56"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "wr-hawk",
+    "meshes": [
+      {
+        "path": "/Game/Models/wr_hawk/Robot_wr_hawk.Robot_wr_hawk",
+        "type": "SkeletalMesh",
+        "slots": 1
+      }
+    ],
+    "textures": [
+      "/Game/Models/wr_hawk/Textures/T_standard60_D.T_standard60_D",
+      "/Game/Models/wr_hawk/Textures/T_standard60_E.T_standard60_E",
+      "/Game/Models/wr_hawk/Textures/T_standard60_N.T_standard60_N",
+      "/Game/Models/wr_hawk/Textures/T_standard60_S.T_standard60_S"
+    ],
+    "materials": [
+      "/Game/Models/wr_hawk/Materials/M_standard60.M_standard60"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "wr-jaeger",
+    "meshes": [
+      {
+        "path": "/Game/Models/wr_jaeger/Robot_wr_jaeger.Robot_wr_jaeger",
+        "type": "StaticMesh",
+        "slots": 2
+      }
+    ],
+    "textures": [
+      "/Game/Models/wr_jaeger/Textures/T_standard_D.T_standard_D",
+      "/Game/Models/wr_jaeger/Textures/T_standard_E.T_standard_E",
+      "/Game/Models/wr_jaeger/Textures/T_standard_N.T_standard_N"
+    ],
+    "materials": [
+      "/Game/Models/wr_jaeger/Materials/M_standard.M_standard"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "wr-limited-edition-dread-shell",
+    "meshes": [
+      {
+        "path": "/Game/Models/wr_limited_edition_dread_shell/Robot_wr_limited_edition_dread_shell.Robot_wr_limited_edition_dread_shell",
+        "type": "SkeletalMesh",
+        "slots": 1
+      }
+    ],
+    "textures": [
+      "/Game/Models/wr_limited_edition_dread_shell/Textures/T_dread_shell_D.T_dread_shell_D",
+      "/Game/Models/wr_limited_edition_dread_shell/Textures/T_dread_shell_E.T_dread_shell_E",
+      "/Game/Models/wr_limited_edition_dread_shell/Textures/T_dread_shell_N.T_dread_shell_N",
+      "/Game/Models/wr_limited_edition_dread_shell/Textures/T_dread_shell_S.T_dread_shell_S"
+    ],
+    "materials": [
+      "/Game/Models/wr_limited_edition_dread_shell/Materials/M_dread_shell.M_dread_shell"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "wr-natasha",
+    "meshes": [
+      {
+        "path": "/Game/Models/wr_natasha/Robot_wr_natasha.Robot_wr_natasha",
+        "type": "SkeletalMesh",
+        "slots": 1
+      }
+    ],
+    "textures": [
+      "/Game/Models/wr_natasha/Textures/T_standard5_D.T_standard5_D",
+      "/Game/Models/wr_natasha/Textures/T_standard5_N.T_standard5_N",
+      "/Game/Models/wr_natasha/Textures/T_standard5_S.T_standard5_S"
+    ],
+    "materials": [
+      "/Game/Models/wr_natasha/Materials/M_standard5.M_standard5"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "wr-scavenger-griffin",
+    "meshes": [
+      {
+        "path": "/Game/Models/wr_scavenger_griffin/Robot_wr_scavenger_griffin.Robot_wr_scavenger_griffin",
+        "type": "StaticMesh",
+        "slots": 1
+      }
+    ],
+    "textures": [
+      "/Game/Models/wr_scavenger_griffin/Textures/T_scavenger_griffin_D.T_scavenger_griffin_D",
+      "/Game/Models/wr_scavenger_griffin/Textures/T_scavenger_griffin_N.T_scavenger_griffin_N",
+      "/Game/Models/wr_scavenger_griffin/Textures/T_scavenger_griffin_S.T_scavenger_griffin_S"
+    ],
+    "materials": [
+      "/Game/Models/wr_scavenger_griffin/Materials/M_scavenger_griffin.M_scavenger_griffin"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "wr-scorpion",
+    "meshes": [
+      {
+        "path": "/Game/Models/wr_scorpion/Robot_wr_scorpion.Robot_wr_scorpion",
+        "type": "StaticMesh",
+        "slots": 1
+      }
+    ],
+    "textures": [
+      "/Game/Models/wr_scorpion/Textures/T_standard59_D.T_standard59_D",
+      "/Game/Models/wr_scorpion/Textures/T_standard59_E.T_standard59_E",
+      "/Game/Models/wr_scorpion/Textures/T_standard59_N.T_standard59_N",
+      "/Game/Models/wr_scorpion/Textures/T_standard59_S.T_standard59_S"
+    ],
+    "materials": [
+      "/Game/Models/wr_scorpion/Materials/M_standard59.M_standard59"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "wr-titan-ao-ming",
+    "meshes": [
+      {
+        "path": "/Game/Models/wr_titan_ao_ming/Robot_wr_titan_ao_ming.Robot_wr_titan_ao_ming",
+        "type": "StaticMesh",
+        "slots": 1
+      }
+    ],
+    "textures": [
+      "/Game/Models/wr_titan_ao_ming/Textures/T_ao_ming_D.T_ao_ming_D",
+      "/Game/Models/wr_titan_ao_ming/Textures/T_ao_ming_E.T_ao_ming_E",
+      "/Game/Models/wr_titan_ao_ming/Textures/T_ao_ming_N.T_ao_ming_N"
+    ],
+    "materials": [
+      "/Game/Models/wr_titan_ao_ming/Materials/M_ao_ming.M_ao_ming"
+    ],
+    "warnings": []
+  },
+  {
+    "package": "wr-titans-kid",
+    "meshes": [
+      {
+        "path": "/Game/Models/wr_titans_kid/Robot_wr_titans_kid.Robot_wr_titans_kid",
+        "type": "StaticMesh",
+        "slots": 1
+      }
+    ],
+    "textures": [
+      "/Game/Models/wr_titans_kid/Textures/T_kid_D.T_kid_D",
+      "/Game/Models/wr_titans_kid/Textures/T_kid_E.T_kid_E",
+      "/Game/Models/wr_titans_kid/Textures/T_kid_N.T_kid_N",
+      "/Game/Models/wr_titans_kid/Textures/T_kid_S.T_kid_S"
+    ],
+    "materials": [
+      "/Game/Models/wr_titans_kid/Materials/M_kid.M_kid"
+    ],
+    "warnings": []
+  }
+]

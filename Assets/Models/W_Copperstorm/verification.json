@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "checks": {
+    "one_mesh": true,
+    "min_x": true,
+    "length": true,
+    "width": true,
+    "height": true,
+    "triangle_budget": true,
+    "slots": true,
+    "socket": true,
+    "textures": true,
+    "shader_connections": true,
+    "renders": true
+  },
+  "fbx_import": {
+    "mesh_count": 1,
+    "bbox_min": [
+      -9.572615589092948e-09,
+      -0.23250652849674225,
+      -0.18150004744529724
+    ],
+    "bbox_max": [
+      1.4870083332061768,
+      0.1459999680519104,
+      0.21753907203674316
+    ],
+    "dimensions_m": [
+      1.4870083427787923,
+      0.37850649654865265,
+      0.3990391194820404
+    ],
+    "triangles": 19000,
+    "material_slots": 1,
+    "socket_distance_to_max_x_m": 8.344650268554688e-06,
+    "socket_parent": "SM_W_Copperstorm",
+    "texture_images": [
+      "T_W_Copperstorm_Normal"
+    ]
+  },
+  "build_stats": {
+    "donor_triangles_before_decimate": 35514,
+    "donor_triangles_after_decimate": 1599,
+    "assembly_triangles_before_decimate": 54588,
+    "assembly_triangles_after_decimate": 19000,
+    "blender": "4.5.15 LTS"
+  },
+  "authoring_textures": {
+    "T_W_Copperstorm_BaseColor": {
+      "exists": true,
+      "linked": true,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "T_W_Copperstorm_Normal": {
+      "exists": true,
+      "linked": true,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "T_W_Copperstorm_ORM": {
+      "exists": true,
+      "linked": true,
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "normal_convention": "OpenGL +Y",
+  "uv_margin": 0.004
+}

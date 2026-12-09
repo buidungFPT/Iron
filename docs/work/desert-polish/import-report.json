@@ -1,0 +1,54 @@
+[
+  {
+    "asset": "/Game/Environment/Desert/SM_ChamferBlock.SM_ChamferBlock",
+    "size": [
+      100.0,
+      100.0,
+      100.0
+    ],
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "asset": "/Game/Environment/Desert/SM_DesertRock.SM_DesertRock",
+    "size": [
+      115.15106201171875,
+      109.29182815551758,
+      100.0
+    ],
+    "origin": [
+      2.3316001892089844,
+      -3.6278743743896484,
+      50.0
+    ]
+  },
+  {
+    "asset": "/Game/Environment/Desert/SM_PalmCrown.SM_PalmCrown",
+    "size": [
+      636.2127380371094,
+      657.1614990234375,
+      159.9239501953125
+    ],
+    "origin": [
+      42.11228942871094,
+      -10.166290283203125,
+      933.8404541015625
+    ]
+  },
+  {
+    "asset": "/Game/Environment/Desert/SM_PalmTrunk.SM_PalmTrunk",
+    "size": [
+      88.53200912475586,
+      61.72922897338867,
+      900.0
+    ],
+    "origin": [
+      19.833993911743164,
+      -5.259614944458008,
+      450.0
+    ]
+  }
+]

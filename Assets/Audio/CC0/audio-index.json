@@ -1,0 +1,1122 @@
+[
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__bang_01.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/bang_01.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 1.0343,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "ea5b79c395bfe408a7da2a49cb926f6a6566ccbfe6d460a90a5e8a360c1570ad"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__bang_02.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/bang_02.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 0.8947,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "0a2523ea7f09068663369dc2fe3351d1b941f1524fbcc37212e02b923c3ad816"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__bang_03.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/bang_03.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 1.0901,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "0e01350a64ee57aa8f563b812a02000c8643c8a47b0a562b3a7f7bae018c6f80"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__bang_04.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/bang_04.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 1.0855,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "25cbce2fdb6b0fcda12d3eb8493a220a9bb09f230854dfedc4a73af25ce86d5a"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__bang_05.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/bang_05.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 1.1089,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "d220e72d933a180a923fb712a4011dde2ea431ad0dfb1f159061c759ca542500"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__bang_06.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/bang_06.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 1.3638,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "349946923a0e807b7432a4876d0b0c11229c5c8fd6afb907ff6c3c28b5d469aa"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__bang_07.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/bang_07.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 0.9186,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "f5bc9d80af7390221b697f001f5adebbf11a4e9e6cbc5f3fcb56ea5051bbc366"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__bang_08.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/bang_08.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 0.873,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "aa9270eb71c15a7cc98b7a1877803b17bb5067e18281e0553c9b085fb5f845be"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__bang_09.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/bang_09.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 1.1074,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "df6f4b402c63821b47a876bfcbde7f66f3a01a87acbfa1bcd949dd0b01f12f58"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__bang_10.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/bang_10.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 1.3761,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "7e51422d2fdc328cbc694f6cebf7c0c92ca97290e4f31cd55f37ebf8d66c8423"
+  },
+  {
+    "file": "Unreal_WAV/03_Cannon/25_cc0_bang_firework_sfx__cannon_01.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/cannon_01.ogg",
+    "group": "03_Cannon",
+    "duration_seconds": 1.2383,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "351416259baace6071fa3786ff3c6b1dd4f6ce4e7318369a94c2df7225790a8f"
+  },
+  {
+    "file": "Unreal_WAV/03_Cannon/25_cc0_bang_firework_sfx__cannon_02.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/cannon_02.ogg",
+    "group": "03_Cannon",
+    "duration_seconds": 1.7951,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "df4930e3111124aebe6984c860426eb880b41d382a948d2a9df7b22358d583f1"
+  },
+  {
+    "file": "Unreal_WAV/03_Cannon/25_cc0_bang_firework_sfx__cannon_03.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/cannon_03.ogg",
+    "group": "03_Cannon",
+    "duration_seconds": 0.8643,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "0bf18095c63455477051c18eade573515783143edd29eca4c154f0c94ca2f923"
+  },
+  {
+    "file": "Unreal_WAV/03_Cannon/25_cc0_bang_firework_sfx__cannon_04.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/cannon_04.ogg",
+    "group": "03_Cannon",
+    "duration_seconds": 0.918,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "b9ca3d50ffe31cbdfeb0f62864995db72bdd76417411a6406cb9167e3b24aa4f"
+  },
+  {
+    "file": "Unreal_WAV/03_Cannon/25_cc0_bang_firework_sfx__cannon_05.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/cannon_05.ogg",
+    "group": "03_Cannon",
+    "duration_seconds": 0.9171,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "18c6ecab975aa9b33a6fc333c54318834b313f6c545b3515df59318d15f3a9e5"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/25_cc0_bang_firework_sfx__fw_01.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/fw_01.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 1.2032,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "8c1c6bfd34c23dadcc4beff9e6b94400278a1624e783264925dafdef8762941f"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/25_cc0_bang_firework_sfx__fw_02.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/fw_02.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 1.1107,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "ab8ac4cee55bc97d3d4eb82d9aa5f9d901f99614c88207125a020ecbe2f543d4"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/25_cc0_bang_firework_sfx__fw_03.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/fw_03.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 1.3215,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "9db03043408b4af132b4cd254f54436732eed713160fa0e0b2efa44cc2232bde"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/25_cc0_bang_firework_sfx__fw_04.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/fw_04.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 2.3841,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "05c676d4562804bd45d40d7a01277687eff3524c4c05c8420a427e82706196bc"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/25_cc0_bang_firework_sfx__fw_05.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/fw_05.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 1.1359,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "a4fce6497e50985e8b821b95a37c2d5641ab6e10b674a033b5adfdfc2ed999fd"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/25_cc0_bang_firework_sfx__fw_06.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/fw_06.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 1.3735,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "1d186b9cc20298ff096bdd3e16fb6197bc9a9984199057ca8ce7e9e0bc4be429"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/25_cc0_bang_firework_sfx__fw_loop.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/fw_loop.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 14.8932,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "2360997d40aed39d1fff516e8988ab3b66cac6a9431963353d6691df1338ee5f"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__shot_01.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/shot_01.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 0.4586,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "1c0b4698c9f5233d073273325b92199ce7048cf9afdde2fd76d5acc1cd17687d"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__shot_02.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/shot_02.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 0.3744,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "f6ae70529030ffbea89e7b0866c270db74c7c26a73e788af118db81331076cb0"
+  },
+  {
+    "file": "Unreal_WAV/01_Gunfire/25_cc0_bang_firework_sfx__shot_03.wav",
+    "original": "Originals/25-cc0-bang-firework-sfx/extracted/shot_03.ogg",
+    "group": "01_Gunfire",
+    "duration_seconds": 0.2642,
+    "author": "rubberduck",
+    "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx",
+    "license": "CC0-1.0",
+    "sha256": "8783f9ddc42d6f7b27f8425ad8ffadb4a1d502d7e7628f5c5c799c13cfc06d82"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/doomsday_laser_cannon_sound_effect__doomsday_laser_cannon_long.wav",
+    "original": "Originals/doomsday-laser-cannon-sound-effect/doomsday_laser_cannon_long.wav",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 21.0,
+    "author": "TAD",
+    "source": "https://opengameart.org/content/doomsday-laser-cannon-sound-effect",
+    "license": "CC0-1.0",
+    "sha256": "1fceddaa2f8c811e5f297bbffb25144f66af1336381aed8a15afe6b2bca93692"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/doomsday_laser_cannon_sound_effect__doomsday_laser_cannon_midium_.wav",
+    "original": "Originals/doomsday-laser-cannon-sound-effect/doomsday_laser_cannon_midium_.wav",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 11.5,
+    "author": "TAD",
+    "source": "https://opengameart.org/content/doomsday-laser-cannon-sound-effect",
+    "license": "CC0-1.0",
+    "sha256": "0fd4f3d634e206ebbd9778cbd62463cf249cc652749c55c4760209d0766874a2"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/doomsday_laser_cannon_sound_effect__doomsday_laser_cannon_short.wav",
+    "original": "Originals/doomsday-laser-cannon-sound-effect/doomsday_laser_cannon_short.wav",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 3.5,
+    "author": "TAD",
+    "source": "https://opengameart.org/content/doomsday-laser-cannon-sound-effect",
+    "license": "CC0-1.0",
+    "sha256": "cd220a433af9e929156d05ed5439368a2aebda25d058e6cfeb234d1155ecd8ef"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/mech_stomp_step_sound__stomp.wav",
+    "original": "Originals/mech-stomp-step-sound/stomp.flac",
+    "group": "04_Movement",
+    "duration_seconds": 0.59,
+    "author": "hc; qubodup",
+    "source": "https://opengameart.org/content/mech-stomp-step-sound",
+    "license": "CC0-1.0",
+    "sha256": "4cedd310d2d80b3609458ad3ff2dc26fcca846d20e4bdd68194f03eab05d5da9"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/mechanical_explosion__mechanical_explosion.wav",
+    "original": "Originals/mechanical-explosion/mechanical_explosion.wav",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 1.36,
+    "author": "Spring Spring",
+    "source": "https://opengameart.org/content/mechanical-explosion",
+    "license": "CC0-1.0",
+    "sha256": "43c116a6a8ce62aeaf037508c83a729d8c4fcb89759b1ebf6a41266daed77902"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/mechanical_sounds__clank1.wav",
+    "original": "Originals/mechanical-sounds/clank1.wav",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.6734,
+    "author": "BMacZero",
+    "source": "https://opengameart.org/content/mechanical-sounds",
+    "license": "CC0-1.0",
+    "sha256": "156df2020e77a1f269e7d14843ff0a8e82380c64e1a5cad7b4ca3a7eab5c8c0e"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/mechanical_sounds__lightclunk1.wav",
+    "original": "Originals/mechanical-sounds/lightclunk1.wav",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.3715,
+    "author": "BMacZero",
+    "source": "https://opengameart.org/content/mechanical-sounds",
+    "license": "CC0-1.0",
+    "sha256": "ad3d7ef69a12f90e96778623fbe358ae58fd610a3b88cefc96f7e6dd26875289"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/mechanical_sounds__lightclunk2.wav",
+    "original": "Originals/mechanical-sounds/lightclunk2.wav",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.3019,
+    "author": "BMacZero",
+    "source": "https://opengameart.org/content/mechanical-sounds",
+    "license": "CC0-1.0",
+    "sha256": "5102e086fa43a6df0b15f4b930ef09554ae60032f44036926835ca741c263c5f"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/mechanical_sounds__mechanical1.wav",
+    "original": "Originals/mechanical-sounds/mechanical1.wav",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.9172,
+    "author": "BMacZero",
+    "source": "https://opengameart.org/content/mechanical-sounds",
+    "license": "CC0-1.0",
+    "sha256": "794f48ba8a88b49dfa2d39646178438fa7a716168293d0a8c2433caa792abbd0"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/mechanical_sounds__mechanical2.wav",
+    "original": "Originals/mechanical-sounds/mechanical2.wav",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.6037,
+    "author": "BMacZero",
+    "source": "https://opengameart.org/content/mechanical-sounds",
+    "license": "CC0-1.0",
+    "sha256": "d5c661f04f2758fb0b152dc73731a6ec30f48e9d2871bf6ef77c5f7ae0946a28"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/mechanical_sounds__rattle1.wav",
+    "original": "Originals/mechanical-sounds/rattle1.wav",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.7779,
+    "author": "BMacZero",
+    "source": "https://opengameart.org/content/mechanical-sounds",
+    "license": "CC0-1.0",
+    "sha256": "70609fa77a63f5fe55702eb4dfa0996ff189bb36ef50fe78e784856ded841be6"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/mechanical_sounds__squeakyclick1.wav",
+    "original": "Originals/mechanical-sounds/squeakyclick1.wav",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.4064,
+    "author": "BMacZero",
+    "source": "https://opengameart.org/content/mechanical-sounds",
+    "license": "CC0-1.0",
+    "sha256": "8f231ff97e99d5f184526b2743917171385bf9568c84ba0a9518ee70deb83f0e"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/mechanical_sounds__squeakyclick2.wav",
+    "original": "Originals/mechanical-sounds/squeakyclick2.wav",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.5457,
+    "author": "BMacZero",
+    "source": "https://opengameart.org/content/mechanical-sounds",
+    "license": "CC0-1.0",
+    "sha256": "e3431b31a418871727258d58ebdb6bca52c9cf71e1cc81013a8ce31a6d8303a1"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/mechanical_sounds__typewriter.wav",
+    "original": "Originals/mechanical-sounds/typewriter.wav",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.1167,
+    "author": "BMacZero",
+    "source": "https://opengameart.org/content/mechanical-sounds",
+    "license": "CC0-1.0",
+    "sha256": "204b136e714234822951278e6d0ccb15a4c8fd7e3ca9541952b1e9b36d130c1c"
+  },
+  {
+    "file": "Unreal_WAV/07_Extras/sci_fi_sounds__computerNoise_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/computerNoise_000.ogg",
+    "group": "07_Extras",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "16f68e72842986e8ed7f9181783b8cd348af0ee5b564ec3f6409c4bc3cb5ec0d"
+  },
+  {
+    "file": "Unreal_WAV/07_Extras/sci_fi_sounds__computerNoise_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/computerNoise_001.ogg",
+    "group": "07_Extras",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "6f6c8a742751baf9997ee88419325a8a8de432e597a0269d956657237608b86f"
+  },
+  {
+    "file": "Unreal_WAV/07_Extras/sci_fi_sounds__computerNoise_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/computerNoise_002.ogg",
+    "group": "07_Extras",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "9b3a007afb91ed06617c6723badc634a7130c0cf590a9a384cdea9b7092c14b0"
+  },
+  {
+    "file": "Unreal_WAV/07_Extras/sci_fi_sounds__computerNoise_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/computerNoise_003.ogg",
+    "group": "07_Extras",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "53cf0bde5625177980b9c0cddb41d82f651b1f8b55a7aea79142409489c455d7"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/sci_fi_sounds__doorClose_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/doorClose_000.ogg",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.5316,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "d52ee13f69f25dbe47678d3dcf50c2241d345bff90af4d12679b6692adeb862f"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/sci_fi_sounds__doorClose_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/doorClose_001.ogg",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.5286,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "123addccc14dea3fd4a4a400a365611fb11183b2aca612cd577a9c28e98b21fe"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/sci_fi_sounds__doorClose_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/doorClose_002.ogg",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.5326,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "75b76bd97310294ca5040f52aed93d6d55efd1a75ba904a9204637e4c4fba9ae"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/sci_fi_sounds__doorOpen_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/doorOpen_000.ogg",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.5316,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "e4a558f1415a9f9bf15ae3ac3fba543e57fb6f5cfdf887644e8fb16799407879"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/sci_fi_sounds__doorOpen_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/doorOpen_001.ogg",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.5286,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "7b07db85d6a0c845d3201e5193027581da0373b294724a0f28819385d62c9590"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/sci_fi_sounds__doorOpen_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/doorOpen_002.ogg",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.5326,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "52d129105433537aac28b114d18188eb85e672afe8d4b3d15338205a0c7e022b"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__engineCircular_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/engineCircular_000.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "89b4ca1df53c456e38c9448afc772803b0b43147b32806bc5d1cec9d7cfdb396"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__engineCircular_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/engineCircular_001.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "8eaad3f1b4f936435f20677744dd2bc29318a93ffa00e70671ac14d025975e6b"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__engineCircular_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/engineCircular_002.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "9bda95224f0864f2031f800d383df3a01ca1477b061802b82e156504b7719ed2"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__engineCircular_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/engineCircular_003.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "e467875adb3361f5f2a4708fbb26b21468e7958ffec8bb4665f78297a58dc33e"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__engineCircular_004.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/engineCircular_004.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "a5477d3f8c767a4e3625ed62311e4ef20201c4b0ef89b5a74b76859137757a16"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/sci_fi_sounds__explosionCrunch_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/explosionCrunch_000.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 0.7775,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "86db0840ac8146a4809a0cd8f114756ec54b99b002efee52a53ce6a05f6cffa7"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/sci_fi_sounds__explosionCrunch_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/explosionCrunch_001.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 1.3568,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "741a5be6ce10a6633841088ae0e44010040f0fef27bc6b8a1377d84649f75676"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/sci_fi_sounds__explosionCrunch_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/explosionCrunch_002.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 1.2558,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "0697995cf5470488e3e859467e9380139771653bbdf0d331b0bd34c5662c4f3f"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/sci_fi_sounds__explosionCrunch_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/explosionCrunch_003.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 1.5534,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "8b7ef69f86c27143bc7bb2261e8fd7889b99d9a7269293f9049b7656d9c6cfc3"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/sci_fi_sounds__explosionCrunch_004.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/explosionCrunch_004.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 1.9801,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "d8172a1d17380ed7e13951d19747214e434991ee477854f7bc41b9a3baae882c"
+  },
+  {
+    "file": "Unreal_WAV/07_Extras/sci_fi_sounds__forceField_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/forceField_000.ogg",
+    "group": "07_Extras",
+    "duration_seconds": 0.954,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "63e08f323525d09166036bc267e3e7c26cbefbba383888f53ec3ff7b8f82047c"
+  },
+  {
+    "file": "Unreal_WAV/07_Extras/sci_fi_sounds__forceField_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/forceField_001.ogg",
+    "group": "07_Extras",
+    "duration_seconds": 0.9534,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "7334fe83ce6224ffc0a031c41851ebfebc03ae29e50b918d797a857b35897cc4"
+  },
+  {
+    "file": "Unreal_WAV/07_Extras/sci_fi_sounds__forceField_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/forceField_002.ogg",
+    "group": "07_Extras",
+    "duration_seconds": 0.9551,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "b17a319252ea79928152f3476bee0332e1cee3317ae9697c915897908ffae37b"
+  },
+  {
+    "file": "Unreal_WAV/07_Extras/sci_fi_sounds__forceField_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/forceField_003.ogg",
+    "group": "07_Extras",
+    "duration_seconds": 0.956,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "cc0aca1f3e94048747167e585329d2e468a115ec9e6c4bd1bc6ae8fd8fd7e866"
+  },
+  {
+    "file": "Unreal_WAV/07_Extras/sci_fi_sounds__forceField_004.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/forceField_004.ogg",
+    "group": "07_Extras",
+    "duration_seconds": 0.9545,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "4fd1ea59e4fbabb89a6cf4b4543547878f3658a4acb3e2461c5a9a76b5eee33a"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/sci_fi_sounds__impactMetal_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/impactMetal_000.ogg",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.6349,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "76223cb66b0430e79e543bfd7da931e1eb9bf32ff426c50e2adec4bb20b6a024"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/sci_fi_sounds__impactMetal_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/impactMetal_001.ogg",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.6876,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "956e5ea9a1241a8c4621d060171e05e27e358928502041827c776432368e1e2b"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/sci_fi_sounds__impactMetal_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/impactMetal_002.ogg",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.4711,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "d38fc491954fb624834a8ed974fd705294076e874b28f71e7327f5c1444aaaa9"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/sci_fi_sounds__impactMetal_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/impactMetal_003.ogg",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.7768,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "b01bfb4d77dd01db67ecf8340e2c571156a1f0cecbbb2c4f49252734c2c52c4c"
+  },
+  {
+    "file": "Unreal_WAV/06_Mechanical/sci_fi_sounds__impactMetal_004.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/impactMetal_004.ogg",
+    "group": "06_Mechanical",
+    "duration_seconds": 0.3895,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "226aa99f8e51fb6cebec62ac315791c38bfa128bfdf02dcd081807a6fe2bfa36"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserLarge_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserLarge_000.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.6766,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "ac226e6186de2cf0af2845b26983a2cd19dc55cfeb68cbec6b1214509dfc1fc3"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserLarge_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserLarge_001.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.721,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "1c3dcf540a4492e38ebfaab252c98ebb4b42712902386d14cacad08079da330c"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserLarge_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserLarge_002.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.7436,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "7c1dce57350c7512eecf8beb36a642596db0133d8fbda31b57965347e6278516"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserLarge_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserLarge_003.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.7158,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "8b6c3cd02b66e8ac36987937ef0a7597e20ad4c3a86aa560dfc39fba81a8c994"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserLarge_004.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserLarge_004.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.6932,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "2bab17b39eaca15e5ea8ab7fd69c3fac76c15e3045842c0f26137271923f3570"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserRetro_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserRetro_000.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.2354,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "e4be4584740734c07e7d6cc69cc0b606ab7ab869d3cba5087cd3d1b1a0a697fc"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserRetro_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserRetro_001.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.2355,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "7e3eb3ab2bd8592409049086e0b4ba0a4a19572da85d879a777874ea9ce5a67e"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserRetro_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserRetro_002.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.2551,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "5743d594cae2c16da50fa45944a1c46f5197473fb1f99736b4fbb24a196f10fd"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserRetro_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserRetro_003.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.2548,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "034ae954c7e21c5ad17d1a4b27b06c189361242fcf691a56609ced2ac535f1ed"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserRetro_004.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserRetro_004.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.2786,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "bb44072156893fdaf7ee1a85330582e008b095976e70d4e7e068a10fa9ed5dac"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserSmall_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserSmall_000.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.2363,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "c6f01817bede59db8255df93ed22c14e87cfe0f18ca6758ca0ded40373be0537"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserSmall_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserSmall_001.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.2445,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "d706d5197b82fb3571090f768183cf0d9007df9861d98eb1b15e9a78f0a64520"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserSmall_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserSmall_002.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.3443,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "13dd2ba0b1e54db575b11fca2b66df05f324760f17fceafe380569460a199ab9"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserSmall_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserSmall_003.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.2975,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "4aa59085d7cdaa2c50c1b2178ccaf193d5c40385524e4d000107c027e4936e34"
+  },
+  {
+    "file": "Unreal_WAV/05_Energy_Cannon/sci_fi_sounds__laserSmall_004.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/laserSmall_004.ogg",
+    "group": "05_Energy_Cannon",
+    "duration_seconds": 0.4114,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "4796ff6fcb90328bde2258579e91fbdd96a93f77e5a6d9f918484ca439d98c9d"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/sci_fi_sounds__lowFrequency_explosion_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/lowFrequency_explosion_000.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 2.0001,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "fc6ad3334e5b11cd47bb1e769ef89e6e59b83d26529be15259167103c7c63355"
+  },
+  {
+    "file": "Unreal_WAV/02_Missile_Explosions/sci_fi_sounds__lowFrequency_explosion_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/lowFrequency_explosion_001.ogg",
+    "group": "02_Missile_Explosions",
+    "duration_seconds": 1.0001,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "4907e3355bec63807050409f7aa07ad9a9b9f3d678d4eddc3bbc61f79e3c3d03"
+  },
+  {
+    "file": "Unreal_WAV/07_Extras/sci_fi_sounds__slime_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/slime_000.ogg",
+    "group": "07_Extras",
+    "duration_seconds": 0.5,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "f7ae98f5e1cc6ac79b757e7023e365cffdc3d9150b58baa232d72083c9408d20"
+  },
+  {
+    "file": "Unreal_WAV/07_Extras/sci_fi_sounds__slime_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/slime_001.ogg",
+    "group": "07_Extras",
+    "duration_seconds": 4.7099,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "7334985e63e04b34a32b40936ae5b6f04f3c16158dcba050f8ce437387e7b2b0"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineLarge_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineLarge_000.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "77bc29ecb27438783b2f2cce16d34eedc9ca67571b4d9c120db069cb344c0a9e"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineLarge_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineLarge_001.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "c6b211f661172841553fb858f5963f54942586d11e41f3c9138607eebcc0c8f8"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineLarge_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineLarge_002.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "0f0246d3d37d5491ea65df256e098c5284e1f29e909fffe234bc205343e047d9"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineLarge_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineLarge_003.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "01f965c2ec189dc16fc58a3b10a20abd1471bfb6c3d2accc03f0773b8eb6d015"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineLarge_004.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineLarge_004.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "29624e3e071073b5e20dde82346975baedee190a90d6d21f39d19b223f7ba0d6"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineLow_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineLow_000.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "c89044227899e71b1217c88f0e7e164e4bb189cc85c8be2dfa918a3a83f725ca"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineLow_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineLow_001.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "bef440b5e9a16eb200c31db97f355c67515fed11d878a18cdb40dfea0bd0016c"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineLow_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineLow_002.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "10abbeb4a872cd0a530bc29a9ea920707769d71ae0cee566f401a4f0dc2261cd"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineLow_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineLow_003.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "f012fb765723214fc2782bb9ec95160d2c8b780e94d81d88db3ab915b322cddd"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineLow_004.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineLow_004.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "cf88c1a80bff7fc61da2e155470324c99bfca8eb158b912e9dbae3e12a9ec28a"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineSmall_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineSmall_000.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "0e101840a51764447e1d05d07a17a0edc4661f436ed1143dc231ae4583ae1376"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineSmall_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineSmall_001.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "2868d51fe167bc1adebc6a13de44ab3847959d7192f9998551db174c49088d13"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineSmall_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineSmall_002.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "34f6f0fe43c1b001d548d4a267c59b6133eb442acd37b8a353940cbc04469c7a"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineSmall_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineSmall_003.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "c60a7e1cb28a3a44c3776fe5dd551084a9c621337ba171dca4f36f799e2f889e"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngineSmall_004.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngineSmall_004.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "2193fecbd1917ce9f68d09219cf597a7d5dfdb5fa587b956ef142340c711428f"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngine_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngine_000.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "7090ec3987ceb5d8c564ae37a103afcd64b370b75f2f691757820c6a0fd0542f"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngine_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngine_001.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "976b7747b1331827784a745c7dc898d91e1f28494b66a4938ffa97a3357d75ae"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngine_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngine_002.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0001,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "6cfafcfc5757a7185b7578ad0f6d2e68a8e5a1dba9f1c2b549fadff9bf2733df"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__spaceEngine_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/spaceEngine_003.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0001,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "75addc1119414f849db0bff5915f17f7874eabbec5415fc5ecb60bf188d94c21"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__thrusterFire_000.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/thrusterFire_000.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "0316f9cadbe0a687fb99872d197d2b27733a73b3f43af900905efbd47e1f955f"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__thrusterFire_001.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/thrusterFire_001.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "9b617e5fcd773d8106e9070c683334cfdeaee6b527612af810ca60785d6346dc"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__thrusterFire_002.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/thrusterFire_002.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "d774dd78aa8e974d752c0bee89d2fe65d1ec049095bf7841bda9c760fb6a5271"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__thrusterFire_003.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/thrusterFire_003.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "623ef832db3e51fb3b875d25d5ea835409617464ca6696242bb5c105a99d364e"
+  },
+  {
+    "file": "Unreal_WAV/04_Movement/sci_fi_sounds__thrusterFire_004.wav",
+    "original": "Originals/sci-fi-sounds/extracted/Audio/thrusterFire_004.ogg",
+    "group": "04_Movement",
+    "duration_seconds": 5.0,
+    "author": "Kenney",
+    "source": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "sha256": "4ee47d8a66bf4b2d5fce7d9c2430c6939bf11810093fba7cbb733e5569eb943c"
+  }
+]

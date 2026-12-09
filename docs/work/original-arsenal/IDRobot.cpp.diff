@@ -1,0 +1,460 @@
+--- IDRobot.cpp before
+
++++ IDRobot.cpp after
+
+@@ -1,4 +1,5 @@
+
+ #include "IDRobot.h"
++#include "IDWeaponProjectile.h"
+ #include "IDGameMode.h"
+ #include "IDGameState.h"
+ #include "AIController.h"
+@@ -6,6 +7,9 @@
+
+ #include "Components/CapsuleComponent.h"
+ #include "Components/InputComponent.h"
+ #include "Components/StaticMeshComponent.h"
++#include "Components/SkeletalMeshComponent.h"
++#include "Engine/StaticMesh.h"
++#include "Engine/SkeletalMesh.h"
+ #include "DrawDebugHelpers.h"
+ #include "Engine/World.h"
+ #include "EngineUtils.h"
+@@ -45,8 +49,24 @@
+
+     static ConstructorHelpers::FObjectFinder<UMaterialInterface> Paint(TEXT("/Game/Materials/M_Mech.M_Mech"));
+     if (Paint.Succeeded()) { Body->SetMaterial(0, Paint.Object); Weapon->SetMaterial(0, Paint.Object); }
+ 
+-    // Original industrial frames: an offset keel, a runner, a forge and a crown.
+-    // All dimensions are authored here; no third-party robot geometry is used.
++    ImportedModel = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ImportedRobotModel"));
++    ImportedModel->SetupAttachment(RootComponent);
++    ImportedModel->SetCollisionEnabled(ECollisionEnabled::NoCollision);
++    ImportedModel->SetCanEverAffectNavigation(false);
++    GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
++    GetMesh()->SetCanEverAffectNavigation(false);
++    ImportedStaticMeshes.SetNum(4);
++    ImportedSkeletalMeshes.SetNum(4);
++    static ConstructorHelpers::FObjectFinder<UStaticMesh> Scorpion(TEXT("/Game/Models/wr_scorpion/Robot_wr_scorpion.Robot_wr_scorpion"));
++    static ConstructorHelpers::FObjectFinder<USkeletalMesh> Hawk(TEXT("/Game/Models/wr_hawk/Robot_wr_hawk.Robot_wr_hawk"));
++    static ConstructorHelpers::FObjectFinder<USkeletalMesh> Fenrir(TEXT("/Game/Models/cryptic_fenrir_rig/Robot_cryptic_fenrir_rig.Robot_cryptic_fenrir_rig"));
++    static ConstructorHelpers::FObjectFinder<UStaticMesh> Kid(TEXT("/Game/Models/wr_titans_kid/Robot_wr_titans_kid.Robot_wr_titans_kid"));
++    ImportedStaticMeshes[0] = Scorpion.Object;
++    ImportedSkeletalMeshes[1] = Hawk.Object;
++    ImportedSkeletalMeshes[2] = Fenrir.Object;
++    ImportedStaticMeshes[3] = Kid.Object;
++
++    // Keep the original frames as a fallback if an imported asset is unavailable.
+     for (int32 Frame = 0; Frame < 4; ++Frame)
+     {
+         auto Part = [&](const TCHAR* Label, FVector Position, FVector Size, FRotator Rotation, bool bRound, bool bAccent)
+@@ -135,7 +155,7 @@
+
+ }
+ void AIDRobot::OnRep_Appearance()
+ {
+-    GetCharacterMovement()->MaxWalkSpeed = GetStats(LoadoutIndex).Speed * 1.05f;
++    OnRep_MovementEffects();
+     const int32 Frame = bTitan ? 3 : FMath::Clamp(LoadoutIndex, 0, 2);
+     const FVector HullSizes[] = {FVector(.9f,1.05f,.85f), FVector(.95f,.65f,.55f), FVector(1.05f,1.15f,.9f), FVector(1.2f,1.25f,1.05f)};
+     Body->SetRelativeLocation(FVector(0,0,Frame == 1 ? 28 : 40));
+@@ -143,9 +163,18 @@
+
+     Body->SetRelativeRotation(FRotator(Frame == 1 ? -15 : -8,0,0));
+     Weapon->SetRelativeLocation(FVector(62, Frame == 0 ? 48 : 0, Frame == 1 ? 20 : 52));
+     Weapon->SetRelativeScale3D(Frame == 2 ? FVector(1.45f,.58f,.5f) : Frame == 1 ? FVector(1.05f,.25f,.22f) : FVector(1.3f,.38f,.32f));
++    const FIDWeaponDefinition& Gun = GetWeaponDefinition();
++    if (UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, *Gun.MeshPath))
++    {
++        Weapon->SetStaticMesh(Mesh);
++        Weapon->SetRelativeScale3D(FVector::OneVector);
++    }
++    const bool bImported = ApplyImportedAppearance(Frame);
++    Body->SetHiddenInGame(bImported);
++    Weapon->SetHiddenInGame(false);
+     const FName FrameTag(*FString::FromInt(Frame));
+     for (UStaticMeshComponent* Part : VisualParts)
+-        Part->SetHiddenInGame(!Part->ComponentHasTag(FrameTag));
++        Part->SetHiddenInGame(bImported || !Part->ComponentHasTag(FrameTag));
+ 
+     if (VisualPaint.Num() == 0 && HasActorBegunPlay())
+     {
+@@ -153,6 +182,7 @@
+
+             VisualPaint.Add(UMaterialInstanceDynamic::Create(Body->GetMaterial(0), this));
+         Body->SetMaterial(0, VisualPaint[0]);
+         Weapon->SetMaterial(0, VisualPaint[0]);
++        Weapon->SetMaterial(1, VisualPaint[1]);
+         for (UStaticMeshComponent* Part : VisualParts)
+             Part->SetMaterial(0, VisualPaint[Part->ComponentHasTag(TEXT("Accent")) ? 1 : 0]);
+     }
+@@ -163,7 +193,41 @@
+
+         VisualPaint[1]->SetVectorParameterValue(TEXT("BodyTint"), TeamId == 0 ? FLinearColor(.08f,.8f,1.f) : FLinearColor(1.f,.28f,.06f));
+     }
+ }
+-void AIDRobot::SetBot(bool Value) { if (HasAuthority()) bBot = Value; }
++bool AIDRobot::ApplyImportedAppearance(int32 Frame)
++{
++    UStaticMesh* Static = ImportedStaticMeshes.IsValidIndex(Frame) ? ImportedStaticMeshes[Frame].Get() : nullptr;
++    USkeletalMesh* Skeletal = ImportedSkeletalMeshes.IsValidIndex(Frame) ? ImportedSkeletalMeshes[Frame].Get() : nullptr;
++    ImportedModel->SetHiddenInGame(!Static);
++    GetMesh()->SetHiddenInGame(!Skeletal);
++    ImportedModel->SetStaticMesh(Static);
++    GetMesh()->SetSkeletalMesh(Skeletal);
++    if (!Static && !Skeletal) return false;
++
++    // Source models have different units and pivots. Fit the visible geometry
++    // to the existing capsule floor without changing gameplay collision or stats.
++    USceneComponent* Visual = Static ? static_cast<USceneComponent*>(ImportedModel) : GetMesh();
++    const FRotator Rotation(0.f, -90.f, 0.f);
++    const FBox SourceBounds = (Static ? Static->GetBounds() : Skeletal->GetBounds()).GetBox();
++    const FBox Bounds = SourceBounds.TransformBy(FTransform(Rotation));
++    const float Scale = (Frame == 3 ? 330.f : 260.f) / FMath::Max(Bounds.GetSize().Z, 1.f);
++    const FVector Center = Bounds.GetCenter();
++    Visual->SetRelativeRotation(Rotation);
++    Visual->SetRelativeScale3D(FVector(Scale));
++    Visual->SetRelativeLocation(FVector(-Center.X * Scale, -Center.Y * Scale,
++        -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight() - Bounds.Min.Z * Scale));
++    return true;
++}
++void AIDRobot::SetBot(bool Value)
++{
++    if (!HasAuthority()) return;
++    bBot = Value;
++    if (bBot)
++    {
++        WeaponIndex = FMath::Clamp(LoadoutIndex, 0, 2) * IDWeaponCatalog::FamilyCount + GetUniqueID() % IDWeaponCatalog::FamilyCount;
++        Ammo = GetWeaponDefinition().Magazine;
++        OnRep_Appearance();
++    }
++}
+ void AIDRobot::SetMoveInput(FVector2D Value) { MoveInput = Value.ContainsNaN() ? FVector2D::ZeroVector : Value / FMath::Max(1.0, Value.Size()); }
+ void AIDRobot::SetLookInput(FVector2D Value) { AddControllerYawInput(Value.X); AddControllerPitchInput(Value.Y); }
+ bool AIDRobot::CanAct() const
+@@ -174,10 +238,13 @@
+
+ void AIDRobot::ActivateTitan() { ServerTitan(); }
+ void AIDRobot::ServerTitan_Implementation()
+ {
+-    if (!CanAct() || bTitan || TitanCharge < 100.f) return;
++    if (!CanAct() || EMPRemaining > 0.f || bTitan || TitanCharge < 100.f) return;
+     const float HealthRatio = Health / MaxHealth, ShieldRatio = Shield / MaxShield;
+     TitanCharge = 0.f;
+     bTitan = true;
++    WeaponIndex = IDWeaponCatalog::Default(true);
++    Ammo = GetWeaponDefinition().Magazine;
++    ReloadRemaining = 0.f;
+     LoadoutIndex = 3;
+     const FIDRobotStats Stats = GetStats(3);
+     MaxHealth = Stats.Health; MaxShield = Stats.Shield;
+@@ -194,21 +261,33 @@
+
+ void AIDRobot::CycleWeapon() { ServerCycleWeapon(); }
+ void AIDRobot::ReloadWeapon() { ServerReloadWeapon(); }
+ void AIDRobot::ActivateModule() { ServerModule(); }
++const FIDWeaponDefinition& AIDRobot::GetWeaponDefinition() const { return IDWeaponCatalog::Get(WeaponIndex); }
++UStaticMesh* AIDRobot::GetWeaponMesh() const { return Weapon->GetStaticMesh(); }
++void AIDRobot::EquipWeapon(int32 Id) { ServerEquipWeapon(Id); }
++void AIDRobot::ServerEquipWeapon_Implementation(int32 Id)
++{
++    if (!CanAct() || ReloadRemaining > 0.f || !IDWeaponCatalog::CanEquip(Id, bTitan) || Id == WeaponIndex) return;
++    WeaponIndex = Id;
++    Ammo = 0;
++    ReloadRemaining = GetWeaponDefinition().Reload;
++    FireTimer = 0.f;
++    ConsecutiveFire = 0.f;
++    OnRep_Appearance();
++    ForceNetUpdate();
++}
+ void AIDRobot::ServerCycleWeapon_Implementation()
+ {
+-    if (!CanAct() || ReloadRemaining > 0.f || FireTimer > 0.f) return;
+-    WeaponIndex = (WeaponIndex + 1) % 3;
+-    Ammo = 0;
+-    ReloadRemaining = 2.5f;
++    ServerEquipWeapon_Implementation(IDWeaponCatalog::Next(WeaponIndex, bTitan));
+ }
+ void AIDRobot::ServerReloadWeapon_Implementation()
+ {
+-    if (!CanAct() || ReloadRemaining > 0.f || Ammo >= MagazineSize(WeaponIndex)) return;
+-    ReloadRemaining = WeaponIndex == 1 ? 2.f : 2.8f;
++    if (!CanAct() || ReloadRemaining > 0.f || Ammo >= GetWeaponDefinition().Magazine) return;
++    ReloadRemaining = GetWeaponDefinition().Reload;
++    ConsecutiveFire = 0.f;
+ }
+ void AIDRobot::ServerModule_Implementation()
+ {
+-    if (!CanAct() || ModuleCooldown > 0.f) return;
++    if (!CanAct() || EMPRemaining > 0.f || ModuleCooldown > 0.f) return;
+     ModuleCooldown = 30.f;
+     Shield = FMath::Min(MaxShield, Shield + MaxShield * .5f);
+     SuppressionRemaining = 0.f;
+@@ -220,7 +299,7 @@
+
+ void AIDRobot::ServerSetFire_Implementation(bool Value) { bFiring = Value && CanAct(); }
+ void AIDRobot::ServerAbility_Implementation()
+ {
+-    if (!CanAct() || AbilityCooldown > 0.f) return;
++    if (!CanAct() || EMPRemaining > 0.f || AbilityCooldown > 0.f) return;
+     AbilityCooldown = bTitan ? 20.f : 12.f;
+     if (LoadoutIndex == 1) LaunchCharacter(GetActorForwardVector() * 1600.f + FVector(0.f, 0.f, 120.f), true, true);
+     else if (LoadoutIndex == 0) Health = FMath::Min(MaxHealth, Health + MaxHealth * .25f);
+@@ -228,7 +307,7 @@
+
+ }
+ void AIDRobot::ServerOrbital_Implementation()
+ {
+-    if (!CanAct() || OrbitalCharge < 100.f) return;
++    if (!CanAct() || EMPRemaining > 0.f || OrbitalCharge < 100.f) return;
+     OrbitalCharge = 0.f;
+     FVector Eye; FRotator Aim;
+     if (Controller) Controller->GetPlayerViewPoint(Eye, Aim);
+@@ -247,46 +326,154 @@
+
+                 UGameplayStatics::ApplyDamage(*It, 700.f, Controller, this, UDamageType::StaticClass());
+         }
+ }
++void AIDRobot::OnRep_MovementEffects()
++{
++    GetCharacterMovement()->MaxWalkSpeed = RootRemaining > 0.f ? 0.f : GetStats(LoadoutIndex).Speed * 1.05f * (SlowRemaining > 0.f ? .55f : 1.f);
++}
++float AIDRobot::DealWeaponDamage(AIDRobot* Enemy, float Damage, bool bBypass)
++{
++    if (!Enemy || Enemy->TeamId == TeamId || !Enemy->IsAlive()) return 0.f;
++    const float Barrier = Enemy->Shield;
++    if (bBypass) Enemy->Shield = 0.f;
++    const float Dealt = UGameplayStatics::ApplyDamage(Enemy, Damage, Controller, this, UDamageType::StaticClass());
++    if (bBypass && Enemy->IsAlive()) Enemy->Shield = Barrier;
++    OrbitalCharge = FMath::Min(100.f, OrbitalCharge + Dealt * .025f);
++    if (!bTitan) TitanCharge = FMath::Min(100.f, TitanCharge + Dealt * .015f);
++    return Dealt;
++}
++void AIDRobot::ApplyWeaponEffect(const FIDWeaponDefinition& Gun, AIDRobot* Enemy)
++{
++    const float Duration = Gun.EffectDuration;
++    switch (Gun.Effect)
++    {
++    case EIDWeaponEffect::Burn:
++    case EIDWeaponEffect::Corrosion:
++    {
++        // One damage-over-time channel per source; refresh instead of unbounded stacking.
++        FDamageOverTime* Existing = Enemy->DamageOverTime.FindByPredicate([this](const FDamageOverTime& D) { return D.Source.Get() == this; });
++        const FDamageOverTime DOT{Duration, Gun.Damage * .18f, Gun.Effect == EIDWeaponEffect::Corrosion, this};
++        if (Existing) *Existing = DOT; else Enemy->DamageOverTime.Add(DOT);
++        break;
++    }
++    case EIDWeaponEffect::Freeze: Enemy->SlowRemaining = FMath::Max(Enemy->SlowRemaining, Duration); break;
++    case EIDWeaponEffect::EMP: Enemy->EMPRemaining = FMath::Max(Enemy->EMPRemaining, Duration); break;
++    case EIDWeaponEffect::Suppression: Enemy->SuppressionRemaining = FMath::Max(Enemy->SuppressionRemaining, Duration); break;
++    case EIDWeaponEffect::Root: Enemy->RootRemaining = FMath::Max(Enemy->RootRemaining, Duration); break;
++    case EIDWeaponEffect::Gravity:
++        Enemy->SlowRemaining = FMath::Max(Enemy->SlowRemaining, Duration);
++        Enemy->LaunchCharacter((GetActorLocation() - Enemy->GetActorLocation()).GetSafeNormal2D() * 250.f, false, false);
++        break;
++    case EIDWeaponEffect::Disrupt:
++        Enemy->AbilityCooldown = FMath::Max(Enemy->AbilityCooldown, Duration);
++        Enemy->ModuleCooldown = FMath::Max(Enemy->ModuleCooldown, Duration);
++        break;
++    default: break;
++    }
++    Enemy->OnRep_MovementEffects();
++}
++void AIDRobot::ResolveWeaponImpact(const FIDWeaponDefinition& Gun, AIDRobot* DirectTarget, FVector Point)
++{
++    if (!HasAuthority()) return;
++    auto Hit = [&](AIDRobot* Enemy, float Scale)
++    {
++        const float Dealt = DealWeaponDamage(Enemy, Gun.Damage * Scale, Gun.Effect == EIDWeaponEffect::ShieldBreak || Gun.Effect == EIDWeaponEffect::Corrosion);
++        if (Dealt > 0.f && Enemy->IsAlive()) ApplyWeaponEffect(Gun, Enemy);
++        if (Gun.Effect == EIDWeaponEffect::Drain && IsAlive()) Health = FMath::Min(MaxHealth, Health + Dealt * .3f);
++    };
++    if (Gun.SplashRadius <= 0.f) { if (DirectTarget) Hit(DirectTarget, 1.f); return; }
++    MulticastShot(Point, Point + FVector(0,0,Gun.SplashRadius));
++    for (TActorIterator<AIDRobot> It(GetWorld()); It; ++It)
++    {
++        if (It->TeamId == TeamId || !It->IsAlive()) continue;
++        const float Distance = FVector::Dist(Point, It->GetActorLocation());
++        if (Distance > Gun.SplashRadius) continue;
++        FHitResult Cover;
++        FCollisionQueryParams Query(SCENE_QUERY_STAT(ArsenalBlast), false, this);
++        if (GetWorld()->LineTraceSingleByChannel(Cover, Point, It->GetActorLocation(), ECC_Visibility, Query) && Cover.GetActor() != *It) continue;
++        Hit(*It, FMath::Lerp(1.f, .3f, Distance / Gun.SplashRadius));
++    }
++}
+ void AIDRobot::FireWeapon()
+ {
+     if (!ConsumeRound(Ammo, ReloadRemaining)) return;
+-    const FIDRobotStats Stats = GetStats(LoadoutIndex);
++    FIDWeaponDefinition Gun = GetWeaponDefinition();
++    Gun.Damage *= SuppressionRemaining > 0.f ? .75f : 1.f;
++    if (Gun.Family == 29) Gun.Damage *= 1.f + FMath::Min(ConsecutiveFire, 3.f) * .12f;
+     FVector Eye; FRotator Aim;
+     if (Controller) Controller->GetPlayerViewPoint(Eye, Aim);
+-    else { Eye = GetActorLocation() + FVector(0.f,0.f,60.f); Aim = GetActorRotation(); }
+-    if (bBot && Target.IsValid()) { Eye = GetActorLocation() + FVector(0.f,0.f,60.f); Aim = (Target->GetActorLocation() - Eye).Rotation(); }
+-    const FVector Muzzle = Weapon->GetComponentLocation() + GetActorForwardVector() * 110.f;
+-    const int32 Pellets = WeaponIndex == 2 ? 6 : 1;
+-    const float Range = WeaponIndex == 2 ? FMath::Min(Stats.Range, 3000.f) : Stats.Range;
+-    const float DamageScale = WeaponIndex == 0 ? 2.4f : WeaponIndex == 1 ? .45f : .55f;
+-    for (int32 Pellet = 0; Pellet < Pellets; ++Pellet)
+-    {
+-        const FVector Direction = WeaponIndex == 2 ? FMath::VRandCone(Aim.Vector(), FMath::DegreesToRadians(5.f)) : Aim.Vector();
+-        FCollisionQueryParams Params(SCENE_QUERY_STAT(RobotFire), false, this);
++    else { Eye = GetActorLocation() + FVector(0,0,60); Aim = GetActorRotation(); }
++    if (bBot && Target.IsValid()) { Eye = GetActorLocation() + FVector(0,0,60); Aim = (Target->GetActorLocation() - Eye).Rotation(); }
++    const FBoxSphereBounds Bounds = Weapon->GetStaticMesh()->GetBounds();
++    const FVector Muzzle = Weapon->GetComponentTransform().TransformPosition(FVector(Bounds.Origin.X + Bounds.BoxExtent.X + 5.f, 0, 0));
++    for (int32 Pellet = 0; Pellet < Gun.Pellets; ++Pellet)
++    {
++        const FVector Direction = FMath::VRandCone(Aim.Vector(), FMath::DegreesToRadians(Gun.SpreadDegrees));
++        FCollisionQueryParams Query(SCENE_QUERY_STAT(ArsenalAim), false, this);
+         FHitResult AimHit;
+-        FVector End = Eye + Direction * Range;
+-        if (GetWorld()->LineTraceSingleByChannel(AimHit, Eye, End, ECC_Visibility, Params)) End = AimHit.ImpactPoint;
+-        FHitResult Hit;
+-        if (GetWorld()->LineTraceSingleByChannel(Hit, Muzzle, End + Direction * 10.f, ECC_Visibility, Params))
++        FVector End = Eye + Direction * Gun.Range;
++        if (GetWorld()->LineTraceSingleByChannel(AimHit, Eye, End, ECC_Visibility, Query)) End = AimHit.ImpactPoint;
++        if (Gun.Delivery == EIDWeaponDelivery::Projectile || Gun.Delivery == EIDWeaponDelivery::Guided || Gun.Delivery == EIDWeaponDelivery::Artillery)
+         {
+-            End = Hit.ImpactPoint;
+-            AIDRobot* Enemy = Cast<AIDRobot>(Hit.GetActor());
+-            if (Enemy && Enemy->TeamId != TeamId && Enemy->IsAlive())
++            AIDRobot* Lock = nullptr;
++            if (Gun.Delivery == EIDWeaponDelivery::Guided)
+             {
+-                const float Damage = Stats.Damage * DamageScale * 1.05f * (SuppressionRemaining > 0.f ? .75f : 1.f);
+-                const float Dealt = UGameplayStatics::ApplyDamage(Enemy, Damage, Controller, this, UDamageType::StaticClass());
+-                if (WeaponIndex == 1 && Dealt > 0.f && Enemy->IsAlive()) Enemy->SuppressionRemaining = 2.f;
+-                OrbitalCharge = FMath::Min(100.f, OrbitalCharge + Dealt * .025f);
+-                if (!bTitan) TitanCharge = FMath::Min(100.f, TitanCharge + Dealt * .015f);
++                float Best = .965f;
++                for (TActorIterator<AIDRobot> It(GetWorld()); It; ++It)
++                {
++                    const FVector Delta = It->GetActorLocation() - Muzzle;
++                    const float Dot = FVector::DotProduct(Delta.GetSafeNormal(), Aim.Vector());
++                    if (It->TeamId == TeamId || !It->IsAlive() || Delta.SizeSquared() > FMath::Square(Gun.Range) || Dot <= Best) continue;
++                    FHitResult Sight;
++                    if (GetWorld()->LineTraceSingleByChannel(Sight, Muzzle, It->GetActorLocation(), ECC_Visibility, Query) && Sight.GetActor() != *It) continue;
++                    Lock = *It; Best = Dot;
++                }
+             }
++            FActorSpawnParameters Spawn; Spawn.Owner = this; Spawn.Instigator = this;
++            Spawn.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
++            if (AIDWeaponProjectile* Projectile = GetWorld()->SpawnActor<AIDWeaponProjectile>(Muzzle, (End - Muzzle).Rotation(), Spawn))
++                Projectile->Initialize(this, Gun, End, Lock);
+         }
+-        MulticastShot(Muzzle, End);
++        else
++        {
++            FHitResult Hit;
++            AIDRobot* Enemy = nullptr;
++            if (GetWorld()->LineTraceSingleByChannel(Hit, Muzzle, End + Direction * 2.f, ECC_Visibility, Query))
++            {
++                End = Hit.ImpactPoint;
++                Enemy = Cast<AIDRobot>(Hit.GetActor());
++                ResolveWeaponImpact(Gun, Enemy, End + Hit.ImpactNormal * .5f);
++            }
++            if (Gun.Delivery == EIDWeaponDelivery::Chain && Enemy && Enemy->TeamId != TeamId)
++            {
++                // Up to two secondary targets, with an occlusion check for every arc.
++                TArray<AIDRobot*> Visited{Enemy};
++                FVector Previous = Enemy->GetActorLocation();
++                for (int32 Jump = 0; Jump < 2; ++Jump)
++                {
++                    AIDRobot* Next = nullptr; float Nearest = 900.f;
++                    for (TActorIterator<AIDRobot> It(GetWorld()); It; ++It)
++                    {
++                        const float Distance = FVector::Dist(Previous, It->GetActorLocation());
++                        if (*It == this || It->TeamId == TeamId || !It->IsAlive() || Visited.Contains(*It) || Distance >= Nearest) continue;
++                        FHitResult Block; FCollisionQueryParams ArcQuery(SCENE_QUERY_STAT(ArsenalArc), false, Enemy);
++                        if (GetWorld()->LineTraceSingleByChannel(Block, Previous, It->GetActorLocation(), ECC_Visibility, ArcQuery) && Block.GetActor() != *It) continue;
++                        Next = *It; Nearest = Distance;
++                    }
++                    if (!Next) break;
++                    Gun.Damage *= .65f;
++                    ResolveWeaponImpact(Gun, Next, Next->GetActorLocation());
++                    MulticastShot(Previous, Next->GetActorLocation());
++                    Previous = Next->GetActorLocation(); Enemy = Next; Visited.Add(Next);
++                }
++            }
++            MulticastShot(Muzzle, End);
++        }
+     }
+ }
+ void AIDRobot::MulticastShot_Implementation(FVector Start, FVector End)
+ {
+     if (GetNetMode() != NM_DedicatedServer)
+-        DrawDebugLine(GetWorld(), Start, End, bTitan ? FColor::Orange : FColor::Cyan, false, .12f, 0, bTitan ? 8.f : 4.f);
++        DrawDebugLine(GetWorld(), Start, End, GetWeaponDefinition().Color.ToFColor(true), false, .12f, 0, bTitan ? 8.f : 4.f);
+ }
+ float AIDRobot::TakeDamage(float Damage, const FDamageEvent& Event, AController* Instigator, AActor* Causer)
+ {
+@@ -347,8 +534,8 @@
+
+     FRotator Facing = Delta.Rotation(); Facing.Pitch = 0.f; Facing.Roll = 0.f;
+     SetActorRotation(Facing);
+     if (Controller) Controller->SetControlRotation(Facing);
+-    if (ObjectiveDistance == TNumericLimits<float>::Max() && Delta.SizeSquared2D() > FMath::Square(GetStats(LoadoutIndex).Range * .5f)) AddMovementInput(Delta.GetSafeNormal2D());
+-    bFiring = Delta.SizeSquared() < FMath::Square(GetStats(LoadoutIndex).Range);
++    if (ObjectiveDistance == TNumericLimits<float>::Max() && Delta.SizeSquared2D() > FMath::Square(GetWeaponDefinition().Range * .5f)) AddMovementInput(Delta.GetSafeNormal2D());
++    bFiring = Delta.SizeSquared() < FMath::Square(GetWeaponDefinition().Range);
+     if (Shield < MaxShield * .35f && ModuleCooldown <= 0.f) ServerModule_Implementation();
+     if (Health < MaxHealth * .65f && AbilityCooldown <= 0.f) ServerAbility_Implementation();
+     if (OrbitalCharge >= 100.f) ServerOrbital_Implementation();
+@@ -365,12 +552,25 @@
+
+         AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::Y), MoveInput.X);
+     }
+     if (!HasAuthority()) return;
++    EMPRemaining = FMath::Max(0.f, EMPRemaining - DeltaSeconds);
++    SlowRemaining = FMath::Max(0.f, SlowRemaining - DeltaSeconds);
++    RootRemaining = FMath::Max(0.f, RootRemaining - DeltaSeconds);
++    OnRep_MovementEffects();
++    for (int32 Index = DamageOverTime.Num() - 1; Index >= 0; --Index)
++    {
++        FDamageOverTime& DOT = DamageOverTime[Index];
++        const float Step = FMath::Min(DOT.Remaining, DeltaSeconds);
++        if (DOT.Source.IsValid()) DOT.Source->DealWeaponDamage(this, DOT.Rate * Step, DOT.bBypass);
++        DOT.Remaining -= Step;
++        if (DOT.Remaining <= 0.f || !DOT.Source.IsValid()) DamageOverTime.RemoveAtSwap(Index);
++    }
++    if (!IsAlive()) return;
+     ModuleCooldown = FMath::Max(0.f, ModuleCooldown - DeltaSeconds);
+     SuppressionRemaining = FMath::Max(0.f, SuppressionRemaining - DeltaSeconds);
+     if (ReloadRemaining > 0.f)
+     {
+         ReloadRemaining = FMath::Max(0.f, ReloadRemaining - DeltaSeconds);
+-        if (ReloadRemaining == 0.f) Ammo = MagazineSize(WeaponIndex);
++        if (ReloadRemaining == 0.f) Ammo = GetWeaponDefinition().Magazine;
+     }
+     AbilityCooldown = FMath::Max(0.f, AbilityCooldown - DeltaSeconds);
+     SinceDamage += DeltaSeconds;
+@@ -378,11 +578,15 @@
+
+     if (SinceDamage > 6.f) Shield = FMath::Min(MaxShield, Shield + DeltaSeconds * 25.f);
+     if (bBot) UpdateBot(DeltaSeconds);
+     FireTimer -= DeltaSeconds;
++    if (!bFiring) ConsecutiveFire = 0.f;
+     if (bFiring && Ammo == 0 && ReloadRemaining <= 0.f) ServerReloadWeapon_Implementation();
+     if (bFiring && FireTimer <= 0.f && ReloadRemaining <= 0.f)
+     {
+         FireWeapon();
+-        FireTimer = GetStats(LoadoutIndex).Interval * (WeaponIndex == 0 ? 2.f : WeaponIndex == 1 ? .6f : 3.f);
++        ConsecutiveFire += GetWeaponDefinition().Interval;
++        FireTimer = GetWeaponDefinition().Interval;
++        if (GetWeaponDefinition().Family == 3 || GetWeaponDefinition().Family == 29)
++            FireTimer /= 1.f + FMath::Min(ConsecutiveFire, 3.f) * .25f;
+     }
+ }
+ void AIDRobot::MoveForward(float Value) { if (CanAct()) AddMovementInput(FRotator(0.f, GetControlRotation().Yaw, 0.f).Vector(), Value); }
+@@ -407,6 +611,7 @@
+
+ void AIDRobot::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+ {
+     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
++    DOREPLIFETIME(AIDRobot, EMPRemaining); DOREPLIFETIME(AIDRobot, SlowRemaining); DOREPLIFETIME(AIDRobot, RootRemaining);
+     DOREPLIFETIME(AIDRobot, WeaponIndex); DOREPLIFETIME(AIDRobot, Ammo); DOREPLIFETIME(AIDRobot, ReloadRemaining);
+     DOREPLIFETIME(AIDRobot, ModuleCooldown); DOREPLIFETIME(AIDRobot, SuppressionRemaining);
+     DOREPLIFETIME(AIDRobot, TeamId); DOREPLIFETIME(AIDRobot, Health); DOREPLIFETIME(AIDRobot, MaxHealth);

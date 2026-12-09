@@ -1,0 +1,210 @@
+[
+  {
+    "package": "catfish-mech-low-poly-animated",
+    "label": "Catfish Mech",
+    "textures": [
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_camo_metal_armor_30_98_Diffuse.T_camo_metal_armor_30_98_Diffuse",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_camo_metal_armor_30_98_Metallic.T_camo_metal_armor_30_98_Metallic",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_camo_metal_armor_30_98_Normal.T_camo_metal_armor_30_98_Normal",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_camo_metal_armor_30_98_ao.T_camo_metal_armor_30_98_ao",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_camo_metal_armor_30_98_roughness.T_camo_metal_armor_30_98_roughness",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_green_metal_armor_30_1100_Diffuse.T_green_metal_armor_30_1100_Diffuse",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_green_metal_armor_30_1100_Metallic.T_green_metal_armor_30_1100_Metallic",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_green_metal_armor_30_1100_Normal.T_green_metal_armor_30_1100_Normal",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_green_metal_armor_30_99_Diffuse.T_green_metal_armor_30_99_Diffuse",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_green_metal_armor_30_99_Metallic.T_green_metal_armor_30_99_Metallic",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_green_metal_armor_30_99_Normal.T_green_metal_armor_30_99_Normal",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_green_painted_metal_30_26_Diffuse.T_green_painted_metal_30_26_Diffuse",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_green_painted_metal_30_26_Metallic.T_green_painted_metal_30_26_Metallic",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_green_painted_metal_30_26_Normal.T_green_painted_metal_30_26_Normal",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_gun_black_metal_30_05_Diffuse.T_gun_black_metal_30_05_Diffuse",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_gun_black_metal_30_05_Metallic.T_gun_black_metal_30_05_Metallic",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_gun_black_metal_30_05_Normal.T_gun_black_metal_30_05_Normal",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_gun_black_metal_30_05_ao.T_gun_black_metal_30_05_ao",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_gun_black_metal_30_05_roughness.T_gun_black_metal_30_05_roughness",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_scratched_metal_30_28_Diffuse.T_scratched_metal_30_28_Diffuse",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_scratched_metal_30_28_Metallic.T_scratched_metal_30_28_Metallic",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_scratched_metal_30_28_Normal.T_scratched_metal_30_28_Normal",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_scratched_metal_30_28_ao.T_scratched_metal_30_28_ao",
+      "/Game/Models/catfish_mech_low_poly_animated/Textures/T_scratched_metal_30_28_roughness.T_scratched_metal_30_28_roughness"
+    ],
+    "materials": [
+      "/Game/Models/catfish_mech_low_poly_animated/Materials/M_camo_metal_armor_30_98.M_camo_metal_armor_30_98",
+      "/Game/Models/catfish_mech_low_poly_animated/Materials/M_Material.M_Material",
+      "/Game/Models/catfish_mech_low_poly_animated/Materials/M_gun_black_metal_30_05.M_gun_black_metal_30_05",
+      "/Game/Models/catfish_mech_low_poly_animated/Materials/M_scratched_metal_30_28.M_scratched_metal_30_28",
+      "/Game/Models/catfish_mech_low_poly_animated/Materials/M_green_metal_armor_30_99.M_green_metal_armor_30_99",
+      "/Game/Models/catfish_mech_low_poly_animated/Materials/M_green_metal_armor_30_1100.M_green_metal_armor_30_1100",
+      "/Game/Models/catfish_mech_low_poly_animated/Materials/M_green_painted_metal_30_26.M_green_painted_metal_30_26"
+    ],
+    "meshes": [
+      {
+        "path": "/Game/Models/catfish_mech_low_poly_animated/Robot_catfish_mech_low_poly_animated.Robot_catfish_mech_low_poly_animated",
+        "type": "SkeletalMesh",
+        "bindings": [
+          {
+            "slot": "camo_metal_armor_30_98",
+            "channels": [
+              "BaseColor",
+              "Normal",
+              "Metallic",
+              "Roughness",
+              "AO"
+            ]
+          },
+          {
+            "slot": "Material",
+            "channels": []
+          },
+          {
+            "slot": "gun_black_metal_30_05",
+            "channels": [
+              "BaseColor",
+              "Normal",
+              "Metallic",
+              "Roughness",
+              "AO"
+            ]
+          },
+          {
+            "slot": "scratched_metal_30_28",
+            "channels": [
+              "BaseColor",
+              "Normal",
+              "Metallic",
+              "Roughness",
+              "AO"
+            ]
+          },
+          {
+            "slot": "green_metal_armor_30_99",
+            "channels": [
+              "BaseColor",
+              "Normal",
+              "Metallic"
+            ]
+          },
+          {
+            "slot": "green_metal_armor_30_1100",
+            "channels": [
+              "BaseColor",
+              "Normal",
+              "Metallic"
+            ]
+          },
+          {
+            "slot": "green_painted_metal_30_26",
+            "channels": [
+              "BaseColor",
+              "Normal",
+              "Metallic"
+            ]
+          }
+        ]
+      }
+    ],
+    "review_actor": "Catfish Mech"
+  },
+  {
+    "package": "le-pink-mech-by-jungle-jim",
+    "label": "Le Pink Mech",
+    "textures": [
+      "/Game/Models/le_pink_mech_by_jungle_jim/Textures/T_Mech_Red_by_JJ_gameasset_BaseColor.T_Mech_Red_by_JJ_gameasset_BaseColor",
+      "/Game/Models/le_pink_mech_by_jungle_jim/Textures/T_Mech_Red_by_JJ_gameasset_Metallic.T_Mech_Red_by_JJ_gameasset_Metallic",
+      "/Game/Models/le_pink_mech_by_jungle_jim/Textures/T_Mech_Red_by_JJ_gameasset_Normal.T_Mech_Red_by_JJ_gameasset_Normal",
+      "/Game/Models/le_pink_mech_by_jungle_jim/Textures/T_Mech_Red_by_JJ_gameasset_Occlusion.T_Mech_Red_by_JJ_gameasset_Occlusion",
+      "/Game/Models/le_pink_mech_by_jungle_jim/Textures/T_Mech_Red_by_JJ_gameasset_Roughness.T_Mech_Red_by_JJ_gameasset_Roughness"
+    ],
+    "materials": [
+      "/Game/Models/le_pink_mech_by_jungle_jim/Materials/M_Mech_Red_by_JJ_gameasset_Mat_1.M_Mech_Red_by_JJ_gameasset_Mat_1"
+    ],
+    "meshes": [
+      {
+        "path": "/Game/Models/le_pink_mech_by_jungle_jim/Robot_le_pink_mech_by_jungle_jim.Robot_le_pink_mech_by_jungle_jim",
+        "type": "StaticMesh",
+        "bindings": [
+          {
+            "slot": "Mech Red by JJ_gameasset_Mat_1",
+            "channels": [
+              "BaseColor",
+              "Normal",
+              "Metallic",
+              "Roughness",
+              "AO"
+            ]
+          }
+        ]
+      }
+    ],
+    "review_actor": "Le Pink Mech"
+  },
+  {
+    "package": "yellow-heavy-robot-8k-downloadable",
+    "label": "Yellow Heavy Robot",
+    "textures": [
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_body_BaseColor.T_LP_body_BaseColor",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_body_Normal.T_LP_body_Normal",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_hands_BaseColor.T_LP_hands_BaseColor",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_hands_Normal.T_LP_hands_Normal",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_legs_BaseColor.T_LP_legs_BaseColor",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_legs_Normal.T_LP_legs_Normal",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_non_P_body_AO.T_LP_non_P_body_AO",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_non_P_body_Emissive.T_LP_non_P_body_Emissive",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_non_P_body_Metallic.T_LP_non_P_body_Metallic",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_non_P_body_Roughness.T_LP_non_P_body_Roughness",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_non_P_hands_AO.T_LP_non_P_hands_AO",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_non_P_hands_Emissive.T_LP_non_P_hands_Emissive",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_non_P_hands_Metallic.T_LP_non_P_hands_Metallic",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_non_P_hands_Roughness.T_LP_non_P_hands_Roughness",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_non_P_legs_AO.T_LP_non_P_legs_AO",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_non_P_legs_Metallic.T_LP_non_P_legs_Metallic",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Textures/T_LP_non_P_legs_Roughness.T_LP_non_P_legs_Roughness"
+    ],
+    "materials": [
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Materials/M_hands.M_hands",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Materials/M_body.M_body",
+      "/Game/Models/yellow_heavy_robot_8k_downloadable/Materials/M_legs.M_legs"
+    ],
+    "meshes": [
+      {
+        "path": "/Game/Models/yellow_heavy_robot_8k_downloadable/Robot_yellow_heavy_robot_8k_downloadable.Robot_yellow_heavy_robot_8k_downloadable",
+        "type": "StaticMesh",
+        "bindings": [
+          {
+            "slot": "hands",
+            "channels": [
+              "BaseColor",
+              "Normal",
+              "Metallic",
+              "Roughness",
+              "AO",
+              "Emissive"
+            ]
+          },
+          {
+            "slot": "body",
+            "channels": [
+              "BaseColor",
+              "Normal",
+              "Metallic",
+              "Roughness",
+              "AO",
+              "Emissive"
+            ]
+          },
+          {
+            "slot": "legs",
+            "channels": [
+              "BaseColor",
+              "Normal",
+              "Metallic",
+              "Roughness",
+              "AO"
+            ]
+          }
+        ]
+      }
+    ],
+    "review_actor": "Yellow Heavy Robot"
+  }
+]
